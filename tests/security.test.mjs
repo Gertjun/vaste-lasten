@@ -1,3 +1,4 @@
+import vm from 'node:vm';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -64,4 +65,23 @@ test('XLSX CDN script uses SRI and anonymous CORS', () => {
   assert.match(html, /s\.integrity='sha384-vtjasyidUo0kW94K5MXDXntzOJpQgBKXmE7e2Ga4LG0skTTLeBi97eFAXsqewJjw'/);
   assert.match(html, /s\.crossOrigin='anonymous'/);
   assert.match(html, /s\.referrerPolicy='no-referrer'/);
+});
+
+
+test('historische PRF-test is syntactisch geldig en geïsoleerd', async () => {
+  const page = await readFile(new URL('../prf-test.html', import.meta.url), 'utf8');
+  const script = page.match(/<script>([\s\S]*?)<\/script>/)?.[1];
+  assert.ok(script);
+  assert.doesNotThrow(() => new vm.Script(script));
+  assert.match(page, /connect-src 'none'/);
+  for (const forbidden of ['api.github.com', 'localStorage', 'indexedDB', 'github_pat_', 'samen.json', 'eigen-p1.json', 'eigen-p2.json']) {
+    assert.equal(page.includes(forbidden), false, forbidden);
+  }
+  assert.match(script, /typeof PublicKeyCredential === 'undefined'/);
+  assert.match(script, /try \{ await makeBackup\(output\); \} finally \{ output\.fill\(0\); \}/);
+  assert.match(script, /try \{ await restoreBackup\(backup, output\); \} finally \{ output\.fill\(0\); \}/);
+  assert.match(page, /dezelfde “Vaste Lasten PRF-test”-passkey/);
+  assert.match(page, /eigen testpasskey en herstelbestand/);
+  // Preserve the original test input: old test backups must not silently break.
+  assert.match(script, /const PRF_INPUT = enc\.encode\('vastelasten\.nl\/prf-recovery-test\/v1'\)/);
 });
