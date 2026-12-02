@@ -887,11 +887,29 @@ function renderOverview(items){
       :'<div class="note">Reken een verandering door zonder je lasten aan te passen, zoals een hogere hypotheekrente na de rentevaste periode of kinderopvang erbij.</div>')+
     '<div class="btns"><button class="btn" data-scen="">Scenario doorrekenen</button></div></div>';
   /* jaarvergelijking: dit jaar tegenover vorig jaar, per last en per categorie */
-  const yearOf=(i,y)=>MONTHS.reduce((s,_,m)=>s+(occursYM(i,y,m)?basis({...i,amount:amountFor(i,y,m)}):0),0);
-  const diffs=items.map(i=>{const a=yearOf(i,T.y), b=yearOf(i,T.y-1); return {i,a,b,d:a-b};}).filter(x=>Math.abs(x.d)>=0.005);
+  let priceDelta=0, scheduleDelta=0;
+  const diffs=items.map(i=>{
+    let a=0, b=0;
+    for(let m=0;m<MONTHS.length;m++){
+      const current=occursYM(i,T.y,m), previous=occursYM(i,T.y-1,m);
+      if(!current&&!previous) continue;
+      const planned=current?basis({...i,amount:amountAt(i,T.y,m)}):0;
+      const priorPlanned=previous?basis({...i,amount:amountAt(i,T.y-1,m)}):0;
+      if(current&&previous) priceDelta+=planned-priorPlanned;
+      else scheduleDelta+=planned-priorPlanned;
+      if(current) a+=basis({...i,amount:amountFor(i,T.y,m)});
+      if(previous) b+=basis({...i,amount:amountFor(i,T.y-1,m)});
+    }
+    return {i,a,b,d:a-b};
+  }).filter(x=>Math.abs(x.d)>=0.005);
   const dy=year-prevYear, dpct=prevYear>0?dy/prevYear*100:0;
   const pctTxt=p=>(p>0?'+':'−')+Math.abs(p).toFixed(Math.abs(p)<10?1:0).replace('.',',')+'%';
   const eurTxt=v=>(v>0?'+':'−')+fmt(Math.abs(v));
+  const drivers=[
+    ['Prijswijzigingen',priceDelta],
+    ['Andere of eenmalige afschrijvingen',scheduleDelta],
+    ['Afwijkingen van geplande bedragen',dy-priceDelta-scheduleDelta]
+  ].filter(([,delta])=>Math.abs(delta)>=0.005);
   const catD={}; diffs.forEach(x=>{const c=cat(x.i.cat); catD[c.id]=catD[c.id]||{c,d:0}; catD[c.id].d+=x.d;});
   const catList=Object.values(catD).filter(x=>Math.abs(x.d)>=0.005).sort((a,b)=>Math.abs(b.d)-Math.abs(a.d)).slice(0,4);
   const up=diffs.filter(x=>x.d>0).sort((a,b)=>b.d-a.d).slice(0,3), down=diffs.filter(x=>x.d<0).sort((a,b)=>a.d-b.d).slice(0,2);
@@ -902,6 +920,9 @@ function renderOverview(items){
       (up.length?'<div><div class="lbl">Grootste stijgers</div><ul class="movers">'+up.map(mover).join('')+'</ul></div>':'')+
       (down.length?'<div><div class="lbl">Gedaald</div><ul class="movers">'+down.map(mover).join('')+'</ul></div>':'')+
       (catList.length>1?'<div><div class="lbl">Per categorie</div><ul class="movers">'+catList.map(x=>'<li><span><span class="dot" style="background:var('+x.c.c+')"></span>'+esc(x.c.name)+'</span><span class="num '+(x.d>0?'up':'down')+'">'+eurTxt(x.d)+'</span></li>').join('')+'</ul></div>':''))+
+    (drivers.length?'<div><div class="lbl">Opbouw van het verschil</div><ul class="movers yoy-drivers">'+
+      drivers.map(([label,delta])=>'<li><span>'+label+'</span><span class="num">'+eurTxt(delta)+'</span></li>').join('')+
+      '</ul><div class="note">Prijswijzigingen vergelijken geplande bedragen voor dezelfde last in dezelfde maand van beide jaren.</div></div>':'')+
     '<div class="note">Op basis van je prijsgeschiedenis, eenmalige posten en ingevulde werkelijke bedragen. Terugkerende lasten zonder ingangsmaand tellen voor '+(T.y-1)+' mee alsof ze toen ook liepen.</div></div>';
   /* inkomen en wat er overblijft: altijd jouw deel van al je lopende lasten, los van het filter */
   let hIncome='';

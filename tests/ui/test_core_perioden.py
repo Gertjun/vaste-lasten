@@ -1,4 +1,4 @@
-"""WP4.9: synthetische maand- en jaargrenzen via de echte Core-app."""
+"""WP4.9 en WP4.10: perioden en prijsontwikkeling via de echte Core-app."""
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from threading import Thread
@@ -9,10 +9,12 @@ from playwright.sync_api import expect, sync_playwright
 
 def add_last(page, name, amount, scope):
     page.locator('#addBtn2').click()
+    expect(page.locator('#f-name')).to_be_focused()
     page.locator(f'label[for="f-type-{scope}"]').click()
     page.locator('#f-name').fill(name)
     page.locator('#f-amount').fill(amount)
     page.locator('#form [type="submit"]').click()
+    expect(page.locator('#scrim')).to_be_hidden()
 
 
 with ThreadingHTTPServer(('127.0.0.1', 0), partial(SimpleHTTPRequestHandler, directory=_vl.APP)) as server:
@@ -28,6 +30,8 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(SimpleHTTPRequestHandler, dir
             context.route('**/*', lambda route: route.continue_()
                           if route.request.url.startswith(origin + '/') else route.abort())
             page = context.new_page()
+            errors = []
+            page.on('pageerror', lambda error: errors.append(str(error)))
             page.clock.set_fixed_time('2027-01-15T12:00:00+01:00')
             page.goto(origin)
             page.locator('#core-empty-name').fill('Synthetische perioden')
@@ -42,8 +46,10 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(SimpleHTTPRequestHandler, dir
             add_last(page, 'Gezamenlijke testlast', '30', 's')
             page.get_by_role('button', name='Eigen testlast').first.click()
             page.locator('#duplicateBtn').click()
+            expect(page.locator('#f-name')).to_be_focused()
             expect(page.locator('#f-start-month')).to_have_value('2027-01')
             page.locator('#form [type="submit"]').click()
+            expect(page.locator('#scrim')).to_be_hidden()
 
             page.locator('#t-maand').click()
             page.locator('#prev').click()
@@ -68,6 +74,37 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(SimpleHTTPRequestHandler, dir
             expect(comparison).to_contain_text('840,00 in 2027')
             expect(comparison).to_contain_text('600,00 in 2026')
             print('OK kluizenfilter en jaartotalen: kopie telt pas in 2027 mee')
+            drivers = page.locator('.yoy-drivers')
+            expect(drivers).to_contain_text('Andere of eenmalige afschrijvingen')
+            expect(drivers).not_to_contain_text('Prijswijzigingen')
+
+            page.locator('#t-lasten').click()
+            page.get_by_role('button', name='Eigen testlast bewerken', exact=True).click()
+            expect(page.locator('#f-name')).to_be_focused()
+            page.locator('#f-amount').fill('22')
+            page.locator('#f-from').select_option('2027-01')
+            page.locator('#form [type="submit"]').click()
+            expect(page.locator('#scrim')).to_be_hidden()
+            page.locator('#t-maand').click()
+            page.locator('#maandList .amt-btn[aria-label^="Eigen testlast:"]').click()
+            expect(page.locator('#amt-v')).to_be_focused()
+            page.locator('#amt-v').fill('25')
+            page.locator('#amtForm [type="submit"]').click()
+            page.locator('#t-inzicht').click()
+
+            expected_drivers = [
+                ('Prijswijzigingen', '24,00'),
+                ('Andere of eenmalige afschrijvingen', '240,00'),
+                ('Afwijkingen van geplande bedragen', '3,00'),
+            ]
+            for label, amount in expected_drivers:
+                expect(drivers.locator('li').filter(has_text=label)).to_contain_text(amount)
+            expect(comparison).to_contain_text('867,00 in 2027')
+            expect(comparison).to_contain_text('600,00 in 2026')
+            page.locator('#filters [data-filter="samen"]').click()
+            expect(drivers).to_have_count(0)
+            print('OK jaarverschil: € 24 prijs + € 240 gewijzigde afschrijvingen + € 3 betaalafwijking')
+            assert not errors, errors
             context.close()
     finally:
         server.shutdown()
