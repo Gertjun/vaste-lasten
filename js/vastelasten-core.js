@@ -7,7 +7,7 @@ import { createBundleBiometric, generateBundleKey, wrapVaultKey, unwrapVaultKey 
 import { createClient } from './core/github.js';
 import * as coreCrypto from './core/crypto.js';
 import {
-  VAULT_DOMAINS,
+  VAULT_DOMAINS, CORE_DOMAIN_SCHEMA,
   createVaultDomains,
   createVaultRegistry,
   acquireActiveLocks,
@@ -192,7 +192,7 @@ export function createVasteLastenCore({
       settings: { ...settings, path: spec.path },
       merge: (local, remote) => mergeDomainPayload(local, remote, id, mergeStore, domains),
       migrate: (remote) => validateDomainPayload(remote, id, domains),
-      schemaVersion: 2,
+      schemaVersion: CORE_DOMAIN_SCHEMA,
     };
   }
 
@@ -385,7 +385,7 @@ export function createVasteLastenCore({
           settings: remoteSettings,
           merge: rejectUnexpectedRemote,
           migrate: rejectUnexpectedRemote,
-          schemaVersion: 2,
+          schemaVersion: CORE_DOMAIN_SCHEMA,
         });
         await vault.flush();
         const confirmed = await clientFactory(remoteSettings).getFile();

@@ -24,6 +24,21 @@ const mergeStore = (a, b) => {
   return out;
 };
 
+test('a start month upgrades only its domain and survives merging with schema 2', () => {
+  const prior = splitLegacyState({ samen: store(), eigen: store() }, 'p1');
+  const next = splitLegacyState({
+    samen: store(), eigen: store([{ id: 'copy', startYm: '2027-01' }]),
+  }, 'p1');
+  const personal = next['personal-p1'];
+  assert.equal(next.shared.schema, 2);
+  assert.equal(personal.schema, 3);
+  assert.deepEqual(mergeDomainPayload(prior['personal-p1'], personal, 'personal-p1', mergeStore), personal);
+  assert.throws(() => validateDomainPayload({ ...personal, schema: 2 }, 'personal-p1'), /ingangsmaand/);
+  assert.throws(() => validateDomainPayload({
+    ...personal, items: [{ id: 'copy', startYm: '2027-13' }],
+  }, 'personal-p1'), /ingangsmaand/);
+});
+
 test('legacy state is split without crossing shared and private fields', () => {
   const legacy = {
     samen: store([{ id: 'shared' }], {
@@ -263,7 +278,7 @@ test('normal online unlock merges existing shared-vault data without applying th
   });
   assert.equal(result.result, 'synced');
   assert.deepEqual(result.data.items.map((item) => item.id).sort(), ['local-existing', 'remote-existing']);
-  assert.equal(syncOptions.schemaVersion, 2);
+  assert.equal(syncOptions.schemaVersion, 3);
   assert.equal(result.data.domain, 'shared');
 });
 

@@ -1057,3 +1057,31 @@ test('S09 an equal-timestamp Vaste Lasten recreation remains blocked through rem
     globalThis.fetch = previousFetch;
   }
 });
+
+test('a schema-2 client cannot overwrite an encrypted vault after a start month is synced', async () => {
+  const previousFetch = globalThis.fetch;
+  const harness = await createRemoteSyncHarness('start-month', base());
+  try {
+    await harness.vaultA.setData({
+      ...harness.vaultA.getData(), schema: 3,
+      items: [{ id: 'copy', name: 'Kopie', startYm: '2027-01', u: 1800000000700 }],
+    });
+    const newOptions = { ...harness.options, schemaVersion: 3 };
+    assert.equal(await harness.syncA.syncNow(newOptions), 'uploaded');
+    const remoteBefore = structuredClone(harness.remote());
+    await harness.vaultB.setData({
+      ...harness.vaultB.getData(),
+      items: [{ id: 'old-edit', name: 'Oud apparaat', u: 1800000000800 }],
+    });
+    await assert.rejects(harness.syncB.syncNow(harness.options), { name: 'UpdateRequiredError' });
+    assert.deepEqual(harness.remote(), remoteBefore);
+    assert.equal(await harness.syncB.syncNow(newOptions), 'merged');
+    const payload = await harness.vaultB.decryptRemote(harness.remote().envelope);
+    assert.equal(payload.schema, 3);
+    assert.equal(payload.items.find(item => item.id === 'copy').startYm, '2027-01');
+    assert.ok(payload.items.some(item => item.id === 'old-edit'));
+  } finally {
+    globalThis.fetch = previousFetch;
+    await harness.dispose();
+  }
+});

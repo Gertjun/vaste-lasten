@@ -346,7 +346,7 @@ const MERGE={
   minApp:(x,y)=>!x?y:!y?x:(cmpVer(x,y)>=0?x:y),                       // beide: de hoogste vereiste appversie
   scen:mergeById                                                      // eigen: scenario's (privé)
 };
-const withoutExamples=s=>({...s,items:s.items.filter(i=>!i.example),minApp:MERGE.minApp(s.minApp,DATA_NEEDS)});   // zo gaat het naar GitHub
+const withoutExamples=s=>({...s,items:s.items.filter(i=>!i.example),minApp:MERGE.minApp(s.minApp,s.items.some(i=>!i.example&&i.startYm)?APP_VERSION:DATA_NEEDS)});   // zo gaat het naar GitHub
 function canon(v){
   if(Array.isArray(v)) return '['+v.map(canon).join(',')+']';
   if(v&&typeof v==='object') return '{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+canon(v[k])).join(',')+'}';
@@ -372,7 +372,9 @@ if(coreMode&&coreProfile){
 
 const mkey=(y,m)=>y+'-'+String(m+1).padStart(2,'0');
 const daysIn=(y,m)=>new Date(y,m+1,0).getDate();
-const monthly=i=>i.freq==='o'?0:i.amount/(PERIOD[i.freq]||1);   // eenmalige posten tellen niet mee als vaste last per maand
+const validStartYm=k=>typeof k==='string'&&/^\d{4}-(0[1-9]|1[0-2])$/.test(k);
+const startedBy=(i,y,m)=>!validStartYm(i.startYm)||i.startYm<=mkey(y,m);
+const monthly=i=>{const t=today();return i.freq==='o'||!startedBy(i,t.y,t.m)?0:i.amount/(PERIOD[i.freq]||1);};   // eenmalige posten tellen niet mee als vaste last per maand
 const occurs=(i,m)=>{const p=PERIOD[i.freq]||1; return p===1||(((m-(i.month-1))%p)+p)%p===0;};
 /* looptijd: een last met "stopt" na de einddatum heeft na de maand van de einddatum geen afschrijvingen meer */
 const parseDate=s=>{const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d);};
@@ -385,7 +387,7 @@ const priceList=i=>Array.isArray(i.prices)&&i.prices.length?i.prices:[{from:'',a
 function amountAt(i,y,m){const k=mkey(y,m); let a=priceList(i)[0].a; for(const p of priceList(i)) if(p.from===''||p.from<=k) a=p.a; return a;}
 function curAmount(i){const t=new Date(); return amountAt(i,t.getFullYear(),t.getMonth());}
 const ymLabel=k=>MONTHS[+k.slice(5)-1]+' '+k.slice(0,4);
-const occursYM=(i,y,m)=>i.freq==='o'?i.ym===mkey(y,m):occurs(i,m)&&!endedBy(i,y,m);
+const occursYM=(i,y,m)=>i.freq==='o'?i.ym===mkey(y,m):startedBy(i,y,m)&&occurs(i,m)&&!endedBy(i,y,m);
 /* werkelijk afgeschreven bedrag: staat bij het vinkje van die maand; anders geldt het geplande bedrag */
 function paidEntry(i,k){const p=state[i.joint?'samen':'eigen'].paid[k]; return p&&p[i.id];}
 function amountFor(i,y,m){const e=paidEntry(i,mkey(y,m)); return e&&e.p&&e.a!=null?+e.a:amountAt(i,y,m);}
@@ -2557,6 +2559,7 @@ function asNewest(old,cur,t){
   }
   for(const k of ['meta','inc','prof']){ if(cur[k]!==undefined) out[k]=cur[k]; else delete out[k]; }
   out.minApp=MERGE.minApp(old.minApp,cur.minApp);
+  if(cur.schema===3) out.schema=3;
   return out;
 }
 async function restoreFrom(sha){
@@ -2820,7 +2823,7 @@ function ymOptions(sel){
   if(sel&&!has) o='<option value="'+sel+'">'+ymLabel(sel)+'</option>'+o;
   $('f-ym').innerHTML=o; $('f-ym').value=sel||mkey(T.y,T.m);
 }
-function syncFreqUi(){const f=$('f-freq').value; $('monthField').hidden=f==='m'||f==='o'; $('ymField').hidden=f!=='o'; syncPriceUi();}
+function syncFreqUi(){const f=$('f-freq').value; $('monthField').hidden=f==='m'||f==='o'; $('ymField').hidden=f!=='o'; $('startMonthField').hidden=f==='o'||!formHasStart; syncPriceUi();}
 $('f-freq').onchange=syncFreqUi;
 const typeVal=()=>$('f-type-s').checked?'samen':'eigen';
 function syncTypeUi(){
@@ -2836,30 +2839,38 @@ function fillPayer(v){
 }
 $('f-type-e').onchange=syncTypeUi; $('f-type-s').onchange=syncTypeUi;
 
-function openForm(f){
+let formHasStart=false;
+function openForm(f,{duplicate=false}={}){
   if(needVer){needToast(); return;}
-  editing=f||null; const item=f&&f.item;
-  $('formTitle').textContent=item?'Vaste last bewerken':'Nieuwe vaste last';
+  editing=duplicate?null:f||null; const item=f&&f.item;
+  $('duplicateHint').hidden=!duplicate;
+  $('duplicateBtn').hidden=!(editing&&!item.example);
+  $('formTitle').textContent=duplicate?'Kopie van vaste last':item?'Vaste last bewerken':'Nieuwe vaste last';
   const st=f?f.st:(ui.filter==='samen'?'samen':'eigen');
   $('f-type-s').checked=st==='samen'; $('f-type-e').checked=st!=='samen';
-  $('f-name').value=item?item.name:'';
+  $('f-type-s').disabled=$('f-type-e').disabled=duplicate;
+  $('f-name').value=item?(duplicate?item.name+' (kopie)':item.name):'';
   $('f-amount').value=item?curAmount(item).toFixed(2).replace('.',','):'';
-  formPrices=item?priceList(item).map(p=>({...p})):null;
+  formPrices=item&&!duplicate?priceList(item).map(p=>({...p})):null;
   $('f-from').innerHTML=fromOptions();
   fillCats(item?cat(item.cat).id:cats()[0].id);
   $('f-freq').value=item?item.freq:'m';
+  const now=today(), thisMonth=mkey(now.y,now.m);
+  formHasStart=duplicate||validStartYm(item?.startYm);
+  $('f-start-month').value=duplicate?thisMonth:item?.startYm||'';
   $('f-day').value=item?item.day:1;
   $('f-month').value=item?item.month:(view.m+1);
   $('f-note').value=item?item.note||'':'';
   $('f-split').value=item&&item.split!=null?(me()==='p1'?item.split:100-item.split):'';
-  $('f-end').value=item&&item.end||''; $('f-after').value=item&&item.after==='stop'?'stop':'door';
-  $('f-notice').value=item&&item.notice?item.notice:''; $('f-noticeU').value=item&&item.noticeU==='d'?'d':'m';
-  $('f-ref').value=item&&item.ref||''; $('f-url').value=item&&item.url||'';
-  $('contractBox').open=!!(item&&(item.end||item.notice||item.ref||item.url));
+  const contract=duplicate?null:item;
+  $('f-end').value=contract&&contract.end||''; $('f-after').value=contract&&contract.after==='stop'?'stop':'door';
+  $('f-notice').value=contract&&contract.notice?contract.notice:''; $('f-noticeU').value=contract&&contract.noticeU==='d'?'d':'m';
+  $('f-ref').value=contract&&contract.ref||''; $('f-url').value=contract&&contract.url||'';
+  $('contractBox').open=!!(contract&&(contract.end||contract.notice||contract.ref||contract.url));
   fillPayer(item&&item.payer); syncUrlUi(); syncFreqUi();
-  ymOptions(item&&item.ym||mkey(view.y,view.m));
+  ymOptions(duplicate?thisMonth:item&&item.ym||mkey(view.y,view.m));
   syncTypeUi();
-  $('delBtn').hidden=!item; $('delBtn').classList.remove('armed'); $('delBtn').textContent='Verwijderen';
+  $('delBtn').hidden=!editing; $('delBtn').classList.remove('armed'); $('delBtn').textContent='Verwijderen';
   $('formErr').textContent='';
   $('scrim').hidden=false; setTimeout(()=>$('f-name').focus(),50);
 }
@@ -2898,6 +2909,10 @@ function closeForm(){$('scrim').hidden=true; editing=null;}
 function parseAmount(v){v=String(v).trim().replace(/[€\s]/g,''); if(v.includes(',')||/^-?\d{1,3}(\.\d{3})+$/.test(v)) v=v.replace(/\./g,'').replace(',','.');   /* 1.800 = duizendtal, 152.35 = decimaal */ const n=parseFloat(v); return isFinite(n)?Math.round(n*100)/100:NaN;}
 $('addBtn').onclick=$('addBtn2').onclick=()=>openForm(null);
 $('cancelBtn').onclick=closeForm;
+$('duplicateBtn').onclick=()=>{
+  if(!editing||editing.item.example) return;
+  openForm(editing,{duplicate:true});
+};
 $('scrim').addEventListener('click',e=>{if(e.target===$('scrim')) closeForm();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&catPickOpen){const id=catPickOpen; closeCatPick(); const b=document.querySelector('[data-catpick="'+id+'"]'); if(b) b.focus();}
   if(e.key==='Escape'&&!$('scrim').hidden) closeForm(); if(e.key==='Escape'&&!$('amtScrim').hidden) closeAmt(); if(e.key==='Escape'&&!$('scenScrim').hidden) closeScen();});
@@ -2923,6 +2938,10 @@ $('form').addEventListener('submit',e=>{
   if(nv!==''&&!(/^\d+$/.test(nv)&&+nv<=999)){$('formErr').textContent='Vul de opzegtermijn in als een heel getal, bijvoorbeeld 1.';$('contractBox').open=true;return;}
   if(nv!==''&&+nv>0&&!end){$('formErr').textContent='Vul ook de einddatum in; de opzegtermijn rekent vanaf die datum terug.';$('contractBox').open=true;return;}
   if(url===null){$('formErr').textContent='Dit is geen geldig webadres. Gebruik bijvoorbeeld www.aanbieder.nl.';$('contractBox').open=true;return;}
+  const startYm=formHasStart&&$('f-freq').value!=='o'?$('f-start-month').value:'';
+  if(formHasStart&&$('f-freq').value!=='o'&&!validStartYm(startYm)){
+    $('formErr').textContent='Kies een geldige ingangsmaand.';return;
+  }
   const t=Date.now();
   /* prijsgeschiedenis bijwerken: een gewijzigd bedrag krijgt een ingangsmaand, of corrigeert het huidige bedrag */
   let prices=[{from:'',a:amount}];
@@ -2938,7 +2957,7 @@ $('form').addEventListener('submit',e=>{
   }
   const data={name,amount:curAmount({prices}),prices:prices.length>1?prices:null,cat:$('f-cat').value,freq:$('f-freq').value,ym:$('f-freq').value==='o'?$('f-ym').value:'',day,month:parseInt($('f-month').value,10)||1,note:$('f-note').value.trim(),example:false,u:t,split,
     payer:target==='samen'&&$('f-payer').value!=='rek'?$('f-payer').value:null,
-    end,after:$('f-after').value==='stop'?'stop':'door',notice:nv===''?0:+nv,noticeU:$('f-noticeU').value==='d'?'d':'m',ref:$('f-ref').value.trim(),url};
+    ...(formHasStart?{startYm}:{}),end,after:$('f-after').value==='stop'?'stop':'door',notice:nv===''?0:+nv,noticeU:$('f-noticeU').value==='d'?'d':'m',ref:$('f-ref').value.trim(),url};
   const wasEdit=!!editing;
   if(editing){
     const {st,item}=editing;
@@ -2950,6 +2969,7 @@ $('form').addEventListener('submit',e=>{
       state[target].items.push({...item,...data,id:item.id});
     }else{ if(!state[st].items.includes(item)) state[st].items.push(item); Object.assign(item,data); }   // ook als een ander tabblad hem net verving
   }else state[target].items.push({id:uid(),...data});
+  if(startYm) state[target].minApp=MERGE.minApp(state[target].minApp,APP_VERSION);
   save(); closeForm(); render(); toast(wasEdit?'Opgeslagen':name+' toegevoegd');
 });
 

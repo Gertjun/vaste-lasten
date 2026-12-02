@@ -163,6 +163,7 @@
     <div class="field" id="splitField" hidden><label for="f-split">Jouw deel (%)</label><input id="f-split" type="number" min="0" max="100" inputmode="numeric"><span class="hint" id="splitHint"></span></div>
     <div class="field" id="payerField" hidden><label for="f-payer">Wie betaalt deze last?</label><select id="f-payer"></select><span class="hint">Betaalt één van jullie hem van een eigen rekening, dan houdt de app bij wat de ander moet bijdragen.</span></div>
     <div class="field" id="ymField" hidden><label for="f-ym">In welke maand?</label><select id="f-ym"></select><span class="hint">Voor een afrekening, naheffing of andere afschrijving die één keer voorkomt.</span></div>
+    <div class="field" id="startMonthField" hidden><label for="f-start-month">Ingangsmaand</label><input id="f-start-month" type="month"><span class="hint">De terugkerende last telt vanaf deze maand mee.</span></div>
     <div class="field" id="monthField" hidden><label for="f-month">Eerste maand van afschrijving</label><select id="f-month"></select></div>
     <div class="field"><label for="f-note">Notitie (optioneel)</label><input id="f-note" placeholder="Bijv. wat erin zit of waarom" autocomplete="off"></div>
     <details class="fdetails" id="contractBox"><summary>Contract en looptijd</summary>
@@ -179,9 +180,13 @@
         <div class="hint">Met een einddatum en opzegtermijn waarschuwt het Overzicht je op tijd. Kies Stopt als de last daarna vervalt, zoals een afgeloste lening.</div>
       </div>
     </details>
+    <p class="hint" id="duplicateHint" hidden>De kopie blijft in dezelfde kluis. Eerdere betalingen, prijzen en contractgegevens worden niet meegenomen.</p>
     <div class="err" id="formErr"></div>
     <div class="btns btns-space-between">
-      <button type="button" class="btn danger" id="delBtn" hidden>Verwijderen</button>
+      <div class="btns btns-auto">
+        <button type="button" class="btn danger" id="delBtn" hidden>Verwijderen</button>
+        <button type="button" class="btn" id="duplicateBtn" hidden>Kopie maken</button>
+      </div>
       <div class="btns btns-auto">
         <button type="button" class="btn" id="cancelBtn">Annuleren</button>
         <button type="submit" class="btn primary">Opslaan</button>

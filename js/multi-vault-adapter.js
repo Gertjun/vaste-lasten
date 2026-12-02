@@ -33,6 +33,10 @@ export function createVaultDomains({ workspaceId = 'default' } = {}) {
   });
 }
 
+export const CORE_DOMAIN_SCHEMA = 3;
+const schemaFor = (...stores) => stores.some(store => store.schema === CORE_DOMAIN_SCHEMA ||
+  (Array.isArray(store.items) && store.items.some(item => item?.startYm))) ? CORE_DOMAIN_SCHEMA : 2;
+
 const clone = (value) => structuredClone(value ?? {});
 const isRecord = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
 
@@ -70,18 +74,23 @@ export function splitLegacyState(state, me, domains = VAULT_DOMAINS) {
     : {};
 
   return {
-    shared: { ...shared, ...workspaceFields('shared'), schema: 2, domain: 'shared' },
+    shared: { ...shared, ...workspaceFields('shared'), schema: schemaFor(shared), domain: 'shared' },
     [`personal-${me}`]: {
       ...personal, ...workspaceFields(`personal-${me}`),
-      schema: 2, domain: `personal-${me}`,
+      schema: schemaFor(personal), domain: `personal-${me}`,
     },
   };
 }
 
 export function validateDomainPayload(payload, id, domains = VAULT_DOMAINS) {
   assertDomainId(id, domains);
-  if (!isRecord(payload) || ![1, 2].includes(payload.schema) || payload.domain !== domains[id].domain) {
+  if (!isRecord(payload) || ![1, 2, CORE_DOMAIN_SCHEMA].includes(payload.schema) || payload.domain !== domains[id].domain) {
     throw new Error(`De inhoud van de kluis hoort niet bij het domein ${id} of heeft een onbekend schema.`);
+  }
+  if (Array.isArray(payload.items) && payload.items.some(item => item?.startYm &&
+    (payload.schema !== CORE_DOMAIN_SCHEMA || typeof item.startYm !== 'string' ||
+      !/^\d{4}-(0[1-9]|1[0-2])$/.test(item.startYm)))) {
+    throw new Error('De ingangsmaand hoort bij Core-schema 3 en moet een geldige maand zijn.');
   }
   const expectedWorkspaceId = domains[id].workspaceId;
   if (payload.workspaceId !== expectedWorkspaceId) {
@@ -114,7 +123,7 @@ export function mergeDomainPayload(local, remote, id, mergeStore, domains = VAUL
   return validateDomainPayload({
     ...merged,
     ...(domains[id].workspaceId ? { workspaceId: domains[id].workspaceId } : {}),
-    schema: 2,
+    schema: schemaFor(local, remote, merged),
     domain: domains[id].domain,
   }, id, domains);
 }
@@ -261,7 +270,7 @@ export async function openAndSyncDomain({
     // Bij normaal ontgrendelen mag de remote administratie bestaande records bevatten;
     // controleer de domein- en workspace-identiteit, maar dwing geen lege payload af.
     migrate: (incoming) => validateDomainPayload(incoming, id, domains),
-    schemaVersion: 2,
+    schemaVersion: CORE_DOMAIN_SCHEMA,
   };
 
   try {
@@ -378,7 +387,7 @@ export async function initializeEmptyDomain({
     merge: (local, incoming) => mergeDomainPayload(local, incoming, id, mergeStore, domains),
     // Alleen de eerste lege start mag remote inhoud aannemen als deze nog leeg is.
     migrate: (incoming) => assertEmptyDomainPayload(incoming, id, domains),
-    schemaVersion: 2,
+    schemaVersion: CORE_DOMAIN_SCHEMA,
   };
   const result = await entry.sync.syncNow(syncOptions);
   await entry.vault.flush();
