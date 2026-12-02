@@ -150,6 +150,7 @@ function normPrices(p){
 const KNOWN_KEYS=['items','del','paid','meta'];
 function migStore(d){
   if(!d||!Array.isArray(d.items)) return null;
+  if(Object.hasOwn(d,'monthClosures')) globalThis.VasteLastenMonthClose.validate(d.monthClosures);
   const s=EMPTY();
   for(const k in d) if(!KNOWN_KEYS.includes(k)) s[k]=d[k];   // onderdelen van een nieuwere versie blijven bewaard
   s.items=d.items.map(i=>({...i,id:String(i.id),name:String(i.name||''),amount:+i.amount||0,
@@ -344,9 +345,10 @@ const MERGE={
   prof:newest,                                                        // eigen: jouw inkomen (privé)
   settle:mergeById,                                                   // samen: verrekeningen tussen jullie
   minApp:(x,y)=>!x?y:!y?x:(cmpVer(x,y)>=0?x:y),                       // beide: de hoogste vereiste appversie
+  monthClosures:(a,b)=>globalThis.VasteLastenMonthClose.merge(a,b),
   scen:mergeById                                                      // eigen: scenario's (privé)
 };
-const withoutExamples=s=>({...s,items:s.items.filter(i=>!i.example),minApp:MERGE.minApp(s.minApp,s.items.some(i=>!i.example&&i.startYm)?APP_VERSION:DATA_NEEDS)});   // zo gaat het naar GitHub
+const withoutExamples=s=>({...s,items:s.items.filter(i=>!i.example),minApp:MERGE.minApp(s.minApp,(Object.hasOwn(s,'monthClosures')||s.items.some(i=>!i.example&&i.startYm))?APP_VERSION:DATA_NEEDS)});   // zo gaat het naar GitHub
 function canon(v){
   if(Array.isArray(v)) return '['+v.map(canon).join(',')+']';
   if(v&&typeof v==='object') return '{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+canon(v[k])).join(',')+'}';
@@ -497,6 +499,71 @@ function monthList(items,y,m){
   const k=mkey(y,m), dim=daysIn(y,m);
   return items.filter(i=>occursYM(i,y,m)).map(i=>({...i,amount:amountFor(i,y,m),planned:amountAt(i,y,m),d:Math.min(i.day,dim),paid:isPaid(i,k)}))
     .sort((a,b)=>a.d-b.d||a.name.localeCompare(b.name));
+}
+const closureEvents=(scope,key)=>state[scope].monthClosures?.[key]||{};
+function editablePayment(scope,key){
+  const events=closureEvents(scope,key), heads=globalThis.VasteLastenMonthClose.heads(events);
+  if(!heads.length||(heads.length===1&&events[heads[0]].rows===null)) return true;
+  toast('Open deze maand in de betrokken kluis om een betaling te wijzigen.');
+  return false;
+}
+function displayedMonth(items,y,m){
+  const key=mkey(y,m), live=monthList(items,y,m), rows=[];
+  for(const scope of STORES){
+    if(ui.filter!=='alle'&&ui.filter!==scope) continue;
+    const events=closureEvents(scope,key), heads=globalThis.VasteLastenMonthClose.heads(events);
+    if(heads.length>1) continue;
+    const closed=events[heads[0]]?.rows;
+    if(closed) rows.push(...closed.map(row=>({...row,joint:scope==='samen',closed:true})));
+    else rows.push(...live.filter(row=>stOf(row)===scope));
+  }
+  return rows.sort((a,b)=>a.d-b.d||a.name.localeCompare(b.name));
+}
+function closureBlock(scope,key){
+  const events=closureEvents(scope,key), heads=globalThis.VasteLastenMonthClose.heads(events);
+  const versions=Object.entries(events).sort(([,a],[,b])=>b.at-a.at);
+  const label=scope==='samen'?'Gezamenlijke kluis':'Eigen kluis';
+  const date=at=>new Date(at).toLocaleString('nl-NL',{dateStyle:'short',timeStyle:'short'});
+  const button=(action,text)=>'<button type="button" class="btn small" data-month-close="'+scope+
+    '" data-month-action="'+esc(action)+'">'+text+'</button>';
+  const list=rows=>rows.length?'<ul class="movers">'+rows.map(row=>'<li><span>'+esc(row.name)+
+    ' · '+esc(row.category)+' · '+(row.paid?'betaald':'open')+'</span><span class="num">'+fmt(row.amount)+
+    ' (gepland '+fmt(row.planned)+')</span></li>').join('')+'</ul>':
+    '<p class="note">Geen afschrijvingen.</p>';
+  const closed=events[heads[0]]?.rows!==null&&heads.length===1;
+  let control;
+  if(heads.length>1){
+    control='<p role="status">Er zijn meerdere versies. Kies welke versie voor deze kluis geldt.</p>'+
+      heads.map(id=>'<details><summary>'+date(events[id].at)+' · '+(events[id].rows?'Afgesloten':'Heropend')+
+        '</summary>'+(events[id].rows?list(events[id].rows):'')+button(id,'Deze versie kiezen')+'</details>').join('');
+  }else if(closed){
+    control='<p class="note">Afgesloten · '+date(events[heads[0]].at)+'</p>'+button('reopen','Maand heropenen');
+  }else control=key<=mkey(today().y,today().m)?button('close','Maand afsluiten'):'';
+  const history=versions.filter(([id,event])=>event.rows&&(!closed||id!==heads[0]));
+  if(!control&&!history.length) return '';
+  return '<div class="panel"><h4>'+label+'</h4>'+control+(history.length?
+    '<details><summary>Eerdere afsluitingen ('+history.length+')</summary>'+
+    history.map(([,event])=>'<details><summary>'+date(event.at)+'</summary>'+list(event.rows)+'</details>').join('')+
+    '</details>':'')+'</div>';
+}
+function changeMonthClosure(button){
+  if(needVer){needToast();return;}
+  if(coreMode&&!coreReady) return;
+  const scope=button.dataset.monthClose, action=button.dataset.monthAction, key=mkey(view.y,view.m);
+  if(!STORES.includes(scope)) return;
+  const events=closureEvents(scope,key), api=globalThis.VasteLastenMonthClose, heads=api.heads(events);
+  let rows;
+  if(action==='close'&&heads.length<=1&&(!heads.length||events[heads[0]].rows===null)&&key<=mkey(today().y,today().m)){
+    rows=monthList(all().filter(item=>!item.example&&stOf(item)===scope),view.y,view.m).map(item=>({
+      id:item.id,name:item.name,category:cat(item.cat).name,amount:item.amount,planned:item.planned,
+      split:item.joint?p1pct(item):100,d:item.d,paid:item.paid
+    }));
+  }else if(action==='reopen'&&heads.length===1&&events[heads[0]].rows!==null) rows=null;
+  else if(heads.length>1&&heads.includes(action)) rows=events[action].rows;
+  else return;
+  state[scope].monthClosures={...state[scope].monthClosures,[key]:api.append(events,crypto.randomUUID(),rows)};
+  state[scope].minApp=MERGE.minApp(state[scope].minApp,APP_VERSION);
+  save(); render();
 }
 const sumAmt=a=>a.reduce((s,i)=>s+i.amount,0);
 /* dagen tot een afschrijving (negatief = datum voorbij) */
@@ -651,7 +718,15 @@ function render(){
   const T=today();
   $('monthLabel').textContent=MONTHS[view.m]+' '+view.y;
   $('thisMonth').hidden=view.y===T.y&&view.m===T.m;
-  const list=monthList(items,view.y,view.m);
+  const key=mkey(view.y,view.m);
+  const scopes=STORES.filter(scope=>ui.filter==='alle'||scope===ui.filter);
+  const panel=$('monthClosePanel');
+  const panelOpen=panel.querySelector('details')?.open||scopes.some(scope=>Object.keys(closureEvents(scope,key)).length);
+  const controls=scopes.map(scope=>closureBlock(scope,key)).join('');
+  panel.innerHTML=controls?'<details'+(panelOpen?' open':'')+'><summary>Maandafsluiting</summary>'+controls+'</details>':'';
+  const list=displayedMonth(items,view.y,view.m);
+  const hasClosureConflict=scopes.some(scope=>globalThis.VasteLastenMonthClose.heads(closureEvents(scope,key)).length>1);
+  $('v-maand').querySelector('.summary').hidden=hasClosureConflict;
   const total=sumAmt(list), paid=sumAmt(list.filter(i=>i.paid));
   const mine=list.reduce((s,i)=>s+myAmt(i,i.amount),0);
   $('dueLbl').textContent={alle:'Af te schrijven',samen:'Gezamenlijk af te schrijven',eigen:'Eigen lasten af te schrijven'}[ui.filter];
@@ -664,7 +739,8 @@ function render(){
   $('paidBar').value=total?paid/total*100:0;
   const nPaid=list.filter(i=>i.paid).length;
   $('countNote').textContent=list.length?nPaid+' van '+list.length+' afgevinkt':'';
-  renderMonth(list); renderLasten(items); renderOverview(items);
+  if(hasClosureConflict) $('maandList').innerHTML=''; else renderMonth(list);
+  renderLasten(items); renderOverview(items);
   renderDevicePanel(); renderInstall(); renderSetState(); renderConflictReview(); renderCr06Fixture();
   if(!$('splitPanel').contains(document.activeElement)) renderSplitPanel();
   renderCatPanel(); renderIncomePanel(); renderPayPanel(); fillYears();
@@ -708,6 +784,12 @@ const emptyMsg=()=>({alle:'Nog geen vaste lasten. Voeg je hypotheek, verzekering
 /* één regel in een maandlijst; tik op de naam om te bewerken, op het vakje om af te vinken */
 function rowHtml(i,y,m){
   const k=mkey(y,m), pl=Math.abs(i.amount-i.planned)>=0.005;
+  if(i.closed) return '<div class="row mrow'+(i.paid?' paid':'')+'">'+
+    '<div class="day"><span class="num">'+i.d+'</span><small>'+MONTHS[m].slice(0,3)+'</small></div>'+
+    '<div class="mid"><span class="name">'+esc(i.name)+'</span><span class="amts"><span class="amt num">'+fmt(i.amount)+'</span>'+
+    (pl?'<span class="sub num">Gepland '+fmt(i.planned)+'</span>':'')+
+    (i.joint?'<span class="sub num">jij '+fmt(myAmt(i,i.amount))+'</span>':'')+'</span>'+
+    '<span class="meta">'+esc(i.category)+' · '+(i.paid?'Betaald':'Open')+'</span></div></div>';
   return '<div class="row mrow'+(i.paid?' paid':'')+'">'+
     '<div class="day"><span class="num">'+i.d+'</span><small>'+MONTHS[m].slice(0,3)+'</small></div>'+
     '<div class="mid">'+
@@ -720,7 +802,7 @@ function rowHtml(i,y,m){
 }
 function renderMonth(list){
   const el=$('maandList');
-  if(!shown().length){el.innerHTML='<div class="empty">'+emptyMsg()+'</div>';return;}
+  if(!list.length&&!shown().length){el.innerHTML='<div class="empty">'+emptyMsg()+'</div>';return;}
   if(!list.length){el.innerHTML='<div class="empty">Geen afschrijvingen in '+MONTHS[view.m]+'.</div>';return;}
   const open=list.filter(i=>!i.paid), done=list.filter(i=>i.paid);
   const T=today(), past=view.y*12+view.m<T.y*12+T.m, now=view.y===T.y&&view.m===T.m;
@@ -2580,7 +2662,9 @@ function asNewest(old,cur,t){
   }
   for(const k of ['meta','inc','prof']){ if(cur[k]!==undefined) out[k]=cur[k]; else delete out[k]; }
   out.minApp=MERGE.minApp(old.minApp,cur.minApp);
-  if(cur.schema===3) out.schema=3;
+  if(cur.schema>=3) out.schema=Math.max(old.schema||0,cur.schema);
+  if(old.monthClosures||cur.monthClosures)
+    out.monthClosures=globalThis.VasteLastenMonthClose.merge(old.monthClosures,cur.monthClosures);
   return out;
 }
 async function restoreFrom(sha){
@@ -2679,13 +2763,21 @@ document.addEventListener('click',e=>{
   if(catPickOpen&&!e.target.closest('#catPick')) closeCatPick();
   if(e.target.closest('#needBtn')){checkUpdate(true).then(applyUpdate); return;}
   if(needVer&&e.target.closest('[data-toggle],[data-add],[data-edit],[data-amt],[data-scen],#addBtn,#addBtn2')){e.stopImmediatePropagation(); e.preventDefault(); needToast(); return;}
+  const close=e.target.closest('[data-month-close]');
+  if(close){changeMonthClosure(close);return;}
   const t=e.target.closest('[data-toggle]');
   if(t){const f=findItem(t.dataset.toggle); if(!f) return;
     const k=t.dataset.key||mkey(view.y,view.m), P=state[f.st].paid;
+    if(!editablePayment(f.st,k)) return;
     setPaid(f,k,!(P[k]&&P[k][f.item.id]&&P[k][f.item.id].p)); save(); render(); return;}
   if(e.target.closest('[data-add]')){openForm(null); return;}
   const scb=e.target.closest('[data-scen]'); if(scb){openScen(scb.dataset.scen||null); return;}
-  const am=e.target.closest('[data-amt]'); if(am){openAmt(am.dataset.amt,am.dataset.key); return;}
+  const am=e.target.closest('[data-amt]');
+  if(am){
+    const item=findItem(am.dataset.amt);
+    if(item&&editablePayment(item.st,am.dataset.key)) openAmt(am.dataset.amt,am.dataset.key);
+    return;
+  }
   const ed=e.target.closest('[data-edit]'); if(ed){const f=findItem(ed.dataset.edit); if(f) openForm(f); return;}
   const go=e.target.closest('[data-goto]'); if(go){const T=today(); view={y:T.y,m:T.m}; showTab(go.dataset.goto); render(); toTop(); return;}
   const bar=e.target.closest('[data-month]'); if(bar){view={y:today().y,m:+bar.dataset.month}; showTab('maand'); render(); toTop(); return;}
@@ -3009,12 +3101,13 @@ function openAmt(id,k){
 const closeAmt=()=>{$('amtScrim').hidden=true; amtCtx=null;};
 $('amtCancel').onclick=closeAmt;
 $('amtScrim').addEventListener('click',e=>{if(e.target===$('amtScrim')) closeAmt();});
-$('amtReset').onclick=()=>{const {f,k}=amtCtx, P=state[f.st].paid; setPaid(f,k,!!(P[k]&&P[k][f.item.id]&&P[k][f.item.id].p),{a:null}); closeAmt(); save(); render(); toast('Gepland bedrag hersteld');};
+$('amtReset').onclick=()=>{const {f,k}=amtCtx, P=state[f.st].paid; if(!editablePayment(f.st,k)) return; setPaid(f,k,!!(P[k]&&P[k][f.item.id]&&P[k][f.item.id].p),{a:null}); closeAmt(); save(); render(); toast('Gepland bedrag hersteld');};
 $('amtForm').addEventListener('submit',e=>{
   e.preventDefault();
   const v=parseAmount($('amt-v').value);
   if(!(v>=0)){$('amtErr').textContent='Vul een bedrag in, bijvoorbeeld 312,40.';return;}
   const {f,k,planned}=amtCtx;
+  if(!editablePayment(f.st,k)) return;
   setPaid(f,k,true,{a:Math.abs(v-planned)<0.005?null:v}); closeAmt(); save(); render(); toast('Opgeslagen als betaald');
 });
 

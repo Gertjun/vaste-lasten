@@ -47,6 +47,7 @@ const appContext = {
   MERGE: {
     cats: byId, inc: (a, b) => ({ p1: newest(a && a.p1, b && b.p1), p2: newest(a && a.p2, b && b.p2) }),
     prof: newest, settle: byId, scen: byId, minApp: (a, b) => a || b,
+    monthClosures: globalThis.VasteLastenMonthClose.merge,
   },
   canon,
   prune: value => value,
@@ -1080,6 +1081,45 @@ test('a schema-2 client cannot overwrite an encrypted vault after a start month 
     assert.equal(payload.schema, 3);
     assert.equal(payload.items.find(item => item.id === 'copy').startYm, '2027-01');
     assert.ok(payload.items.some(item => item.id === 'old-edit'));
+  } finally {
+    globalThis.fetch = previousFetch;
+    await harness.dispose();
+  }
+});
+
+test('encrypted sync preserves both offline month closures until a choice is synced', async () => {
+  const previousFetch = globalThis.fetch;
+  const harness = await createRemoteSyncHarness('month-closure', { ...base(), schema: 3 });
+  const api = globalThis.VasteLastenMonthClose;
+  const key = '2027-01';
+  const row = { id: 'synthetic', name: 'Testlast', category: 'Overig', planned: 22,
+    split: 50, d: 1, paid: true };
+  const supported = { ...harness.options, schemaVersion: 4 };
+  try {
+    await harness.vaultA.setData({
+      ...harness.vaultA.getData(), schema: 4,
+      monthClosures: { [key]: api.append({}, 'closure-a', [{ ...row, amount: 25 }], 1) },
+    });
+    await harness.syncA.syncNow(supported);
+    const originalRemote = structuredClone(harness.remote());
+    await assert.rejects(harness.syncB.syncNow({ ...harness.options, schemaVersion: 3 }),
+      { name: 'UpdateRequiredError' });
+    assert.deepEqual(harness.remote(), originalRemote);
+    await harness.vaultB.setData({
+      ...harness.vaultB.getData(), schema: 4,
+      monthClosures: { [key]: api.append({}, 'closure-b', [{ ...row, amount: 30 }], 1) },
+    });
+    await harness.syncB.syncNow(supported);
+    const candidates = harness.vaultB.getData().monthClosures[key];
+    assert.deepEqual(api.heads(candidates), ['closure-a', 'closure-b']);
+    const chosen = api.append(candidates, 'resolution', candidates['closure-a'].rows, 2);
+    await harness.vaultB.setData({ ...harness.vaultB.getData(), monthClosures: { [key]: chosen } });
+    await harness.syncB.syncNow(supported);
+    await harness.syncA.syncNow(supported);
+    const restored = harness.vaultA.getData().monthClosures[key];
+    assert.deepEqual(api.heads(restored), ['resolution']);
+    assert.equal(restored.resolution.rows[0].amount, 25);
+    assert.equal(restored['closure-b'].rows[0].amount, 30);
   } finally {
     globalThis.fetch = previousFetch;
     await harness.dispose();

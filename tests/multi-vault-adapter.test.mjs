@@ -278,7 +278,7 @@ test('normal online unlock merges existing shared-vault data without applying th
   });
   assert.equal(result.result, 'synced');
   assert.deepEqual(result.data.items.map((item) => item.id).sort(), ['local-existing', 'remote-existing']);
-  assert.equal(syncOptions.schemaVersion, 3);
+  assert.equal(syncOptions.schemaVersion, 4);
   assert.equal(result.data.domain, 'shared');
 });
 
@@ -580,4 +580,33 @@ test('Core-opslaggrens weigert een ander domein of werkruimte zonder lokale writ
   } finally {
     for (const entry of Object.values(registry)) await entry.vault.dispose();
   }
+});
+
+test('maandafsluiting bewaart offline versies en verhoogt alleen het schema van de betrokken kluis', () => {
+  const close = globalThis.VasteLastenMonthClose;
+  const row = { id: 'synthetic', name: 'Testlast', category: 'Overig', amount: 25, planned: 22,
+    split: 100, d: 1, paid: true };
+  const initial = close.append({}, 'first-close', [row], 1);
+  const left = close.append(initial, 'reopen-left', null, 2);
+  const right = close.append(initial, 'reopen-right', null, 2);
+  const rightClosed = close.append(right, 'close-right', [{ ...row, amount: 27 }], 3);
+  const month = '2027-01';
+  const merged = close.merge({ [month]: left }, { [month]: rightClosed });
+  assert.deepEqual(close.heads(merged[month]), ['close-right', 'reopen-left']);
+  assert.deepEqual(close.merge({ [month]: rightClosed }, { [month]: left }), merged);
+  const resolved = close.append(merged[month], 'resolution', merged[month]['close-right'].rows, 3);
+  assert.deepEqual(close.heads(resolved), ['resolution']);
+  assert.equal(resolved['first-close'].rows[0].amount, 25);
+  assert.equal(resolved.resolution.rows[0].amount, 27);
+
+  const payloads = splitLegacyState({ samen: store(), eigen: store([], { monthClosures: { [month]: resolved } }) }, 'p1');
+  assert.equal(payloads.shared.schema, 2);
+  assert.equal(payloads.shared.monthClosures, undefined);
+  const personal = payloads['personal-p1'];
+  assert.equal(personal.schema, 4);
+  assert.equal(validateDomainPayload(personal, 'personal-p1'), personal);
+  assert.throws(() => validateDomainPayload({ ...personal, schema: 3 }, 'personal-p1'), /Core-schema 4/);
+  const invalid = structuredClone(personal);
+  invalid.monthClosures[month].resolution.parents.push('unknown-event');
+  assert.throws(() => validateDomainPayload(invalid, 'personal-p1'), /Ongeldige versie/);
 });

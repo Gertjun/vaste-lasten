@@ -11,6 +11,7 @@ const PRECACHE=[
   "./css/base.css",
   "./css/app.css",
   "./js/app.js",
+  "./js/month-close.js",
   "./js/core/biometric-factory.js",
   "./js/core/biometric.js",
   "./js/core/crypto.js",
