@@ -2744,6 +2744,7 @@ function appBackupSnapshot(){
   const clean=st=>{
     const value=structuredClone(state[st]);
     delete value.schema; delete value.domain; delete value.__pwaSync; delete value.monthClosures;
+    if(st==='samen') delete value.scen;
     return value;
   };
   return {v:2,samen:clean('samen'),eigen:clean('eigen')};

@@ -192,6 +192,43 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(SimpleHTTPRequestHandler, dir
             expect(page.locator('#dueTotal')).to_contain_text('51,00')
             expect(page.locator('#monthClosePanel')).to_contain_text('Eerdere afsluitingen (1)')
             print('OK onversleutelde back-up bevat geen afsluitingen en terugzetten behoudt de versies')
+            page.locator('#t-inzicht').click()
+            page.locator('#v-inzicht [data-scen=""]').click()
+            expect(page.locator('#sc-name')).to_be_focused()
+            page.locator('#sc-name').fill('Privé proefdraaien')
+            page.locator('#sc-add').click()
+            page.locator('.sa-n').fill('Fictieve scenario-uitgave')
+            page.locator('.sa-a').fill('99')
+            expect(page.locator('#sc-res tr').filter(has_text='Totale vaste lasten')).to_contain_text('99,00')
+            page.locator('#scenForm [type="submit"]').click()
+            scenario = page.locator('.scen-item').filter(has_text='Privé proefdraaien')
+            expect(scenario).to_be_visible()
+
+            page.locator('#t-instellingen').click()
+            page.locator('#vlCoreSettingsMenu [data-vl-page="backup"]').click()
+            page.locator('#bkText').clear()
+            page.locator('#copyBk').click()
+            expect(page.locator('#bkText')).not_to_have_value('')
+            saved = json.loads(page.locator('#bkText').input_value())
+            assert 'scen' not in saved['samen']
+            assert {item['name'] for item in saved['eigen']['scen'].values()} == {'Privé proefdraaien'}
+            backup['samen']['scen'] = saved['eigen']['scen']
+            page.locator('#bkText').fill(json.dumps(backup))
+            page.locator('#restoreBk').click()
+            expect(page.locator('#toast')).to_contain_text('teruggezet')
+            page.locator('#copyBk').click()
+            expect(page.locator('#toast')).to_contain_text('Back-up staat in het tekstvak')
+            restored = json.loads(page.locator('#bkText').input_value())
+            assert 'scen' not in restored['samen']
+            assert restored['eigen']['scen'] == saved['eigen']['scen']
+            page.locator('#vlSettingsBack').click()
+            page.locator('#vlCoreSettingsMenu [data-vl-page="data"]').click()
+            with page.expect_download() as downloaded:
+                page.locator('#x-csv').click()
+            with open(downloaded.value.path(), encoding='utf-8-sig') as exported:
+                csv_text = exported.read()
+            assert 'Fictieve scenario-uitgave' not in csv_text and 'Privé proefdraaien' not in csv_text
+            print('OK persoonlijk scenario behouden bij herstel, geweerd uit gezamenlijke kluis en CSV')
             assert not errors, errors
             context.close()
     finally:
