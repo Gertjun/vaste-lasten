@@ -3,6 +3,10 @@
 > **Dit bestand (verleden):** per versie wat er voor de gebruiker veranderde, nieuwste bovenaan, met achter de versie de roadmappunten die erin zijn gebouwd.
 > **Niet hier:** waarom → [`DECISIONS.md`](DECISIONS.md); wat er nog moet → [`ROADMAP.md`](ROADMAP.md).
 
+## 3.10.2 — ontwikkelkandidaat
+
+- Synchronisatiedetails voor de gezamenlijke en de actieve persoonlijke kluis.
+
 ## 3.10.1 — 25 november 2026
 
 - Hersteld: de Core-menu- en loginopmaak wordt uitsluitend binnen deze schermen toegepast. Regressietests controleren nu de toegepaste menu- en loginopmaak.

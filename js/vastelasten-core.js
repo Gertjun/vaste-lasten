@@ -167,6 +167,24 @@ export function createVasteLastenCore({
     };
   }
 
+  function getSyncDetails() {
+    requireSession();
+    return activeIds().map((id) => {
+      const { vault } = registry[id];
+      const { dirty, lastSyncAt } = vault.getSyncMeta();
+      const { pending, lastError } = vault.getStorageStatus();
+      return {
+        scope: id === 'shared' ? 'shared' : 'personal',
+        configured: settings !== null,
+        lastConfirmedAt: Number.isFinite(lastSyncAt) && lastSyncAt > 0 && lastSyncAt <= 8.64e15
+          ? lastSyncAt : null,
+        dirty: dirty === true,
+        pendingStorage: pending === true,
+        storageError: pending === true && !!lastError,
+      };
+    });
+  }
+
   function syncOptions(id) {
     if (!settings) throw new Error('Er is nog geen actieve GitHub-verbinding; synchroniseren kan pas na verbinden.');
     const spec = domains[id];
@@ -816,6 +834,7 @@ export function createVasteLastenCore({
     initializeEmptyLocal,
     migrate,
     getState,
+    getSyncDetails,
     persistState,
     flushLocal,
     sync,
