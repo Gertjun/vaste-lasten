@@ -2367,6 +2367,40 @@ async function resetLocalCoreForSetup(){
   state={samen:EMPTY(),eigen:EMPTY()};
   renderCoreGate(); renderSyncPanel();
 }
+async function downloadRejectedCoreVault(){
+  const profile=coreProfile;
+  const person=profile?.me;
+  const scope=$('core-recovery-scope')?.value;
+  const field=$('core-recovery-password');
+  const password=field?.value||'';
+  if(coreReady||!profile||!password) throw new SyncError('Vul het wachtwoord van de gekozen kluis in.');
+  const button=$('core-recovery-download');
+  const message=$('core-recovery-err');
+  field.value='';
+  try{
+    const runtime=await ensureCoreRuntime();
+    if(coreReady||coreProfile!==profile) throw new SyncError('De actieve administratie is gewijzigd.');
+    const envelope=await runtime.exportRejectedVault({person,scope,password});
+    if(coreReady||coreProfile!==profile||coreRuntime!==runtime) throw new SyncError('De actieve administratie is gewijzigd.');
+    const file=scope==='shared'?'vaste-lasten-herstel-gezamenlijk.json':'vaste-lasten-herstel-eigen.json';
+    download(file,new Blob([JSON.stringify(envelope,null,2)],{type:'application/json'}));
+    if(message) message.textContent='Versleutelde herstelkopie gedownload.';
+  }finally{
+    if(button){button.disabled=false; button.textContent='Herstelkopie downloaden';}
+  }
+}
+
+function coreRecoveryHtml(){
+  return '<details class="core-token-details"><summary>Herstelkopie bij ongeldige kluisinhoud</summary>'+
+    '<p class="hint">Download de bestaande versleutelde kopie als een kluis door ongeldige inhoud gesloten blijft.</p>'+
+    '<div class="field"><label for="core-recovery-scope">Kies kluis</label><select id="core-recovery-scope">'+
+    '<option value="shared">Gezamenlijke kluis</option><option value="personal">Jouw persoonlijke kluis</option></select></div>'+
+    '<div class="field"><label for="core-recovery-password">Wachtwoord van de gekozen kluis</label>'+
+    '<input id="core-recovery-password" type="password" autocomplete="current-password"></div>'+
+    '<div class="err" role="status" id="core-recovery-err"></div>'+
+    '<button type="button" class="btn" id="core-recovery-download">Herstelkopie downloaden</button></details>';
+}
+
 function renderCoreGate(){
   const firstStart=coreSetupMode||(!coreMode&&!cfg);
   if(!coreSetupMode&&((coreMode&&coreReady)||(!coreMode&&cfg)||(firstStart&&vaultChoiceDismissed))){
@@ -2393,6 +2427,7 @@ function renderCoreGate(){
     (firstStart?'<p class="muted">Je gegevens worden versleuteld op dit apparaat bewaard en kunnen via je eigen private GitHub-repository synchroniseren.</p>'+coreWorkspaceChooserHtml()+'<div class="segmented" role="tablist" aria-label="Gegevenskluis"><button type="button" role="tab" aria-selected="'+(coreSetupTab==='new')+'" data-vl-setup="new">Nieuw beginnen</button><button type="button" role="tab" aria-selected="'+(coreSetupTab==='link')+'" data-vl-setup="link">Bestaande koppelen</button></div><div class="vl-auth-form"'+(coreSetupTab==='link'?'':' hidden')+'>'+coreFirstStartConnectHtml()+'</div><div class="vl-auth-form"'+(coreSetupTab==='new'?'':' hidden')+'>'+coreEmptySetupHtml()+'</div>'+'<div class="btns"><button class="btn" id="core-vault-existing">Oude synchronisatie-instellingen openen</button>'+(coreSetupMode&&coreProfile?'<button class="btn danger" id="core-reset-local">Lokale kluizen van deze administratie vervangen</button>':'')+'</div>' : '<p class="muted">'+esc(coreProfile?.name||'Mijn administratie')+'</p>')+
     ((!firstStart&&(cfg||coreProfile?.localOnly))?biometricControls+'<div class="vl-auth-form stack">'+passwordControls+'</div>'+
       '<div class="btns"><button class="btn btn-small btn-ghost" id="core-vault-setup">Kies kluis</button><button class="btn btn-small btn-ghost" id="core-new-workspace">Nieuwe kluis</button></div>'+
+      coreRecoveryHtml()+
       (cfg&&!coreProfile?.localOnly?'<details class="core-token-details"><summary>GitHub-token opnieuw invoeren</summary><p class="hint">Nodig na een nieuwe installatie of als je token is verlopen. De token wordt versleuteld in de lokale beveiligde opslag bewaard.</p><div class="field"><label for="core-token">GitHub-token</label><input id="core-token" type="password" autocomplete="off" spellcheck="false"></div><div class="err" id="core-token-err"></div><button class="btn" id="core-token-save">Verbinding herstellen</button></details>':'')
       :(firstStart?'':'<p class="note">De Core-kluizen zijn aanwezig, maar de lokale repository-instellingen ontbreken. Herstel eerst de koppeling.</p>'))+
     '</section>';
@@ -2677,6 +2712,7 @@ document.addEventListener('click',e=>{
     renderCoreGate();
     $('coreEmptySetup')?.scrollIntoView({behavior:'smooth',block:'start'});
   }
+  if(id==='core-recovery-download') busy(id,'Controleren…',downloadRejectedCoreVault,'core-recovery-err');
   if(id==='core-personal-verify') busy(id,'Controleren…',verifyOwnCorePassword,'core-gate-err');
   if(id==='core-gate-back'){
     coreGateStep='personal'; pendingPersonalPassword='';

@@ -764,6 +764,23 @@ export function createVasteLastenCore({
     return isBiometricEnrolled(person);
   }
 
+  async function exportRejectedVault({ person, scope, password }) {
+    if (session) throw new Error('Vergrendel beide kluizen voordat je een herstelkopie downloadt.');
+    if (!['p1', 'p2'].includes(person) || !['shared', 'personal'].includes(scope)) {
+      throw new Error('Kies een actieve kluis van deze administratie.');
+    }
+    const id = scope === 'shared' ? 'shared' : `personal-${person}`;
+    const { vault, lock } = registry[id];
+    if (!vault.hasVault()) throw new Error('Er is geen lokale envelop voor deze kluis.');
+    const handle = await lock.acquireSessionLock();
+    if (!handle) throw new Error('Sluit of vergrendel deze kluis in het andere tabblad.');
+    try {
+      return await vault.exportInvalidLocalEnvelope(password);
+    } finally {
+      await handle.release();
+    }
+  }
+
   async function restoreDomain(id, envelope, asNewest) {
     requireSession();
     if (!settings) throw new Error('Herstellen vereist een actieve GitHub-verbinding.');
@@ -843,6 +860,7 @@ export function createVasteLastenCore({
     enrollBiometric,
     enrollExistingBiometric,
     restoreDomain,
+    exportRejectedVault,
     hasVault,
     resetLocalVaults,
     dispose,
