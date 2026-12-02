@@ -21,6 +21,7 @@ export function mergeBackupState({ backup, currentState, stores, merge, now = Da
       del: current.del,
       paid: current.paid,
       meta: current.meta,
+      ...(current.monthClosures ? { monthClosures: current.monthClosures, minApp: current.minApp } : {}),
     }, incoming);
     nextState[store].items.forEach(item => { delete nextState[store].del[item.id]; });
   }

@@ -548,7 +548,7 @@ function closureBlock(scope,key){
 }
 function changeMonthClosure(button){
   if(needVer){needToast();return;}
-  if(coreMode&&!coreReady) return;
+  if(!coreMode||!coreReady) return;
   const scope=button.dataset.monthClose, action=button.dataset.monthAction, key=mkey(view.y,view.m);
   if(!STORES.includes(scope)) return;
   const events=closureEvents(scope,key), api=globalThis.VasteLastenMonthClose, heads=api.heads(events);
@@ -722,7 +722,7 @@ function render(){
   const scopes=STORES.filter(scope=>ui.filter==='alle'||scope===ui.filter);
   const panel=$('monthClosePanel');
   const panelOpen=panel.querySelector('details')?.open||scopes.some(scope=>Object.keys(closureEvents(scope,key)).length);
-  const controls=scopes.map(scope=>closureBlock(scope,key)).join('');
+  const controls=coreMode&&coreReady?scopes.map(scope=>closureBlock(scope,key)).join(''):'';
   panel.innerHTML=controls?'<details'+(panelOpen?' open':'')+'><summary>Maandafsluiting</summary>'+controls+'</details>':'';
   const list=displayedMonth(items,view.y,view.m);
   const hasClosureConflict=scopes.some(scope=>globalThis.VasteLastenMonthClose.heads(closureEvents(scope,key)).length>1);
@@ -2743,7 +2743,7 @@ $('syncPill').onclick=()=>{showTab('instellingen'); openGroup('sync'); $('syncPa
 function appBackupSnapshot(){
   const clean=st=>{
     const value=structuredClone(state[st]);
-    delete value.schema; delete value.domain; delete value.__pwaSync;
+    delete value.schema; delete value.domain; delete value.__pwaSync; delete value.monthClosures;
     return value;
   };
   return {v:2,samen:clean('samen'),eigen:clean('eigen')};
@@ -2888,7 +2888,8 @@ async function restore(txt){
   let backup;
   try{
     backup=migrateAll(JSON.parse(txt));
-    if(!backup) throw new Error('ongeldige back-up');
+    if(!backup||(!coreMode&&STORES.some(scope=>Object.hasOwn(backup[scope],'monthClosures'))))
+      throw new Error('ongeldige back-up');
   }catch(e){
     toast('Dit is geen geldige back-up. Plak de volledige tekst die je eerder kopieerde.');
     return;

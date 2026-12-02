@@ -4,6 +4,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from threading import Thread
 
 import csv
+import json
 
 import _vl
 from playwright.sync_api import expect, sync_playwright
@@ -177,6 +178,20 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(SimpleHTTPRequestHandler, dir
             expect(page.locator('#dueTotal')).to_contain_text('30,00')
             expect(page.get_by_role('button', name='Maand heropenen', exact=True)).to_have_count(0)
             print('OK persoonlijke maandafsluiting, heropenen en nieuwe versie met eerdere afsluiting')
+            page.locator('#t-instellingen').click()
+            page.locator('#vlCoreSettingsMenu [data-vl-page="backup"]').click()
+            page.evaluate("() => { navigator.clipboard.writeText = () => Promise.reject(new Error('test fallback')); }")
+            page.locator('#copyBk').click()
+            expect(page.locator('#bkText')).not_to_have_value('')
+            backup = json.loads(page.locator('#bkText').input_value())
+            assert 'monthClosures' not in backup['samen'] and 'monthClosures' not in backup['eigen']
+            page.locator('#restoreBk').click()
+            expect(page.locator('#toast')).to_contain_text('teruggezet')
+            page.locator('#t-maand').click()
+            page.locator('#filters [data-filter="eigen"]').click()
+            expect(page.locator('#dueTotal')).to_contain_text('51,00')
+            expect(page.locator('#monthClosePanel')).to_contain_text('Eerdere afsluitingen (1)')
+            print('OK onversleutelde back-up bevat geen afsluitingen en terugzetten behoudt de versies')
             assert not errors, errors
             context.close()
     finally:
