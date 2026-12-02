@@ -902,7 +902,7 @@ function renderOverview(items){
       (up.length?'<div><div class="lbl">Grootste stijgers</div><ul class="movers">'+up.map(mover).join('')+'</ul></div>':'')+
       (down.length?'<div><div class="lbl">Gedaald</div><ul class="movers">'+down.map(mover).join('')+'</ul></div>':'')+
       (catList.length>1?'<div><div class="lbl">Per categorie</div><ul class="movers">'+catList.map(x=>'<li><span><span class="dot" style="background:var('+x.c.c+')"></span>'+esc(x.c.name)+'</span><span class="num '+(x.d>0?'up':'down')+'">'+eurTxt(x.d)+'</span></li>').join('')+'</ul></div>':''))+
-    '<div class="note">Op basis van je prijsgeschiedenis, eenmalige posten en ingevulde werkelijke bedragen. Lasten tellen voor '+(T.y-1)+' mee alsof ze toen ook liepen.</div></div>';
+    '<div class="note">Op basis van je prijsgeschiedenis, eenmalige posten en ingevulde werkelijke bedragen. Terugkerende lasten zonder ingangsmaand tellen voor '+(T.y-1)+' mee alsof ze toen ook liepen.</div></div>';
   /* inkomen en wat er overblijft: altijd jouw deel van al je lopende lasten, los van het filter */
   let hIncome='';
   const inc=myIncome();
