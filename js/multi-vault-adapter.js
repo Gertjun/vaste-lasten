@@ -130,7 +130,10 @@ export function createVaultRegistry({
   const registry = {};
   try {
     for (const [id, spec] of Object.entries(domains)) {
-      const vault = createVault({ storagePrefix: spec.storagePrefix, kdfIterations, storage });
+      const vault = createVault({
+        storagePrefix: spec.storagePrefix, kdfIterations, storage,
+        validatePayload: (payload) => !!validateDomainPayload(payload, id, domains),
+      });
       registry[id] = { vault, path: spec.path, storage };
       registry[id].sync = createSync({ vault, appName });
       registry[id].lock = createSessionLock({ storagePrefix: spec.storagePrefix });
