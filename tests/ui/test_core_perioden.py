@@ -3,6 +3,8 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from threading import Thread
 
+import csv
+
 import _vl
 from playwright.sync_api import expect, sync_playwright
 
@@ -104,6 +106,52 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(SimpleHTTPRequestHandler, dir
             page.locator('#filters [data-filter="samen"]').click()
             expect(drivers).to_have_count(0)
             print('OK jaarverschil: € 24 prijs + € 240 gewijzigde afschrijvingen + € 3 betaalafwijking')
+            page.locator('#t-instellingen').click()
+            page.locator('#vlCoreSettingsMenu [data-vl-page="huis"]').click()
+            page.locator('#cat-new').fill('Synthetische categorie')
+            page.locator('#cat-add').click()
+            category = page.locator('#catPanel .catrow').filter(has_text='Synthetische categorie')
+            expect(category).to_have_count(1)
+
+            page.locator('#t-lasten').click()
+            page.locator('#filters [data-filter="eigen"]').click()
+            page.get_by_role('button', name='Eigen testlast bewerken', exact=True).click()
+            expect(page.locator('#f-name')).to_be_focused()
+            page.locator('#f-cat').select_option(label='Synthetische categorie')
+            page.locator('#form [type="submit"]').click()
+            expect(page.locator('#scrim')).to_be_hidden()
+            page.locator('#t-inzicht').click()
+            category_total = page.locator('.ov-cats .cat-row').filter(has_text='Synthetische categorie')
+            expect(category_total).to_contain_text('22,00')
+            page.locator('#filters [data-filter="samen"]').click()
+            expect(category_total).to_have_count(0)
+
+            page.locator('#t-instellingen').click()
+            page.locator('#vlCoreSettingsMenu [data-vl-page="data"]').click()
+            page.locator('#x-year').select_option('2027')
+            with page.expect_download() as downloaded:
+                page.locator('#x-csv').click()
+            with open(downloaded.value.path(), encoding='utf-8-sig', newline='') as exported:
+                rows = list(csv.DictReader(exported, delimiter=';'))
+            categorized = [row for row in rows if row['Categorie'] == 'Synthetische categorie']
+            assert len(categorized) == 12, categorized
+            assert {row['Naam'] for row in categorized} == {'Eigen testlast'}, categorized
+            assert sum(int(row['Gepland'].replace(',', '')) for row in categorized) == 26400
+
+            page.locator('#vlSettingsBack').click()
+            page.locator('#vlCoreSettingsMenu [data-vl-page="huis"]').click()
+            category.locator('summary').click()
+            delete_category = category.locator('[data-catdel]')
+            delete_category.click()
+            expect(delete_category).to_contain_text('1 last gaat naar Overig')
+            delete_category.click()
+            expect(category).to_have_count(0)
+            page.locator('#t-lasten').click()
+            page.locator('#filters [data-filter="eigen"]').click()
+            page.get_by_role('button', name='Eigen testlast bewerken', exact=True).click()
+            expect(page.locator('#f-cat option:checked')).to_have_text('Overig')
+            page.locator('#cancelBtn').click()
+            print('OK categorie aanmaken, toewijzen, filteren, exporteren en terugval naar Overig')
             assert not errors, errors
             context.close()
     finally:
