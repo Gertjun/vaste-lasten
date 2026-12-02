@@ -1672,7 +1672,7 @@ function renderSyncPanel(){
       el.innerHTML=h+'<div class="err">De Core-kluizen zijn lokaal aanwezig, maar de GitHub-koppeling ontbreekt. Herstel eerst de koppeling met dezelfde privé-repository.</div>';renderCoreGate();return;
     }
     if(!coreReady){
-      el.innerHTML=h+'<div class="ok-line">PWA-Core v1.4.0 is actief. De kluizen zijn vergrendeld.</div><div class="note">Ontgrendel beide kluizen om je gegevens te openen. De gezamenlijke kluis en jouw persoonlijke kluis blijven onafhankelijk versleuteld.</div>';
+      el.innerHTML=h+'<div class="ok-line">PWA-Core v1.6.0 is actief. De kluizen zijn vergrendeld.</div><div class="note">Ontgrendel beide kluizen om je gegevens te openen. De gezamenlijke kluis en jouw persoonlijke kluis blijven onafhankelijk versleuteld.</div>';
       renderCoreGate(); return;
     }
     const passkeyEnrolled=coreRuntime&&coreRuntime.isBiometricEnrolled(cfg.me);
@@ -1680,14 +1680,14 @@ function renderSyncPanel(){
       '<div class="btns">'+
       (!passkeyEnrolled?'<button class="btn" id="core-passkey-existing">Bestaande passkey koppelen</button><button class="btn" id="core-passkey">Nieuwe passkey instellen</button>':'<span class="ok-line">Passkey voor beide actieve kluizen ingesteld.</span>')+
       '</div>';
-    el.innerHTML=h+'<div class="ok-line">PWA-Core v1.4.0 · actief als <b>'+esc(nameOf(cfg.me))+'</b>.</div>'+
+    el.innerHTML=h+'<div class="ok-line">PWA-Core v1.6.0 · actief als <b>'+esc(nameOf(cfg.me))+'</b>.</div>'+
       '<div class="note">Administratie: <b>'+esc(coreProfile?.name||'Mijn administratie')+'</b>. Actieve kluizen: <code>'+esc(corePathFor('samen'))+'</code> en <code>'+esc(corePathFor('eigen'))+'</code>. De persoonlijke kluis van de andere gebruiker blijft vergrendeld.</div>'+
       (coreProfile?.workspaceId&&coreProfile.workspaceId!=='default'?'<div class="note">Kluiscode om dezelfde administratie op een ander apparaat te koppelen: <code>'+esc(coreProfile.workspaceId)+'</code>.</div>':'')+
       '<div class="err" id="s-err">'+esc(corePersistError||syncError)+'</div>'+
       coreSyncDetailsHtml()+'<div class="btns"><button class="btn" id="core-sync">Nu synchroniseren</button>'+
       (hist.open?'':'<button class="btn" id="h-open">Vorige versie herstellen</button>')+
       '<button class="btn danger" id="core-lock">Kluizen vergrendelen</button></div>'+corePairingHtml()+histHtml()+
-      '<div class="note">Je gegevens worden lokaal versleuteld opgeslagen. De synchronisatie gebruikt de gepinde PWA-Core v1.4.0-release.</div>';
+      '<div class="note">Je gegevens worden lokaal versleuteld opgeslagen. De synchronisatie gebruikt de gepinde PWA-Core v1.6.0-release.</div>';
     $('vlSecurityPanel').innerHTML='<h4>Passkey</h4><div class="err" id="vl-security-err"></div>'+passkeyControls+'<h4>Wachtwoord</h4>'+(pwc.open?'':'<button class="btn" id="pw-open">Wachtwoord wijzigen</button>')+pwHtml();
     for(const [id,value,type] of keepSecurity){const input=$(id);if(input){input.type=type;input.value=value;if(METER.includes(id))updateMeter(id);}}
     if(securityFocus&&$(securityFocus))$(securityFocus).focus();
@@ -1977,7 +1977,7 @@ async function completeDevicePairing(generation){
         if(!authorized())throw new SyncError('Koppeling geannuleerd.');
         cfg={owner,repo,me,salt:{},iter:{}};
         localStorage.setItem(CFGKEY,JSON.stringify(cfg));
-        coreProfile={version:1,id:workspaceId,workspaceId,name,storageType:'online',owner,repo,me,coreRelease:'v1.4.0',emptySetup:true};
+        coreProfile={version:1,id:workspaceId,workspaceId,name,storageType:'online',owner,repo,me,coreRelease:'v1.6.0',emptySetup:true};
         saveCoreProfile();
         localStorage.removeItem(CORE_DRAFT_KEY);
         if(workspaceId==='default')localStorage.setItem(CORE_EMPTY_SETUP_KEY,'1');
@@ -2025,7 +2025,7 @@ async function connectExistingCore(){
   await persistCoreConnection(owner,repo,me,token);
   ui.me=me; saveUi();
   state=result.state;
-  coreProfile={version:1,id:workspaceId,workspaceId,name,storageType:'online',owner,repo,me,coreRelease:'v1.4.0',emptySetup:true};
+  coreProfile={version:1,id:workspaceId,workspaceId,name,storageType:'online',owner,repo,me,coreRelease:'v1.6.0',emptySetup:true};
   saveCoreProfile();
   if(pendingDevicePairingNonce){const {markPairingNonceUsed}=await import('./device-pairing.js');markPairingNonceUsed(localStorage,pendingDevicePairingNonce);pendingDevicePairingNonce=null;}
   pendingWorkspaceId=null; localStorage.removeItem(CORE_DRAFT_KEY);
@@ -2057,7 +2057,7 @@ async function connectLocalCore(){
     throw new SyncError(result.error?.message||'De lokale kluis kon niet volledig worden gepubliceerd. Je kunt veilig opnieuw proberen.');
   }
   state=result.state;
-  coreProfile={...coreProfile,version:1,owner,repo,me,storageType:'online',localOnly:false,coreRelease:'v1.4.0',emptySetup:true};
+  coreProfile={...coreProfile,version:1,owner,repo,me,storageType:'online',localOnly:false,coreRelease:'v1.6.0',emptySetup:true};
   saveCoreProfile(); pendingWorkspaceId=null; localStorage.removeItem(CORE_DRAFT_KEY);
   if(coreProfile.workspaceId==='default') localStorage.setItem(CORE_EMPTY_SETUP_KEY,'1');
   coreMode=true; coreReady=true; coreConnected=true; corePersistError=''; syncError=''; lastSync=new Date();
@@ -2172,7 +2172,7 @@ async function migrateToCore(){
     throw new SyncError(reason+' De bestaande lokale gegevens en legacybestanden zijn behouden. Je kunt de migratie opnieuw proberen.');
   }
   state=result.state;
-  coreProfile={version:1,id:'default',workspaceId:'default',name:coreProfile?.name||'Mijn administratie',storageType:'online',owner:cfg.owner,repo:cfg.repo,me:cfg.me,coreRelease:'v1.4.0'};
+  coreProfile={version:1,id:'default',workspaceId:'default',name:coreProfile?.name||'Mijn administratie',storageType:'online',owner:cfg.owner,repo:cfg.repo,me:cfg.me,coreRelease:'v1.6.0'};
   saveCoreProfile();
   coreMode=true;
   coreReady=true; coreConnected=true;
@@ -2210,7 +2210,7 @@ async function initializeEmptyCore(){
     const result=await (await ensureCoreRuntime()).initializeEmpty({me,passwords,settings:{owner,repo,token}});
     if(!result.complete) throw new SyncError('De online lege start is gestopt bij '+(result.failedDomain||'een van de kluizen')+'. Eerder bevestigde lege kluizen zijn behouden. '+(result.error?.message||''));
     state=result.state; cfg={owner,repo,me,salt:{},iter:{}};
-    coreProfile={version:1,id:workspaceId,workspaceId,name,storageType:'online',owner,repo,me,coreRelease:'v1.4.0',emptySetup:true};
+    coreProfile={version:1,id:workspaceId,workspaceId,name,storageType:'online',owner,repo,me,coreRelease:'v1.6.0',emptySetup:true};
     coreConnected=true; lastSync=new Date();
     toast('De nieuwe administratie is online aangemaakt en door GitHub bevestigd.');
   }else{
@@ -2218,7 +2218,7 @@ async function initializeEmptyCore(){
     const result=await (await ensureCoreRuntime()).initializeEmptyLocal({me,passwords});
     if(!result.complete) throw new SyncError('De lokale lege start is gestopt bij '+(result.failedDomain||'een van de kluizen')+'. Eerder aangemaakte lege kluizen zijn behouden. '+(result.error?.message||''));
     state=result.state;
-    coreProfile={version:1,id:workspaceId,workspaceId,name,storageType:'local',me,coreRelease:'v1.4.0',localOnly:true,emptySetup:true};
+    coreProfile={version:1,id:workspaceId,workspaceId,name,storageType:'local',me,coreRelease:'v1.6.0',localOnly:true,emptySetup:true};
     coreConnected=false; lastSync=null;
     toast('De nieuwe lokale administratie is aangemaakt. De gegevens staan alleen op dit apparaat.');
   }

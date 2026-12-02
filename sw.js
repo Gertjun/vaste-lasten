@@ -1,4 +1,4 @@
-const CACHE='vaste-lasten-3.10.2-core-v1.4.0';
+const CACHE='vaste-lasten-3.10.2-core-v1.6.0';
 const PRECACHE=[
   "./index.html",
   "./manifest.webmanifest",
