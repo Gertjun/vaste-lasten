@@ -314,13 +314,14 @@ button.info .name{display:block}
 @media (hover:hover){button.info:hover .name{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}}
 /* overzicht */
 .ov,.ins{display:grid;gap:12px;align-items:start}
-.ov-left{display:contents}
-.ov-alert{order:0}.ov-pay{order:1}.ov-month{order:1}.ov-next{order:2}.ov-income{order:3}.ov-cost{order:4}.ov-inleg{order:5}.ov-settle{order:5}.ov-yoy{order:4}.ov-scen{order:7}.ov-cats{order:6}
+.ov-left,.ov-support{display:contents}
+.ov-income{order:3}.ov-cost{order:4}.ov-yoy{order:4}.ov-scen{order:7}.ov-cats{order:6}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:grid;gap:12px;min-width:0;align-content:start}
 .card h3{margin:0;font-family:var(--f-display);font-size:16px;font-weight:600;display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
 .card h3 .note{font-family:var(--f-body);font-weight:400}
 .ov-month .big,.ov-pay .big{font-size:clamp(30px,8vw,38px)}
 .ov-next .row{padding:10px 12px}
+.ov .link{min-height:44px}
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .tiles div{background:var(--sunken);border-radius:9px;padding:9px 11px;min-width:0}
 .tiles .num,.tiles .val{display:block;font-size:15px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -346,7 +347,7 @@ button.info .name{display:block}
 .sw.p{background:var(--bar-paid)}.sw.o{background:var(--bar-open)}
 .sw.avg{width:14px;height:0;border-top:2px dashed var(--muted);border-radius:0}
 .bars button:focus-visible{outline:2px solid var(--accent);outline-offset:1px;border-radius:4px}
-.tip{position:absolute;bottom:calc(var(--h) + 6px);left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-size:12px;font-weight:500;padding:4px 8px;border-radius:6px;white-space:nowrap;pointer-events:none;display:none;z-index:3;font-variant-numeric:tabular-nums}
+.tip{position:absolute;bottom:calc(var(--h) + 6px);left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-size:12px;font-weight:500;padding:4px 8px;border-radius:6px;inline-size:max-content;max-inline-size:min(160px,calc(100vw - 120px));overflow-wrap:anywhere;pointer-events:none;display:none;z-index:3;font-variant-numeric:tabular-nums}
 .bars button.tl .tip{left:0;transform:none}.bars button.tr .tip{left:auto;right:0;transform:none}
 @media (hover:hover){.bars button:hover .tip{display:block}}
 .bars button:focus-visible .tip{display:block}
@@ -454,10 +455,11 @@ button.info .name{display:block}
   .groups{columns:2;column-gap:20px}
   #v-instellingen:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:20px;align-items:start}
   .set-a{grid-area:1/1}.set-b{grid-area:2/1}.set-c{grid-area:1/2/3/3}
-  .ov{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"left next"}
+  .ov{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"left next" "support next";grid-template-rows:min-content auto}
   .ins{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"income income" "cost cost" "yoy cats" "scen scen"}
   .ins .ov-income{grid-area:income}
   .ov-left{display:grid;gap:12px;align-content:start;grid-area:left}
+  .ov-support{display:grid;gap:12px;align-content:start;grid-area:support}
   .ov-next{grid-area:next}.ov-cost{grid-area:cost}.ov-cats{grid-area:cats}.ov-yoy{grid-area:yoy}.ov-scen{grid-area:scen}
   .yax,.plot{height:190px}
 }
@@ -465,8 +467,8 @@ button.info .name{display:block}
 /* heel brede schermen: Overzicht in drie kolommen, Instellingen in drie */
 @container main (min-width:1280px){
   .ov{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
-  .ov-left{display:block;columns:2;column-gap:12px}
-  .ov-left>*{break-inside:avoid;margin-bottom:12px}
+  .ov-left,.ov-support{display:block;columns:2;column-gap:12px}
+  .ov-left>*,.ov-support>*{break-inside:avoid;margin-bottom:12px}
   #v-instellingen:not([hidden]){grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto}
   .set-a{grid-area:1/1}.set-b{grid-area:1/2}.set-c{grid-area:1/3}
 }
@@ -718,3 +720,18 @@ details summary{cursor:pointer;font-weight:600;color:var(--accent);padding:4px 0
 :is(#coreGate, #v-instellingen.vl-core-settings) .muted { color: var(--muted); }
 #coreGate .auth-card{padding:0;background:transparent;border:0;box-shadow:none}
 #v-instellingen.vl-core-settings .menu-label{min-width:0;overflow-wrap:anywhere}
+
+@container main (max-width:359px){
+  .ov-next .mrow .mid{grid-template-columns:minmax(0,1fr)}
+  .ov-next .mrow .amts{grid-column:1;align-items:flex-start}
+  .ov-next .mrow .amt-btn{margin-left:-4px;margin-right:0}
+  .ov-next .mrow .amts .spacer{display:none}
+}
+
+#privacyToolbar{display:flex;justify-content:flex-end;margin-bottom:12px}
+#privacyToggle{min-height:44px}
+#privacyStatus h2,#privacyStatus p{margin:0}
+#privacyLock{justify-self:start}
+:root[data-private-amounts] .main > :not(.phead,#privacyToolbar,#privacyStatus),
+:root[data-private-amounts] :is(#addBtn,#verBtn,#syncPill),
+:root[data-private-amounts] body > :not(.wrap,#coreGate){display:none!important}

@@ -16,11 +16,15 @@ export function mergeBackupState({ backup, currentState, stores, merge, now = Da
     }
     incoming.items.forEach(item => { item.u = now; item.example = false; count++; });
     const current = currentState[store];
+    // Scenario's horen alleen bij de actieve persoonlijke kluis, ook in legacy-modus.
+    if (store === 'samen') delete incoming.scen;
     nextState[store] = merge({
       items: [],
       del: current.del,
       paid: current.paid,
       meta: current.meta,
+      ...(store === 'eigen' && current.scen ? { scen: current.scen } : {}),
+      ...(current.monthClosures ? { monthClosures: current.monthClosures, minApp: current.minApp } : {}),
     }, incoming);
     nextState[store].items.forEach(item => { delete nextState[store].del[item.id]; });
   }

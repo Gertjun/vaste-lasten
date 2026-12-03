@@ -24,6 +24,21 @@ const mergeStore = (a, b) => {
   return out;
 };
 
+test('a start month upgrades only its domain and survives merging with schema 2', () => {
+  const prior = splitLegacyState({ samen: store(), eigen: store() }, 'p1');
+  const next = splitLegacyState({
+    samen: store(), eigen: store([{ id: 'copy', startYm: '2027-01' }]),
+  }, 'p1');
+  const personal = next['personal-p1'];
+  assert.equal(next.shared.schema, 2);
+  assert.equal(personal.schema, 3);
+  assert.deepEqual(mergeDomainPayload(prior['personal-p1'], personal, 'personal-p1', mergeStore), personal);
+  assert.throws(() => validateDomainPayload({ ...personal, schema: 2 }, 'personal-p1'), /ingangsmaand/);
+  assert.throws(() => validateDomainPayload({
+    ...personal, items: [{ id: 'copy', startYm: '2027-13' }],
+  }, 'personal-p1'), /ingangsmaand/);
+});
+
 test('legacy state is split without crossing shared and private fields', () => {
   const legacy = {
     samen: store([{ id: 'shared' }], {
@@ -263,7 +278,7 @@ test('normal online unlock merges existing shared-vault data without applying th
   });
   assert.equal(result.result, 'synced');
   assert.deepEqual(result.data.items.map((item) => item.id).sort(), ['local-existing', 'remote-existing']);
-  assert.equal(syncOptions.schemaVersion, 2);
+  assert.equal(syncOptions.schemaVersion, 4);
   assert.equal(result.data.domain, 'shared');
 });
 
@@ -515,4 +530,83 @@ test('migration completes only after both active vaults confirm remote sync', as
   assert.equal(result.complete, true);
   assert.equal(result.legacySourceCanBeRetired, true);
   assert.deepEqual(Object.keys(result.results), ['shared', 'personal-p2']);
+});
+
+test('Core-opslaggrens weigert een ander domein of werkruimte zonder lokale writes', async () => {
+  const { createVault } = await import('../js/core/vault-factory.js');
+  const storage = new Map();
+  const adapter = { getItem: key => storage.get(key) ?? null,
+    setItem: (key, value) => storage.set(key, value), removeItem: key => storage.delete(key),
+    key: index => [...storage.keys()][index] ?? null, get length() { return storage.size; } };
+  const password = 'Synthetic-pilot-personal-42';
+  const payload = { schema: 1, domain: 'personal-p1', items: [{ id: 'synthetic' }], del: {}, paid: {} };
+  const existing = createVault({ storagePrefix: VAULT_DOMAINS['personal-p1'].storagePrefix,
+    storage: adapter, kdfIterations: 100000 });
+  await existing.create(password, payload);
+  await existing.dispose();
+
+  const wrong = createVault({ storagePrefix: 'synthetic-import-source', storage: adapter, kdfIterations: 100000 });
+  await wrong.create(password, { ...payload, domain: 'personal-p2' });
+  const foreignEnvelope = structuredClone(wrong.getEnvelope());
+  await wrong.reset();
+  await wrong.dispose();
+
+  const registry = createVaultRegistry({ createVault, storage: adapter, kdfIterations: 100000,
+    createSync: () => ({}), createSessionLock: () => ({}), createBiometric: () => ({}) });
+  const vault = registry['personal-p1'].vault;
+  try {
+    await vault.unlockWithPassword(password);
+    assert.deepEqual(vault.getData(), payload);
+    const before = [...storage];
+    for (const candidate of [
+      { ...payload, domain: 'personal-p2' },
+      { ...payload, workspaceId: '11111111-1111-4111-8111-111111111111' },
+      { ...payload, settle: { synthetic: true } },
+    ]) {
+      await assert.rejects(vault.setData(candidate), { name: 'PayloadValidationError' });
+      assert.deepEqual([...storage], before);
+    }
+    await assert.rejects(vault.importEnvelope(foreignEnvelope, password), { name: 'PayloadValidationError' });
+    assert.deepEqual([...storage], before);
+    assert.deepEqual(vault.getData(), payload);
+
+    vault.lock();
+    const raw = JSON.stringify(foreignEnvelope);
+    storage.set(vault.KEYS.vault, raw);
+    await assert.rejects(vault.unlockWithPassword(password), { name: 'PayloadValidationError' });
+    assert.equal(vault.isUnlocked(), false);
+    assert.deepEqual(await vault.exportInvalidLocalEnvelope(password), foreignEnvelope);
+    assert.equal(storage.get(vault.KEYS.vault), raw);
+  } finally {
+    for (const entry of Object.values(registry)) await entry.vault.dispose();
+  }
+});
+
+test('maandafsluiting bewaart offline versies en verhoogt alleen het schema van de betrokken kluis', () => {
+  const close = globalThis.VasteLastenMonthClose;
+  const row = { id: 'synthetic', name: 'Testlast', category: 'Overig', amount: 25, planned: 22,
+    split: 100, d: 1, paid: true };
+  const initial = close.append({}, 'first-close', [row], 1);
+  const left = close.append(initial, 'reopen-left', null, 2);
+  const right = close.append(initial, 'reopen-right', null, 2);
+  const rightClosed = close.append(right, 'close-right', [{ ...row, amount: 27 }], 3);
+  const month = '2027-01';
+  const merged = close.merge({ [month]: left }, { [month]: rightClosed });
+  assert.deepEqual(close.heads(merged[month]), ['close-right', 'reopen-left']);
+  assert.deepEqual(close.merge({ [month]: rightClosed }, { [month]: left }), merged);
+  const resolved = close.append(merged[month], 'resolution', merged[month]['close-right'].rows, 3);
+  assert.deepEqual(close.heads(resolved), ['resolution']);
+  assert.equal(resolved['first-close'].rows[0].amount, 25);
+  assert.equal(resolved.resolution.rows[0].amount, 27);
+
+  const payloads = splitLegacyState({ samen: store(), eigen: store([], { monthClosures: { [month]: resolved } }) }, 'p1');
+  assert.equal(payloads.shared.schema, 2);
+  assert.equal(payloads.shared.monthClosures, undefined);
+  const personal = payloads['personal-p1'];
+  assert.equal(personal.schema, 4);
+  assert.equal(validateDomainPayload(personal, 'personal-p1'), personal);
+  assert.throws(() => validateDomainPayload({ ...personal, schema: 3 }, 'personal-p1'), /Core-schema 4/);
+  const invalid = structuredClone(personal);
+  invalid.monthClosures[month].resolution.parents.push('unknown-event');
+  assert.throws(() => validateDomainPayload(invalid, 'personal-p1'), /Ongeldige versie/);
 });

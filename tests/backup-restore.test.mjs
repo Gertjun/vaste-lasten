@@ -81,3 +81,30 @@ test('legacy-back-upherstel gebruikt de bestaande opslagroute', async () => {
   assert.equal(result, 'legacy');
   assert.deepEqual(saved, { marker: 'legacy' });
 });
+
+test('een oudere onversleutelde back-up verwijdert bestaande afsluitingen en versiegrens niet', () => {
+  const personal = {
+    items: [], monthClosures: { '2027-01': { 'closed-jan': { parents: [], at: 1, rows: [] } } },
+    minApp: '3.10.2',
+  };
+  const empty = { items: [] };
+  const result = mergeBackupState({
+    backup: { samen: empty, eigen: empty }, currentState: { samen: empty, eigen: personal },
+    stores: ['samen', 'eigen'], merge,
+  });
+  assert.deepEqual(result.state.eigen.monthClosures, personal.monthClosures);
+  assert.equal(result.state.eigen.minApp, '3.10.2');
+  assert.equal(Object.hasOwn(result.state.samen, 'monthClosures'), false);
+});
+
+test('back-upherstel bewaart bestaande persoonlijke scenario’s en weigert scenario’s in de gezamenlijke kluis', () => {
+  const personal = { id: 'scenario-private', name: 'Synthetische variant', u: 10 };
+  const shared = { id: 'scenario-shared', name: 'Verkeerde kluis', u: 20 };
+  const result = mergeBackupState({
+    backup: { samen: { items: [], scen: { [shared.id]: shared } }, eigen: { items: [] } },
+    currentState: { samen: { items: [] }, eigen: { items: [], scen: { [personal.id]: personal } } },
+    stores: ['samen', 'eigen'], merge,
+  });
+  assert.equal(Object.hasOwn(result.state.samen, 'scen'), false);
+  assert.deepEqual(result.state.eigen.scen, { [personal.id]: personal });
+});

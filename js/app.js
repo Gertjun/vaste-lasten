@@ -111,9 +111,9 @@ const PRUNE_DAYS=180;
    Verhoog dit bij een wijziging in het datamodel die een oudere versie verkeerd zou opslaan;
    apparaten met een oudere versie vragen dan eerst om bij te werken en wijzigen niets. */
 const DATA_NEEDS='3.1.0';              // Conflictbeoordeling vereist appversie 3.1.0 of nieuwer
-const APP_VERSION='3.10.1';         // wordt bij het bouwen ingevuld uit CHANGELOG.md
+const APP_VERSION='3.10.2';         // wordt bij het bouwen ingevuld uit CHANGELOG.md
 const WISHLIST=/*WISHLIST*/[{"nr":"1","title":"Bankafschrift importeren","size":"groot","text":"Download een CSV van je bank (ING, Rabobank, ABN AMRO) en laat de app afschrijvingen herkennen: bekende lasten automatisch afvinken en nieuwe terugkerende betalingen voorstellen. Alles wordt op je apparaat verwerkt."},{"nr":"3","title":"Buffer voor de gezamenlijke rekening","size":"middel","text":"Verloop per maand van wat er minimaal op de gezamenlijke rekening moet staan, zodat kwartaal-, halfjaar- en jaarlasten nooit tot een tekort leiden."},{"nr":"5","title":"Herinneringen via je agenda","size":"klein","text":"Agendabestand met alle afschrijvingen als terugkerende afspraken, plus een badge op het app-icoon met het aantal lasten dat nog moet worden afgevinkt."},{"nr":"6","title":"Vergrendelen met Face ID","size":"middel","text":"Ontgrendelen met Face ID of Touch ID, met versleuteling van de gegevens op het apparaat zelf. Eis: na het verwijderen en opnieuw installeren van de app (bijvoorbeeld voor een nieuw icoon) werkt je bestaande passkey meteen weer en vraagt de app niet om een nieuwe. Daarvoor vraagt de app om een passkey voor deze website zonder te weten welke, geeft dezelfde passkey altijd dezelfde sleutel (PRF), en staat de daarmee vergrendelde sleutel versleuteld in je privé-repository. Alleen het GitHub-token vul je na opnieuw installeren nog één keer in."},{"nr":"11","title":"Zien wat je partner heeft gewijzigd","size":"klein","text":"Bij het openen een melding zoals \"Anne heeft Energie aangepast en Hypotheek afgevinkt\", en een logboek van wijzigingen in de gezamenlijke lasten. Eigen lasten blijven privé."}]/*END*/;      // wordt bij het bouwen ingevuld uit WISHLIST.md
-const CHANGELOG=/*CHANGELOG*/[{"version":"3.10.1","date":"25 november 2026","items":["Hersteld: gedeelde Core-opmaak beperkt tot instellingen en inlogscherm."]},{"version":"3.10.0","date":"25 november 2026","items":["Landings- en inlogscherm en instellingen geharmoniseerd met de andere PWA-Core-apps; twee kluizen en bestaande bediening blijven behouden."]},{"version":"3.9.1","date":"25 november 2026","items":["Hersteld: beide QR-koppelvensters worden op normale breedte getoond; grafiekstijl botst niet meer met Core."]},{"version":"3.9.0","date":"25 november 2026","items":["PWA-Core v1.4.0: koppel beide actieve kluizen met twee QR-codes of tekstcodes, zonder pincode of wachtwoord."]},{"version":"3.8.5","date":"18 november 2026","items":["Beveiliging: de QR-koppeling gebruikt PWA-Core v1.3.0 en draagt uitsluitend GitHub Sync-instellingen over. Kluisgegevens en wachtwoorden worden niet meegestuurd; de gebruiker en wachtwoorden worden op het nieuwe apparaat apart gekozen en ingevoerd."]},{"version":"3.8.4","date":"18 november 2026","items":["Vereenvoudigd: het inlogscherm vraagt eerst alleen om je eigen wachtwoord en pas na een juiste controle om het gezamenlijke wachtwoord.","Verbeterd: één knop Inloggen kiest automatisch online synchroniseren of lokaal ontgrendelen; passkey blijft éénstaps toegang tot beide actieve kluizen.","Verbeterd: andere kluis kiezen en een nieuwe kluis aanmaken zijn aparte, kleinere acties."]},{"version":"3.8.3","date":"18 november 2026","items":["Technisch: bijgewerkt naar de immutable PWA-Core v1.2.2-release. De verwijderafhandeling van Vaste Lasten gebruikt de eigen gegevensvelden del en u; regressietests controleren rechtstreeks de bestaande app-samenvoegfunctie: een aantoonbaar nieuwere hercreatie blijft behouden, terwijl een gelijke timestamp door de verwijdering wordt geblokkeerd."]},{"version":"3.8.2","date":"17 november 2026","items":["Verbeterd: Vaste Lasten gebruikt PWA-Core v1.2.1 voor WebAuthn-passkeys. Nieuwe bundle-passkeys gebruiken een aparte Core-scope; bestaande passkeys blijven herkenbaar."]},{"version":"3.8.1","date":"17 november 2026","items":["Opgelost: nieuwe passkeys gebruiken een compacte WebAuthn-gebruikersidentificatie. Ook lange workspacenamen blijven binnen de limiet van 64 bytes; opnieuw koppelen herkent deze nieuwe identificatie."]},{"version":"3.8.0","date":"17 november 2026","items":["Verbeterd: de QR-koppeling gebruikt nu de generieke, geteste apparaatkoppeling uit PWA-Core v1.2.0.","Beveiliging: de QR-overdracht is aan Vaste Lasten gebonden en de gebruikte-code-markering wordt pas na een geslaagde kluiskoppeling opgeslagen."]},{"version":"3.7.0","date":"17 november 2026","items":["Nieuw: koppel een tweede apparaat met een QR-code. De workspace, kluiskeuze en GitHub Sync-instellingen worden versleuteld overgedragen; op beide apparaten zijn de twee kluiswachtwoorden nodig.","Beveiliging: de QR-code bevat geen leesbare wachtwoorden of GitHub-token, verloopt na drie minuten en is per ontvangend apparaat eenmalig te gebruiken."]},{"version":"3.6.3","date":"17 november 2026","items":["Verbeterd: een fout door een afwijkende workspace-identiteit toont nu het betrokken kluisdomein en de verwachte en aangetroffen kluiscode.","Beveiliging: de validatie blijft strikt; er wordt niets automatisch aangepast of overschreven."]},{"version":"3.6.2","date":"17 november 2026","items":["Opgelost: back-upherstel in benoemde administraties behoudt nu de kluisidentiteit; de beveiligingscontrole blijft verkeerde administraties weigeren.","Nieuw: regressietests controleren de workspace-identiteit en het bestaande gedrag van de standaardadministratie."]},{"version":"3.6.1","date":"17 november 2026","items":["Opgelost: een back-up terugzetten in PWA-Core wacht nu op bevestigde lokale opslag in beide actieve kluizen voordat de app succes meldt.","Verbeterd: een opslagfout wordt apart gemeld en niet langer verward met een ongeldige back-up."]},{"version":"3.6.0","date":"17 november 2026","items":["Nieuw: meerdere benoemde administraties naast elkaar, met een duidelijke keuze voor lokaal of online en een eigen naam per administratie.","Nieuw: online administraties kunnen via een kluiscode op een ander apparaat worden gekoppeld; elke administratie heeft een eigen opslagruimte."]},{"version":"3.5.0","date":"17 november 2026","items":["Nieuw: vanaf het vergrendelscherm kun je terug naar het scherm om een bestaande of nieuwe kluis in te stellen, ook als de wachtwoorden niet werken.","Beveiliging: teruggaan naar instellen verwijdert niets. Lokale Core-kluizen vervangen vereist een aparte bevestiging; alleen de lokale kluizen en passkey-koppeling op dit apparaat worden gewist. GitHub-bestanden en gegevens op andere apparaten blijven behouden."]},{"version":"3.4.0","date":"17 november 2026","items":["Nieuw: een bestaande lokale PWA-Core-kluis veilig aan GitHub Sync koppelen, met behoud van de versleutelde gegevens en wachtwoorden.","Nieuw: op een tweede apparaat rechtstreeks een bestaande PWA-Core-kluis koppelen; de gedeelde kluis wordt opgehaald en alleen de eigen persoonlijke kluis wordt geopend of zo nodig leeg aangemaakt.","Beveiliging: onbekende bestaande GitHub-bestanden worden nooit overschreven; een gedeeltelijke publicatie kan na SHA-controle veilig worden hervat. Oude legacybestanden blijven onaangeraakt."]},{"version":"3.3.0","date":"16 november 2026","items":["Nieuw: bij een niet-gekoppelde installatie eerst expliciet een kluis kiezen: een bestaande kluis via GitHub Sync koppelen of een nieuwe lokale kluis aanmaken.","Nieuw: lokale-only PWA-Core-kluizen kunnen zonder GitHub Sync worden aangemaakt en blijven afzonderlijk versleuteld op dit apparaat.","Beveiliging: bestaande niet-lege lokale kluizen worden nooit overschreven en gedeeltelijke lege starts kunnen veilig worden hervat."]},{"version":"3.2.0","date":"16 november 2026","items":["Nieuw: veilige schone start van Vaste Lasten met drie onafhankelijke lege PWA-Core-kluizen. Het eerste apparaat maakt de gedeelde en eigen kluis aan; het tweede apparaat sluit aan op de gedeelde kluis en maakt alleen de eigen persoonlijke kluis aan.","Beveiliging: bestaande Core-kluizen met inhoud worden geweigerd; er is geen automatische reset of overschrijving. Oude lokale en remote gegevens worden niet geïmporteerd of verwijderd.","Verbeterd: na een schone start worden oude lokale gegevens expliciet buiten de automatische legacy-samenvoeging gehouden totdat de afzonderlijke opruimstap is uitgevoerd."]},{"version":"3.1.1","date":"16 november 2026","items":["Opgelost: fictieve voorbeeldlasten worden bij het koppelen en samenvoegen volledig uit de lokale toestand gefilterd en kunnen geen conflictbeoordelingen veroorzaken.","Verbeterd: eerder opgeslagen reviewtaken die uitsluitend uit voorbeeldlasten bestaan, worden veilig opgeschoond zonder echte conflicten te verwijderen."]},{"version":"3.1.0","date":"16 november 2026","items":["Nieuw: gelijktijdige wijzigingen met dezelfde wijzigingstijd worden bewaard als reviewconflict; kies zelf welke versie leidend wordt.","Nieuw: openstaande conflicten en beslissingen worden per versleutelde kluis gesynchroniseerd en blijven behouden bij offline apparaten.","Verbeterd: voorlopige tie-breakers zijn deterministisch; gelijktijdige, verschillende gebruikerskeuzes leiden tot een nieuw reviewconflict."]},{"version":"3.0.0","date":"14 november 2026","items":["Nieuw: Vaste Lasten gebruikt PWA-Core v1.4.0 met drie onafhankelijke, versleutelde kluizen: gezamenlijk, persoonlijk voor persoon 1 en persoonlijk voor persoon 2.","Nieuw: gegevens worden op het apparaat versleuteld opgeslagen en per actieve kluis gesynchroniseerd. Offline ontgrendelen en werken blijft mogelijk.","Nieuw: ontgrendelen met een passkey of biometrie per kluis, inclusief het opnieuw koppelen van een bestaande passkey na herinstallatie.","Verbeterd: de migratie synchroniseert eerst de bestaande gegevens, plaatst daarna een updatebarrière voor oudere appversies en behoudt de legacybestanden als terugvaloptie.","Let op: migreer ieder apparaat afzonderlijk met de bestaande gezamenlijke en eigen wachtwoorden. Gebruik op alle apparaten dezelfde Core-wachtwoorden. Oudere appversies worden na de eerste migratie geblokkeerd totdat ze zijn bijgewerkt."]},{"version":"2.29.3","date":"12 november 2026","items":["Opgelost: een ontbrekende komma in de ingebouwde changelog is hersteld. Hierdoor kan de app-JavaScript weer correct worden ingelezen.","Nieuw: CI controleert voortaan of de ingebouwde changelog geldige JSON is."]},{"version":"2.29.2","date":"12 november 2026","items":["Verbeterd: de GitHub-token staat niet meer leesbaar in de lokale configuratie. De app bewaart hem versleuteld in IndexedDB met AES-GCM en een niet-exporteerbare sleutel.","Verbeterd: bestaande koppelingen worden bij het openen automatisch naar de nieuwe tokenopslag overgezet. Ontkoppelen wist ook de token en de lokale sleutel."]},{"version":"2.29.1","date":"12 november 2026","items":["Opgelost: synchroniseren meldt nu een fout als GitHub een wijziging na vier pogingen nog niet heeft bevestigd. De app toont dan niet langer ten onrechte 'Gesynchroniseerd'.","Nieuw: automatische tests controleren de uitkomsten van synchroniseren bij conflicten en herhaalde pogingen."]},{"version":"2.29.0","date":"10 november 2026","items":["Verbeterd: sterkere versleuteling, net als in je andere apps. Een nieuw wachtwoord (bij Wachtwoord wijzigen of een nieuwe koppeling) wordt voortaan met 600.000 rondes omgezet in een sleutel, in plaats van 310.000. Dat maakt raden ruim twee keer zo traag.","Verbeterd: je huidige bestanden en wachtwoorden blijven gewoon werken. Elk bestand onthoudt zelf met hoeveel rondes het versleuteld is.","Let op: werk eerst ook het apparaat van Wies bij voordat een van jullie het gezamenlijke wachtwoord wijzigt. Een oudere versie kan een bestand met het nieuwe aantal rondes niet openen en zegt dan dat het wachtwoord niet klopt. Na bijwerken werkt het weer; er gaat niets verloren."]},{"version":"2.28.1","date":"10 november 2026","items":["Verbeterd: de wishlist heeft bij #6 Vergrendelen met Face ID een extra eis: verwijder je de app en installeer je hem opnieuw, bijvoorbeeld voor een nieuw icoon, dan werkt je bestaande passkey meteen weer en hoef je geen nieuwe aan te maken."]},{"version":"2.28.0","date":"10 november 2026","items":["Nieuw: maken jullie ieder een vast percentage over naar de gezamenlijke rekening, dan rekent de app jullie aandeel in de gezamenlijke lasten zelf uit op basis van wat ieder overmaakt. Maak jij € 3.123,56 over en Wies € 1.678,00, dan is jouw aandeel 65%. Dat werkt ook met een ingevuld bedrag voor je partner.","Verbeterd: het berekende aandeel geldt overal waar het vaste percentage gold: de labels Samen · jij, Inzicht, Wat als en verrekenen. Een eigen verdeling bij een last blijft voorgaan.","Verbeterd: jullie inkomens zijn voortaan zichtbaar voor elkaar. Het vinkje Deel mijn inkomen is weg; een ingevuld inkomen staat versleuteld in jullie gezamenlijke bestand, zodat beide apparaten met dezelfde bedragen rekenen. Je eigen lasten blijven alleen voor jou.","Let op: werk ook het apparaat van je partner bij. Een oudere versie rekent nog met het vaste percentage."]},{"version":"2.27.0","date":"10 november 2026","items":["Nieuw: deelt je partner het inkomen niet, vul dan zelf in hoeveel je partner per maand naar de gezamenlijke rekening overmaakt. Dat doe je onder Instellingen → Huishouden → Verdeling. Het blok Gezamenlijke rekening rekent daar dan mee, met het label Ingevuld.","Verbeterd: het ingevulde bedrag is gedeeld, dus je partner ziet het ook en kan het aanpassen. Deelt je partner later het inkomen, dan rekent de app weer met het afgesproken percentage daarvan.","Opgelost: een bedrag met een punt als duizendtal, zoals 1.800, werd gelezen als € 1,80. Nu is het € 1.800,00, in alle bedragvelden. Een bedrag als 152.35 blijft € 152,35."]},{"version":"2.26.1","date":"10 november 2026","items":["Verbeterd: de handleiding (README.md) zegt nu dat je het percentage voor de gezamenlijke rekening bij Verdeling invult, en dat dat percentage gedeeld is en je inkomen niet."]},{"version":"2.26.0","date":"10 november 2026","items":["Nieuw: het percentage van jullie netto inkomen dat ieder naar de gezamenlijke rekening overmaakt, stel je nu samen in onder Instellingen → Huishouden → Verdeling. Het geldt voor jullie allebei; je hoeft het maar één keer in te vullen.","Nieuw: het blok Gezamenlijke rekening in het Overzicht toont dan wat ieder overmaakt, en of dat samen genoeg is voor de gezamenlijke lasten: wat er per maand overblijft of hoeveel er tekortkomt.","Verbeterd: het bedrag van je partner zie je zodra je partner het inkomen deelt onder Inkomen. Je eigen inkomen blijft privé tot je zelf kiest voor delen.","Let op: had je in 2.25.0 een percentage ingevuld bij Inkomen, dan staat dat nu bij Verdeling. Tik daar op Verdeling opslaan, dan geldt het ook voor je partner."]},{"version":"2.25.0","date":"10 november 2026","items":["Nieuw: maken jullie elk een vast deel van je netto inkomen over naar de gezamenlijke rekening, vul dat percentage dan in bij Instellingen → Huishouden → Inkomen, bijvoorbeeld 75. Inzicht rekent je vaste lasten dan als die bijdrage plus je eigen lasten, in plaats van je deel van de gezamenlijke lasten.","Verbeterd: onder Inkomen en wat overblijft zie je hoe je vaste lasten zijn opgebouwd: je bijdrage aan de gezamenlijke rekening en je eigen lasten. Wat als rekent vrij te besteden op dezelfde manier.","Verbeterd: de bijdrage staat net als je inkomen alleen in je eigen versleutelde bestand. Laat je het veld leeg, dan blijft alles zoals het was."]},{"version":"2.24.4","date":"9 november 2026","items":["Verbeterd: op de laptop en de iPad liggend staat de knop Nieuwe last in de zijbalk, onder de naam van de app en boven Overzicht. Ingeklapt is het een plusknop.","Verbeterd: de synchronisatiestatus staat in de zijbalk direct onder het versienummer. Ingeklapt zie je hem als gekleurde stip; wijs hem aan voor de status. Boven het werkvlak staat nu alleen de naam van het onderdeel.","Opgelost: op de iPad liggend stond het pictogram van de app in de ingeklapte zijbalk niet precies in het midden."]},{"version":"2.24.3","date":"9 november 2026","items":["Verbeterd: de code voor de overstap van versie 1 naar 2 uit oktober is opgeruimd, want alle apparaten zijn al over. Een back-up van vóór die tijd kun je nog steeds terugzetten."]},{"version":"2.24.2","date":"9 november 2026","items":["Verbeterd: overbodige regels uit het sjabloon waarmee de app ooit begon, zijn opgeruimd. Je ziet geen verschil."]},{"version":"2.24.1","date":"9 november 2026","items":["Verbeterd: opmaak die nergens meer gebruikt werd, is uit de app gehaald. Je ziet geen verschil."]},{"version":"2.24.0","date":"5 november 2026","items":["Nieuw: Wachtwoord wijzigen onder Instellingen → Synchronisatie. Kies het gezamenlijke of je eigen wachtwoord, vul het huidige in en twee keer het nieuwe. De app versleutelt je gegevens in GitHub opnieuw met het nieuwe wachtwoord.","Nieuw: is een wachtwoord op een ander apparaat gewijzigd, dan vraagt de app één keer om het nieuwe wachtwoord, alleen dat ene. Wat je op dat apparaat had gewijzigd blijft bewaard.","Verbeterd: een vorige versie van vóór een wachtwoordwijziging kun je nog terugzetten op apparaten die toen al gekoppeld waren.","Let op: werk eerst alle apparaten bij, ook die van je partner, voordat je het gezamenlijke wachtwoord wijzigt. Een oudere versie vraagt je anders om te ontkoppelen en opnieuw te koppelen."]},{"version":"2.23.3","date":"5 november 2026","items":["Verbeterd: op de laptop staan de blokken in Instellingen netjes in een raster. Blokken naast elkaar zijn even hoog en hun knoppen, zoals Inkomen opslaan en Loondag opslaan, staan onderaan op één lijn.","Opgelost: bij Over de app stond het blok Op je startscherm iets lager dan het blok met de versie."]},{"version":"2.23.2","date":"5 november 2026","items":["Verbeterd: op de laptop staat Instellingen nu als een lijst. Links de koppen Synchronisatie, Huishouden, Weergave, Gegevens en Over de app, met een korte omschrijving en de status; rechts, over twee kolommen, de blokken van de kop die je kiest. Op een breed scherm staan die blokken naast elkaar. De app onthoudt je keuze per apparaat.","Verbeterd: op de iPhone en de iPad staand blijft Instellingen zoals het was, met groepen die je in- en uitklapt."]},{"version":"2.23.1","date":"5 november 2026","items":["Verbeterd: de labels Samen en Eigen zijn beter van elkaar te onderscheiden. Samen is nu gevuld in je accentkleur, Eigen blijft omlijnd. Dat werkt in elke accentkleur, ook Leisteen, en in licht en donker."]},{"version":"2.23.0","date":"4 november 2026","items":["Verbeterd: op de laptop en de iPad liggend is de zijbalk een eigen vlak over de volle hoogte van het scherm, smaller en rustiger, met de versie onder de naam. Op de iPhone en de iPad staand blijft alles zoals het was.","Nieuw: boven het werkvlak staat nu de naam van het onderdeel, met rechts de synchronisatiestatus en de knop Nieuwe last.","Nieuw: klap de zijbalk in met het pijltje bovenin of de toets [. Je ziet dan alleen de pictogrammen en het werkvlak wordt breder; wijs een pictogram aan om de naam te zien. De app onthoudt je keuze per apparaat."]},{"version":"2.22.2","date":"4 november 2026","items":["Opgelost: op de laptop sprongen de groepen in Instellingen naar een andere kolom als je er een in- of uitklapte. Elke groep heeft nu een vaste plek: Synchronisatie en Huishouden links, Weergave, Gegevens en Over de app rechts, en op een breed scherm Huishouden in een eigen kolom ertussen. Uitklappen maakt alleen die kolom langer."]},{"version":"2.22.1","date":"30 oktober 2026","items":["Verbeterd: in Maand en het Overzicht zijn alle afschrijvingen even hoog, ook als er geen jouw deel onder het bedrag staat. Een heel lange naam wordt na twee regels afgekort; tik erop om hem helemaal te zien."]},{"version":"2.22.0","date":"30 oktober 2026","items":["Nieuw: tik in Lasten op het gekleurde bolletje voor een categorie om meteen een andere kleur te kiezen. De blokken en het bolletje krijgen direct de nieuwe kleur, en je partner ziet hem ook.","Verbeterd: de kleurvakjes bij Instellingen → Huishouden → Categorieën zijn groter, zodat je ze op de iPhone makkelijker raakt."]},{"version":"2.21.1","date":"30 oktober 2026","items":["Verbeterd: in Lasten krijgt elk blok een lichte tint van de kleur van zijn categorie, net als het bolletje bij de categorie. Zo zie je in één oogopslag waar een last bij hoort, ook als je op bedrag of naam sorteert."]},{"version":"2.21.0","date":"30 oktober 2026","items":["Nieuw: Vorige versie herstellen onder Instellingen → Synchronisatie. Elke synchronisatie bewaart een versie in GitHub; kies een moment en zet je gezamenlijke of eigen lasten, afvinkjes, categorieën, verrekeningen en scenario's terug zoals ze toen waren. Ook op het apparaat van je partner.","Verbeterd: terugzetten is zelf ook een nieuwe versie, dus je kunt het weer ongedaan maken. Namen, verdeling, inkomen en loondag blijven zoals ze nu zijn."]},{"version":"2.20.0","date":"30 oktober 2026","items":["Nieuw: je gegevens onthouden welke versie van de app ze minstens nodig hebben. Heeft een ander apparaat ze opgeslagen met een nieuwere versie, dan vraagt de app eerst om bij te werken, met een knop Nu bijwerken. Tot die tijd synchroniseert hij niet en kun je niets wijzigen, zodat een oudere versie niets verkeerd kan opslaan.","Let op: werk alle apparaten bij, ook dat van je partner. Deze bescherming werkt pas op apparaten met versie 2.20.0 of nieuwer."]},{"version":"2.19.0","date":"30 oktober 2026","items":["Nieuw: bij het koppelen kies je een wachtwoord van minstens 12 tekens dat niet makkelijk te raden is. Een meter laat zien of het Zwak, Redelijk of Sterk is. Een wachtzin van vier losse woorden, zoals fiets regen koffie lantaarn, is sterk en makkelijk te onthouden.","Nieuw: tik op het oogje naast een wachtwoordveld om te zien wat je typt.","Verbeterd: je huidige wachtwoorden blijven gewoon werken, ook op een nieuw apparaat. De strengere eis geldt alleen voor een nieuw wachtwoord."]},{"version":"2.18.5","date":"30 oktober 2026","items":["Verbeterd: op de iPhone en iPad opent een back-up, Excel-bestand of CSV nu het deelmenu. Kies Bewaar in Bestanden of AirDrop naar je laptop; je loopt niet meer vast in een voorbeeldscherm. Op de laptop blijft het een gewone download."]},{"version":"2.18.4","date":"30 oktober 2026","items":["Verbeterd: de app onthoudt welke lasten, categorieën, verrekeningen en scenario's je hebt verwijderd, zodat ze niet terugkomen via een ander apparaat. Die aantekeningen worden nu na 180 dagen opgeruimd, zodat je gegevens niet blijven groeien.","Let op: heeft een apparaat langer dan een half jaar niet gesynchroniseerd, open het dan eerst en laat het bijwerken. Anders kan een last die je in die tijd hebt verwijderd terugkomen."]},{"version":"2.18.3","date":"30 oktober 2026","items":["Verbeterd: de app wacht na een wijziging tien seconden voordat hij synchroniseert. Vink je vijf lasten achter elkaar af, dan gaat dat in één keer naar GitHub in plaats van in vijf aparte opslagmomenten, zodat je data-repository niet onnodig groeit.","Verbeterd: verlaat je de app of ga je naar een ander tabblad, dan synchroniseert hij meteen. Zolang een wijziging wacht, staat er Wacht op synchroniseren."]},{"version":"2.18.2","date":"30 oktober 2026","items":["Opgelost: had je de app in twee tabbladen of vensters open, bijvoorbeeld op je laptop, dan kon het ene tabblad de wijzigingen van het andere overschrijven. Tabbladen nemen elkaars wijzigingen nu direct over.","Verbeterd: de app vraagt de browser je gegevens blijvend te bewaren, zodat iOS ze niet opruimt als er weinig ruimte is. Onder Instellingen → Gegevens zie je of dat gelukt is."]},{"version":"2.18.1","date":"30 oktober 2026","items":["Verbeterd: op een breed scherm, zoals een laptop of externe monitor, gebruikt de app nu de volle breedte. De zijbalk is wat smaller.","Verbeterd: op een heel breed scherm staat het Overzicht in drie kolommen, zodat je alles in één keer ziet."]},{"version":"2.18.0","date":"29 oktober 2026","items":["Nieuw: stel onder Instellingen → Huishouden je loondag in. Valt die in het weekend of op een feestdag, dan rekent de app met de werkdag ervoor, zoals vrijdag 23 oktober in plaats van zondag 25 oktober.","Nieuw: Tot je loon in het Overzicht. Je ziet hoeveel er tot je volgende loon nog van je eigen rekening afgaat: je eigen lasten en gezamenlijke lasten die je zelf betaalt. Gezamenlijke lasten van de gezamenlijke rekening tellen niet mee.","Verbeterd: met een loondag loopt Eerstvolgende in het Overzicht door tot je volgende loon, in plaats van twee weken vooruit.","Verbeterd: je loondag staat net als je inkomen alleen in je eigen versleutelde bestand."]},{"version":"2.17.0","date":"29 oktober 2026","items":["Nieuw: thema's. Kies onder Instellingen → Weergave tussen Automatisch, Licht en Donker. Automatisch volgt je iPhone, iPad of laptop.","Nieuw: een accentkleur: Petrol, Blauw, Paars, Terracotta of Leisteen. Knoppen, tabbladen en het label Samen kleuren mee; de kleuren van categorieën, grafieken en meldingen blijven gelijk.","Verbeterd: je thema geldt alleen voor het apparaat waarop je het kiest, zodat je partner haar eigen keuze houdt."]},{"version":"2.16.1","date":"29 oktober 2026","items":["Verbeterd: eigen lasten hebben nu ook een label, Eigen, net zoals gezamenlijke lasten het label Samen hebben. In Maand, het Overzicht en Lasten zie je zo meteen wat van jou alleen is."]},{"version":"2.16.0","date":"29 oktober 2026","items":["Nieuw: het tabblad Inzicht, tussen Lasten en Instellingen. Daar staan de jaargrafiek, de vergelijking met vorig jaar, per categorie, inkomen en wat overblijft, en Wat als. Het filter Alles, Gezamenlijk, Eigen werkt er ook.","Verbeterd: het Overzicht is korter en laat zien wat er nu moet gebeuren: contracten die aandacht vragen, deze maand, de afschrijvingen om af te vinken, de gezamenlijke rekening en verrekenen.","Verbeterd: het Overzicht heeft een huisje als pictogram; Inzicht krijgt de grafiek. Op de laptop openen de toetsen 1 tot en met 5 de onderdelen."]},{"version":"2.15.1","date":"29 oktober 2026","items":["Verbeterd: Instellingen is ingedeeld in vier groepen die je in- en uitklapt: Synchronisatie, Huishouden, Gegevens en Over de app. De app onthoudt welke je open hebt.","Verbeterd: Synchronisatie staat bovenaan, met in de kop of je gekoppeld bent. Is er een wachtwoord nodig, dan klapt de groep vanzelf open.","Verbeterd: exporteren en back-up staan samen onder Gegevens."]},{"version":"2.15.0","date":"29 oktober 2026","items":["Nieuw: Datum voorbij. Lasten waarvan de datum geweest is en die je nog niet hebt afgevinkt, staan in Maand en het Overzicht apart bovenaan. Zo zie je meteen wat je nog moet controleren.","Nieuw: aan het eind van de maand toont het Overzicht bij Eerstvolgende ook de afschrijvingen van de komende twee weken in de volgende maand. Die kun je daar meteen afvinken.","Nieuw: in de eerste twee weken van een maand zie je ook wat er van eind vorige maand nog niet is afgevinkt."]},{"version":"2.14.4","date":"29 oktober 2026","items":["Verbeterd: afschrijvingen in Maand en het Overzicht nemen minder ruimte in. Naam en bedrag staan bovenaan, met jouw deel onder het bedrag, en de labels over de volle breedte eronder. Op de iPhone zie je zo veel meer lasten tegelijk.","Verbeterd: het label Nog afvinken is weg; het lege vinkje zegt hetzelfde."]},{"version":"2.14.3","date":"29 oktober 2026","items":["Verbeterd: op de iPhone en iPad staat de knop Nieuwe last bij Lasten, naast het zoekveld. Hij zweeft niet meer over de afschrijvingen, zodat je elk vinkje kunt raken. Op de laptop staat hij zoals altijd in de zijbalk."]},{"version":"2.14.2","date":"29 oktober 2026","items":["Verbeterd: de knoppen Alles, Gezamenlijk en Eigen staan nu bij de inhoud waar ze op werken: bij Maand naast de maandkiezer, bij Overzicht en Lasten bovenaan. Bij Instellingen verdwijnen ze, omdat ze daar niets doen."]},{"version":"2.14.1","date":"27 oktober 2026","items":["Verbeterd: de handleiding in de download heet nu README.md in plaats van LEESMIJ.md, zodat GitHub hem op de pagina van je repository toont. Het oude bestand LEESMIJ.md kun je uit de repository verwijderen."]},{"version":"2.14.0","date":"27 oktober 2026","items":["Nieuw: exporteren onder Instellingen → Exporteren. Het Excel-bestand bevat al je lasten, alle afschrijvingen van het gekozen jaar met gepland en werkelijk bedrag, een overzicht per maand en per categorie.","Nieuw: een CSV met alle afschrijvingen van een jaar, met puntkomma's en komma's zodat Excel in het Nederlands hem goed opent.","Verbeterd: bij Wat als staat de knop Weg op de telefoon naast het bedrag."]},{"version":"2.13.0","date":"27 oktober 2026","items":["Nieuw: Wat als in het Overzicht. Reken een verandering door zonder je lasten aan te passen: een ander bedrag voor bestaande lasten, lasten die vervallen of nieuwe lasten erbij.","Nieuw: je ziet direct het verschil in totale vaste lasten, jouw deel, de inleg per persoon en, als je je inkomen hebt ingevuld, wat je vrij te besteden hebt. Scenario's bewaar je met een naam; ze staan in je eigen bestand en zijn alleen voor jou zichtbaar.","Opgelost: op de iPhone was de pagina bij Overzicht en Instellingen iets breder dan het scherm, waardoor Safari een beetje uitzoomde. Dat kwam door verborgen tooltips in de grafiek en de keuzerondjes bij de standaardverdeling."]},{"version":"2.12.0","date":"27 oktober 2026","items":["Nieuw: het Overzicht vergelijkt je kosten met vorig jaar: hoeveel procent duurder of goedkoper, de grootste stijgers en dalers per last en de verschillen per categorie.","Nieuw: de jaargrafiek toont vorig jaar als gestippelde omtrek achter elke balk, zodra er verschil is."]},{"version":"2.11.0","date":"27 oktober 2026","items":["Nieuw: tik in Maand of Overzicht op het bedrag van een afschrijving om het werkelijk afgeschreven bedrag in te vullen, bijvoorbeeld bij een variabele rekening. De last wordt dan meteen afgevinkt en het geplande bedrag staat doorgestreept ernaast.","Nieuw: Eenmalig bij Hoe vaak, voor een afrekening, naheffing of andere afschrijving die één keer voorkomt. Die telt mee in de maand zelf en in het jaar, maar niet als vaste last per maand. Bij Lasten staan ze onder Eenmalig.","Nieuw: Maand en het Overzicht tonen gepland tegenover werkelijk als die verschillen. De jaargrafiek en het verrekenen rekenen met het werkelijke bedrag.","Let op: werk alle apparaten bij, ook dat van je partner. Een versie ouder dan 2.11.0 toont een eenmalige post als maandelijkse last."]},{"version":"2.10.0","date":"27 oktober 2026","items":["Nieuw: kies bij een gezamenlijke last wie hem betaalt: de gezamenlijke rekening, of één van jullie van een eigen rekening.","Nieuw: het Overzicht houdt bij wat de ander moet bijdragen, bijvoorbeeld Anne betaalt jou € 572,50, met de laatste betalingen. Met Markeer als verrekend zet je het saldo op nul; dat kun je ongedaan maken.","Nieuw: bij het afvinken legt de app vast wie betaalde, het bedrag en de verdeling op dat moment. Latere wijzigingen aan de last veranderen het saldo dus niet.","Verbeterd: de inleg op de gezamenlijke rekening telt alleen lasten die van die rekening gaan."]},{"version":"2.9.0","date":"27 oktober 2026","items":["Nieuw: vul onder Instellingen → Huishouden je netto inkomen in. Het staat versleuteld in je eigen bestand en is alleen voor jou zichtbaar.","Nieuw: het Overzicht toont welk deel van je inkomen naar vaste lasten gaat en wat er per maand vrij te besteden is.","Nieuw: gezamenlijke lasten naar inkomen verdelen. Delen jullie allebei je inkomen, dan berekent de app de standaardverdeling automatisch. Tot die tijd geldt het vaste percentage.","Verbeterd: de namen van categorieën in Instellingen staan in gewone tekstkleur."]},{"version":"2.8.0","date":"27 oktober 2026","items":["Nieuw: eigen categorieën. Onder Instellingen → Huishouden voeg je categorieën toe, zoals Kinderopvang of Huisdieren, en wijzig je de naam en kleur van elke categorie. Ze worden gedeeld met je partner.","Nieuw: een categorie verwijderen kan ook; de lasten erin gaan dan naar Overig.","Verbeterd: nieuwe kleuren voor de categorieën, die ook voor kleurenblinden goed van elkaar te onderscheiden zijn.","Let op: werk alle apparaten bij, ook dat van je partner. Een versie ouder dan 2.6.2 toont de eigen categorieën als Overig."]},{"version":"2.7.0","date":"27 oktober 2026","items":["Nieuw: zoeken in Lasten op naam, notitie of contract- en polisnummer. Hoofdletters en accenten maken niet uit, en de zoekterm wordt gemarkeerd.","Nieuw: sorteren in Lasten per categorie, op bedrag, naam, dag van afschrijving of einddatum van het contract. Je keuze wordt onthouden.","Nieuw: sneltoets / om op de laptop direct te zoeken; Esc maakt het zoekveld leeg."]},{"version":"2.6.2","date":"27 oktober 2026","items":["Verbeterd: het blok Per categorie in het Overzicht volgt het filter, net als het kostenblok. Bij Alles en Gezamenlijk tellen gezamenlijke lasten volledig mee, bij Eigen zie je je eigen kosten. De percentages tellen op tot 100%.","Verbeterd: de app bewaart voortaan gegevens die een nieuwere versie toevoegt, ook op een apparaat dat nog niet is bijgewerkt. Zo raak je bij volgende uitbreidingen niets kwijt.","Verbeterd: wishlistpunten houden een vast nummer, ook in de app."]},{"version":"2.6.1","date":"27 oktober 2026","items":["Verbeterd: de balken in de kostengrafiek van het Overzicht tonen in groen wat in die maand is betaald en in blauw wat nog open staat, met een legenda. De tooltip en de schermlezer noemen beide bedragen.","Verbeterd: de wishlist heeft vijf nieuwe punten (10 tot en met 14)."]},{"version":"2.6.0","date":"26 oktober 2026","items":["Nieuw: prijswijzigingen met ingangsdatum. Pas je het bedrag van een bestaande last aan, dan kies je vanaf welke maand het nieuwe bedrag geldt; eerdere maanden houden het oude bedrag. Ook een aangekondigde verhoging per januari kun je alvast invoeren.","Nieuw: de prijsgeschiedenis per last staat in het formulier, met de mogelijkheid een wijziging te verwijderen.","Nieuw: bij Lasten zie je een komende prijswijziging en hoeveel een last ten opzichte van vorig jaar is gestegen of gedaald. De jaargrafiek en de maandlijsten rekenen per maand met het juiste bedrag.","Let op: werk alle apparaten bij, ook dat van je partner. Een oudere versie toont alleen het huidige bedrag en kan de prijsgeschiedenis wissen als je daar een last bewerkt."]},{"version":"2.5.0","date":"26 oktober 2026","items":["Nieuw: per last een einddatum, opzegtermijn, contract- of polisnummer en de website van de aanbieder, onder Contract en looptijd in het formulier.","Nieuw: het Overzicht waarschuwt bij contracten die binnen twee maanden opgezegd moeten worden of aflopen, en bij een contract dat net is verlopen.","Nieuw: kies Stopt na de einddatum voor een last die daarna vervalt, zoals een afgeloste lening. Na die maand telt hij niet meer mee en staat hij bij Lasten onder Beëindigd.","Let op: werk alle apparaten bij, ook dat van je partner. Een oudere versie kan de contractgegevens wissen als je daar een last bewerkt."]},{"version":"2.4.1","date":"26 oktober 2026","items":["Verbeterd: het kostenblok in het Overzicht volgt het filter. Bij Alles heet het Totale kosten, bij Gezamenlijk Gezamenlijke kosten en bij Eigen Jouw kosten. De bedragen en de jaargrafiek tellen gezamenlijke lasten dan volledig mee; daaronder staat wat jouw deel daarvan is."]},{"version":"2.4.0","date":"26 oktober 2026","items":["Nieuw: vier onderdelen in een logischere volgorde: Overzicht, Maand, Lasten en Instellingen. De app opent op het Overzicht.","Nieuw: het Overzicht toont de stand van deze maand, de eerstvolgende afschrijvingen om meteen af te vinken, jouw kosten met een jaargrafiek per maand, de gezamenlijke rekening en de verdeling per categorie.","Nieuw: Instellingen bundelt huishouden (namen en verdeling), dit apparaat en synchronisatie, back-up en informatie over de app.","Verbeterd: de maandkiezer en de maandsamenvatting staan alleen nog bij Maand, waar de maand ertoe doet. De samenvatting toont jouw deel van die maand in plaats van een jaargemiddelde.","Verbeterd: tik op de naam van een last in Maand of Overzicht om hem te bewerken.","Verbeterd: het filter Alles, Gezamenlijk, Eigen verdwijnt bij Instellingen, waar het niets doet."]},{"version":"2.3.0","date":"26 oktober 2026","items":["Nieuw: het versienummer staat klein naast de naam, linksboven. Tik erop om te zien wat er veranderde.","Nieuw: staat er een nieuwere versie klaar, dan verandert het label in Update beschikbaar. Tik erop en de app werkt zichzelf bij; je hoeft hem niet meer af te sluiten en opnieuw te openen.","Nieuw: het bestand version.json, waarmee de app controleert of er een nieuwe versie is. Upload het voortaan mee."]},{"version":"2.2.0","date":"26 oktober 2026","items":["Nieuw: bij Hoe vaak kun je kiezen voor Per half jaar. Je kiest de eerste maand van afschrijving; de last komt daarna elke zes maanden terug.","Nieuw: het versienummer en deze lijst met wijzigingen staan in de app onder Overzicht.","Let op: werk alle apparaten bij, ook dat van je partner. Een oudere versie toont halfjaarlijkse lasten maar één keer per jaar."]},{"version":"2.1.0","date":"26 oktober 2026","items":["Nieuw: indeling per schermgrootte. iPhone: tabbladen in een balk onderin en grotere tikvlakken. iPad staand: brede samenvatting en twee kolommen. iPad liggend en laptop: vaste zijbalk met een werkvlak van twee tot drie kolommen.","Nieuw: Deze maand is gesplitst in Nog te betalen en Betaald, elk met aantal en totaal.","Nieuw: sneltoetsen op de laptop: N nieuwe last, pijltjes voor de maand, 1 2 3 voor de tabbladen.","Verbeterd: invoervelden zoomen op de iPhone niet meer in."]},{"version":"2.0.0","date":"21 oktober 2026","items":["Nieuw: elke last is Eigen of Gezamenlijk, met per last een eigen verdeling of de standaardverdeling.","Nieuw: filter Alles, Gezamenlijk of Eigen op alle schermen.","Nieuw: overzicht van de maandelijkse inleg per persoon op de gezamenlijke rekening.","Nieuw: synchronisatie gesplitst in een gezamenlijk bestand en een eigen bestand per persoon, elk met een eigen wachtwoord. Je partner ziet jouw eigen lasten niet.","Let op: opnieuw koppelen nodig. Bestaande lasten staan daarna onder Eigen."]},{"version":"1.1.0","date":"15 oktober 2026","items":["Nieuw: synchronisatie tussen apparaten via een privé GitHub-repository, versleuteld met een wachtwoord."]},{"version":"1.0.0","date":"15 oktober 2026","items":["Eerste versie: vaste lasten per maand, kwartaal of jaar bijhouden, per maand afvinken, overzicht per categorie, back-up en installeren als app."]}]/*END*/;
+const CHANGELOG=/*CHANGELOG*/[{"version":"3.10.2","date":"2 december 2026","items":["Synchronisatiedetails per actieve kluis in de pilot."]},{"version":"3.10.1","date":"25 november 2026","items":["Hersteld: gedeelde Core-opmaak beperkt tot instellingen en inlogscherm."]},{"version":"3.10.0","date":"25 november 2026","items":["Landings- en inlogscherm en instellingen geharmoniseerd met de andere PWA-Core-apps; twee kluizen en bestaande bediening blijven behouden."]},{"version":"3.9.1","date":"25 november 2026","items":["Hersteld: beide QR-koppelvensters worden op normale breedte getoond; grafiekstijl botst niet meer met Core."]},{"version":"3.9.0","date":"25 november 2026","items":["PWA-Core v1.4.0: koppel beide actieve kluizen met twee QR-codes of tekstcodes, zonder pincode of wachtwoord."]},{"version":"3.8.5","date":"18 november 2026","items":["Beveiliging: de QR-koppeling gebruikt PWA-Core v1.3.0 en draagt uitsluitend GitHub Sync-instellingen over. Kluisgegevens en wachtwoorden worden niet meegestuurd; de gebruiker en wachtwoorden worden op het nieuwe apparaat apart gekozen en ingevoerd."]},{"version":"3.8.4","date":"18 november 2026","items":["Vereenvoudigd: het inlogscherm vraagt eerst alleen om je eigen wachtwoord en pas na een juiste controle om het gezamenlijke wachtwoord.","Verbeterd: één knop Inloggen kiest automatisch online synchroniseren of lokaal ontgrendelen; passkey blijft éénstaps toegang tot beide actieve kluizen.","Verbeterd: andere kluis kiezen en een nieuwe kluis aanmaken zijn aparte, kleinere acties."]},{"version":"3.8.3","date":"18 november 2026","items":["Technisch: bijgewerkt naar de immutable PWA-Core v1.2.2-release. De verwijderafhandeling van Vaste Lasten gebruikt de eigen gegevensvelden del en u; regressietests controleren rechtstreeks de bestaande app-samenvoegfunctie: een aantoonbaar nieuwere hercreatie blijft behouden, terwijl een gelijke timestamp door de verwijdering wordt geblokkeerd."]},{"version":"3.8.2","date":"17 november 2026","items":["Verbeterd: Vaste Lasten gebruikt PWA-Core v1.2.1 voor WebAuthn-passkeys. Nieuwe bundle-passkeys gebruiken een aparte Core-scope; bestaande passkeys blijven herkenbaar."]},{"version":"3.8.1","date":"17 november 2026","items":["Opgelost: nieuwe passkeys gebruiken een compacte WebAuthn-gebruikersidentificatie. Ook lange workspacenamen blijven binnen de limiet van 64 bytes; opnieuw koppelen herkent deze nieuwe identificatie."]},{"version":"3.8.0","date":"17 november 2026","items":["Verbeterd: de QR-koppeling gebruikt nu de generieke, geteste apparaatkoppeling uit PWA-Core v1.2.0.","Beveiliging: de QR-overdracht is aan Vaste Lasten gebonden en de gebruikte-code-markering wordt pas na een geslaagde kluiskoppeling opgeslagen."]},{"version":"3.7.0","date":"17 november 2026","items":["Nieuw: koppel een tweede apparaat met een QR-code. De workspace, kluiskeuze en GitHub Sync-instellingen worden versleuteld overgedragen; op beide apparaten zijn de twee kluiswachtwoorden nodig.","Beveiliging: de QR-code bevat geen leesbare wachtwoorden of GitHub-token, verloopt na drie minuten en is per ontvangend apparaat eenmalig te gebruiken."]},{"version":"3.6.3","date":"17 november 2026","items":["Verbeterd: een fout door een afwijkende workspace-identiteit toont nu het betrokken kluisdomein en de verwachte en aangetroffen kluiscode.","Beveiliging: de validatie blijft strikt; er wordt niets automatisch aangepast of overschreven."]},{"version":"3.6.2","date":"17 november 2026","items":["Opgelost: back-upherstel in benoemde administraties behoudt nu de kluisidentiteit; de beveiligingscontrole blijft verkeerde administraties weigeren.","Nieuw: regressietests controleren de workspace-identiteit en het bestaande gedrag van de standaardadministratie."]},{"version":"3.6.1","date":"17 november 2026","items":["Opgelost: een back-up terugzetten in PWA-Core wacht nu op bevestigde lokale opslag in beide actieve kluizen voordat de app succes meldt.","Verbeterd: een opslagfout wordt apart gemeld en niet langer verward met een ongeldige back-up."]},{"version":"3.6.0","date":"17 november 2026","items":["Nieuw: meerdere benoemde administraties naast elkaar, met een duidelijke keuze voor lokaal of online en een eigen naam per administratie.","Nieuw: online administraties kunnen via een kluiscode op een ander apparaat worden gekoppeld; elke administratie heeft een eigen opslagruimte."]},{"version":"3.5.0","date":"17 november 2026","items":["Nieuw: vanaf het vergrendelscherm kun je terug naar het scherm om een bestaande of nieuwe kluis in te stellen, ook als de wachtwoorden niet werken.","Beveiliging: teruggaan naar instellen verwijdert niets. Lokale Core-kluizen vervangen vereist een aparte bevestiging; alleen de lokale kluizen en passkey-koppeling op dit apparaat worden gewist. GitHub-bestanden en gegevens op andere apparaten blijven behouden."]},{"version":"3.4.0","date":"17 november 2026","items":["Nieuw: een bestaande lokale PWA-Core-kluis veilig aan GitHub Sync koppelen, met behoud van de versleutelde gegevens en wachtwoorden.","Nieuw: op een tweede apparaat rechtstreeks een bestaande PWA-Core-kluis koppelen; de gedeelde kluis wordt opgehaald en alleen de eigen persoonlijke kluis wordt geopend of zo nodig leeg aangemaakt.","Beveiliging: onbekende bestaande GitHub-bestanden worden nooit overschreven; een gedeeltelijke publicatie kan na SHA-controle veilig worden hervat. Oude legacybestanden blijven onaangeraakt."]},{"version":"3.3.0","date":"16 november 2026","items":["Nieuw: bij een niet-gekoppelde installatie eerst expliciet een kluis kiezen: een bestaande kluis via GitHub Sync koppelen of een nieuwe lokale kluis aanmaken.","Nieuw: lokale-only PWA-Core-kluizen kunnen zonder GitHub Sync worden aangemaakt en blijven afzonderlijk versleuteld op dit apparaat.","Beveiliging: bestaande niet-lege lokale kluizen worden nooit overschreven en gedeeltelijke lege starts kunnen veilig worden hervat."]},{"version":"3.2.0","date":"16 november 2026","items":["Nieuw: veilige schone start van Vaste Lasten met drie onafhankelijke lege PWA-Core-kluizen. Het eerste apparaat maakt de gedeelde en eigen kluis aan; het tweede apparaat sluit aan op de gedeelde kluis en maakt alleen de eigen persoonlijke kluis aan.","Beveiliging: bestaande Core-kluizen met inhoud worden geweigerd; er is geen automatische reset of overschrijving. Oude lokale en remote gegevens worden niet geïmporteerd of verwijderd.","Verbeterd: na een schone start worden oude lokale gegevens expliciet buiten de automatische legacy-samenvoeging gehouden totdat de afzonderlijke opruimstap is uitgevoerd."]},{"version":"3.1.1","date":"16 november 2026","items":["Opgelost: fictieve voorbeeldlasten worden bij het koppelen en samenvoegen volledig uit de lokale toestand gefilterd en kunnen geen conflictbeoordelingen veroorzaken.","Verbeterd: eerder opgeslagen reviewtaken die uitsluitend uit voorbeeldlasten bestaan, worden veilig opgeschoond zonder echte conflicten te verwijderen."]},{"version":"3.1.0","date":"16 november 2026","items":["Nieuw: gelijktijdige wijzigingen met dezelfde wijzigingstijd worden bewaard als reviewconflict; kies zelf welke versie leidend wordt.","Nieuw: openstaande conflicten en beslissingen worden per versleutelde kluis gesynchroniseerd en blijven behouden bij offline apparaten.","Verbeterd: voorlopige tie-breakers zijn deterministisch; gelijktijdige, verschillende gebruikerskeuzes leiden tot een nieuw reviewconflict."]},{"version":"3.0.0","date":"14 november 2026","items":["Nieuw: Vaste Lasten gebruikt PWA-Core v1.4.0 met drie onafhankelijke, versleutelde kluizen: gezamenlijk, persoonlijk voor persoon 1 en persoonlijk voor persoon 2.","Nieuw: gegevens worden op het apparaat versleuteld opgeslagen en per actieve kluis gesynchroniseerd. Offline ontgrendelen en werken blijft mogelijk.","Nieuw: ontgrendelen met een passkey of biometrie per kluis, inclusief het opnieuw koppelen van een bestaande passkey na herinstallatie.","Verbeterd: de migratie synchroniseert eerst de bestaande gegevens, plaatst daarna een updatebarrière voor oudere appversies en behoudt de legacybestanden als terugvaloptie.","Let op: migreer ieder apparaat afzonderlijk met de bestaande gezamenlijke en eigen wachtwoorden. Gebruik op alle apparaten dezelfde Core-wachtwoorden. Oudere appversies worden na de eerste migratie geblokkeerd totdat ze zijn bijgewerkt."]},{"version":"2.29.3","date":"12 november 2026","items":["Opgelost: een ontbrekende komma in de ingebouwde changelog is hersteld. Hierdoor kan de app-JavaScript weer correct worden ingelezen.","Nieuw: CI controleert voortaan of de ingebouwde changelog geldige JSON is."]},{"version":"2.29.2","date":"12 november 2026","items":["Verbeterd: de GitHub-token staat niet meer leesbaar in de lokale configuratie. De app bewaart hem versleuteld in IndexedDB met AES-GCM en een niet-exporteerbare sleutel.","Verbeterd: bestaande koppelingen worden bij het openen automatisch naar de nieuwe tokenopslag overgezet. Ontkoppelen wist ook de token en de lokale sleutel."]},{"version":"2.29.1","date":"12 november 2026","items":["Opgelost: synchroniseren meldt nu een fout als GitHub een wijziging na vier pogingen nog niet heeft bevestigd. De app toont dan niet langer ten onrechte 'Gesynchroniseerd'.","Nieuw: automatische tests controleren de uitkomsten van synchroniseren bij conflicten en herhaalde pogingen."]},{"version":"2.29.0","date":"10 november 2026","items":["Verbeterd: sterkere versleuteling, net als in je andere apps. Een nieuw wachtwoord (bij Wachtwoord wijzigen of een nieuwe koppeling) wordt voortaan met 600.000 rondes omgezet in een sleutel, in plaats van 310.000. Dat maakt raden ruim twee keer zo traag.","Verbeterd: je huidige bestanden en wachtwoorden blijven gewoon werken. Elk bestand onthoudt zelf met hoeveel rondes het versleuteld is.","Let op: werk eerst ook het apparaat van Wies bij voordat een van jullie het gezamenlijke wachtwoord wijzigt. Een oudere versie kan een bestand met het nieuwe aantal rondes niet openen en zegt dan dat het wachtwoord niet klopt. Na bijwerken werkt het weer; er gaat niets verloren."]},{"version":"2.28.1","date":"10 november 2026","items":["Verbeterd: de wishlist heeft bij #6 Vergrendelen met Face ID een extra eis: verwijder je de app en installeer je hem opnieuw, bijvoorbeeld voor een nieuw icoon, dan werkt je bestaande passkey meteen weer en hoef je geen nieuwe aan te maken."]},{"version":"2.28.0","date":"10 november 2026","items":["Nieuw: maken jullie ieder een vast percentage over naar de gezamenlijke rekening, dan rekent de app jullie aandeel in de gezamenlijke lasten zelf uit op basis van wat ieder overmaakt. Maak jij € 3.123,56 over en Wies € 1.678,00, dan is jouw aandeel 65%. Dat werkt ook met een ingevuld bedrag voor je partner.","Verbeterd: het berekende aandeel geldt overal waar het vaste percentage gold: de labels Samen · jij, Inzicht, Wat als en verrekenen. Een eigen verdeling bij een last blijft voorgaan.","Verbeterd: jullie inkomens zijn voortaan zichtbaar voor elkaar. Het vinkje Deel mijn inkomen is weg; een ingevuld inkomen staat versleuteld in jullie gezamenlijke bestand, zodat beide apparaten met dezelfde bedragen rekenen. Je eigen lasten blijven alleen voor jou.","Let op: werk ook het apparaat van je partner bij. Een oudere versie rekent nog met het vaste percentage."]},{"version":"2.27.0","date":"10 november 2026","items":["Nieuw: deelt je partner het inkomen niet, vul dan zelf in hoeveel je partner per maand naar de gezamenlijke rekening overmaakt. Dat doe je onder Instellingen → Huishouden → Verdeling. Het blok Gezamenlijke rekening rekent daar dan mee, met het label Ingevuld.","Verbeterd: het ingevulde bedrag is gedeeld, dus je partner ziet het ook en kan het aanpassen. Deelt je partner later het inkomen, dan rekent de app weer met het afgesproken percentage daarvan.","Opgelost: een bedrag met een punt als duizendtal, zoals 1.800, werd gelezen als € 1,80. Nu is het € 1.800,00, in alle bedragvelden. Een bedrag als 152.35 blijft € 152,35."]},{"version":"2.26.1","date":"10 november 2026","items":["Verbeterd: de handleiding (README.md) zegt nu dat je het percentage voor de gezamenlijke rekening bij Verdeling invult, en dat dat percentage gedeeld is en je inkomen niet."]},{"version":"2.26.0","date":"10 november 2026","items":["Nieuw: het percentage van jullie netto inkomen dat ieder naar de gezamenlijke rekening overmaakt, stel je nu samen in onder Instellingen → Huishouden → Verdeling. Het geldt voor jullie allebei; je hoeft het maar één keer in te vullen.","Nieuw: het blok Gezamenlijke rekening in het Overzicht toont dan wat ieder overmaakt, en of dat samen genoeg is voor de gezamenlijke lasten: wat er per maand overblijft of hoeveel er tekortkomt.","Verbeterd: het bedrag van je partner zie je zodra je partner het inkomen deelt onder Inkomen. Je eigen inkomen blijft privé tot je zelf kiest voor delen.","Let op: had je in 2.25.0 een percentage ingevuld bij Inkomen, dan staat dat nu bij Verdeling. Tik daar op Verdeling opslaan, dan geldt het ook voor je partner."]},{"version":"2.25.0","date":"10 november 2026","items":["Nieuw: maken jullie elk een vast deel van je netto inkomen over naar de gezamenlijke rekening, vul dat percentage dan in bij Instellingen → Huishouden → Inkomen, bijvoorbeeld 75. Inzicht rekent je vaste lasten dan als die bijdrage plus je eigen lasten, in plaats van je deel van de gezamenlijke lasten.","Verbeterd: onder Inkomen en wat overblijft zie je hoe je vaste lasten zijn opgebouwd: je bijdrage aan de gezamenlijke rekening en je eigen lasten. Wat als rekent vrij te besteden op dezelfde manier.","Verbeterd: de bijdrage staat net als je inkomen alleen in je eigen versleutelde bestand. Laat je het veld leeg, dan blijft alles zoals het was."]},{"version":"2.24.4","date":"9 november 2026","items":["Verbeterd: op de laptop en de iPad liggend staat de knop Nieuwe last in de zijbalk, onder de naam van de app en boven Overzicht. Ingeklapt is het een plusknop.","Verbeterd: de synchronisatiestatus staat in de zijbalk direct onder het versienummer. Ingeklapt zie je hem als gekleurde stip; wijs hem aan voor de status. Boven het werkvlak staat nu alleen de naam van het onderdeel.","Opgelost: op de iPad liggend stond het pictogram van de app in de ingeklapte zijbalk niet precies in het midden."]},{"version":"2.24.3","date":"9 november 2026","items":["Verbeterd: de code voor de overstap van versie 1 naar 2 uit oktober is opgeruimd, want alle apparaten zijn al over. Een back-up van vóór die tijd kun je nog steeds terugzetten."]},{"version":"2.24.2","date":"9 november 2026","items":["Verbeterd: overbodige regels uit het sjabloon waarmee de app ooit begon, zijn opgeruimd. Je ziet geen verschil."]},{"version":"2.24.1","date":"9 november 2026","items":["Verbeterd: opmaak die nergens meer gebruikt werd, is uit de app gehaald. Je ziet geen verschil."]},{"version":"2.24.0","date":"5 november 2026","items":["Nieuw: Wachtwoord wijzigen onder Instellingen → Synchronisatie. Kies het gezamenlijke of je eigen wachtwoord, vul het huidige in en twee keer het nieuwe. De app versleutelt je gegevens in GitHub opnieuw met het nieuwe wachtwoord.","Nieuw: is een wachtwoord op een ander apparaat gewijzigd, dan vraagt de app één keer om het nieuwe wachtwoord, alleen dat ene. Wat je op dat apparaat had gewijzigd blijft bewaard.","Verbeterd: een vorige versie van vóór een wachtwoordwijziging kun je nog terugzetten op apparaten die toen al gekoppeld waren.","Let op: werk eerst alle apparaten bij, ook die van je partner, voordat je het gezamenlijke wachtwoord wijzigt. Een oudere versie vraagt je anders om te ontkoppelen en opnieuw te koppelen."]},{"version":"2.23.3","date":"5 november 2026","items":["Verbeterd: op de laptop staan de blokken in Instellingen netjes in een raster. Blokken naast elkaar zijn even hoog en hun knoppen, zoals Inkomen opslaan en Loondag opslaan, staan onderaan op één lijn.","Opgelost: bij Over de app stond het blok Op je startscherm iets lager dan het blok met de versie."]},{"version":"2.23.2","date":"5 november 2026","items":["Verbeterd: op de laptop staat Instellingen nu als een lijst. Links de koppen Synchronisatie, Huishouden, Weergave, Gegevens en Over de app, met een korte omschrijving en de status; rechts, over twee kolommen, de blokken van de kop die je kiest. Op een breed scherm staan die blokken naast elkaar. De app onthoudt je keuze per apparaat.","Verbeterd: op de iPhone en de iPad staand blijft Instellingen zoals het was, met groepen die je in- en uitklapt."]},{"version":"2.23.1","date":"5 november 2026","items":["Verbeterd: de labels Samen en Eigen zijn beter van elkaar te onderscheiden. Samen is nu gevuld in je accentkleur, Eigen blijft omlijnd. Dat werkt in elke accentkleur, ook Leisteen, en in licht en donker."]},{"version":"2.23.0","date":"4 november 2026","items":["Verbeterd: op de laptop en de iPad liggend is de zijbalk een eigen vlak over de volle hoogte van het scherm, smaller en rustiger, met de versie onder de naam. Op de iPhone en de iPad staand blijft alles zoals het was.","Nieuw: boven het werkvlak staat nu de naam van het onderdeel, met rechts de synchronisatiestatus en de knop Nieuwe last.","Nieuw: klap de zijbalk in met het pijltje bovenin of de toets [. Je ziet dan alleen de pictogrammen en het werkvlak wordt breder; wijs een pictogram aan om de naam te zien. De app onthoudt je keuze per apparaat."]},{"version":"2.22.2","date":"4 november 2026","items":["Opgelost: op de laptop sprongen de groepen in Instellingen naar een andere kolom als je er een in- of uitklapte. Elke groep heeft nu een vaste plek: Synchronisatie en Huishouden links, Weergave, Gegevens en Over de app rechts, en op een breed scherm Huishouden in een eigen kolom ertussen. Uitklappen maakt alleen die kolom langer."]},{"version":"2.22.1","date":"30 oktober 2026","items":["Verbeterd: in Maand en het Overzicht zijn alle afschrijvingen even hoog, ook als er geen jouw deel onder het bedrag staat. Een heel lange naam wordt na twee regels afgekort; tik erop om hem helemaal te zien."]},{"version":"2.22.0","date":"30 oktober 2026","items":["Nieuw: tik in Lasten op het gekleurde bolletje voor een categorie om meteen een andere kleur te kiezen. De blokken en het bolletje krijgen direct de nieuwe kleur, en je partner ziet hem ook.","Verbeterd: de kleurvakjes bij Instellingen → Huishouden → Categorieën zijn groter, zodat je ze op de iPhone makkelijker raakt."]},{"version":"2.21.1","date":"30 oktober 2026","items":["Verbeterd: in Lasten krijgt elk blok een lichte tint van de kleur van zijn categorie, net als het bolletje bij de categorie. Zo zie je in één oogopslag waar een last bij hoort, ook als je op bedrag of naam sorteert."]},{"version":"2.21.0","date":"30 oktober 2026","items":["Nieuw: Vorige versie herstellen onder Instellingen → Synchronisatie. Elke synchronisatie bewaart een versie in GitHub; kies een moment en zet je gezamenlijke of eigen lasten, afvinkjes, categorieën, verrekeningen en scenario's terug zoals ze toen waren. Ook op het apparaat van je partner.","Verbeterd: terugzetten is zelf ook een nieuwe versie, dus je kunt het weer ongedaan maken. Namen, verdeling, inkomen en loondag blijven zoals ze nu zijn."]},{"version":"2.20.0","date":"30 oktober 2026","items":["Nieuw: je gegevens onthouden welke versie van de app ze minstens nodig hebben. Heeft een ander apparaat ze opgeslagen met een nieuwere versie, dan vraagt de app eerst om bij te werken, met een knop Nu bijwerken. Tot die tijd synchroniseert hij niet en kun je niets wijzigen, zodat een oudere versie niets verkeerd kan opslaan.","Let op: werk alle apparaten bij, ook dat van je partner. Deze bescherming werkt pas op apparaten met versie 2.20.0 of nieuwer."]},{"version":"2.19.0","date":"30 oktober 2026","items":["Nieuw: bij het koppelen kies je een wachtwoord van minstens 12 tekens dat niet makkelijk te raden is. Een meter laat zien of het Zwak, Redelijk of Sterk is. Een wachtzin van vier losse woorden, zoals fiets regen koffie lantaarn, is sterk en makkelijk te onthouden.","Nieuw: tik op het oogje naast een wachtwoordveld om te zien wat je typt.","Verbeterd: je huidige wachtwoorden blijven gewoon werken, ook op een nieuw apparaat. De strengere eis geldt alleen voor een nieuw wachtwoord."]},{"version":"2.18.5","date":"30 oktober 2026","items":["Verbeterd: op de iPhone en iPad opent een back-up, Excel-bestand of CSV nu het deelmenu. Kies Bewaar in Bestanden of AirDrop naar je laptop; je loopt niet meer vast in een voorbeeldscherm. Op de laptop blijft het een gewone download."]},{"version":"2.18.4","date":"30 oktober 2026","items":["Verbeterd: de app onthoudt welke lasten, categorieën, verrekeningen en scenario's je hebt verwijderd, zodat ze niet terugkomen via een ander apparaat. Die aantekeningen worden nu na 180 dagen opgeruimd, zodat je gegevens niet blijven groeien.","Let op: heeft een apparaat langer dan een half jaar niet gesynchroniseerd, open het dan eerst en laat het bijwerken. Anders kan een last die je in die tijd hebt verwijderd terugkomen."]},{"version":"2.18.3","date":"30 oktober 2026","items":["Verbeterd: de app wacht na een wijziging tien seconden voordat hij synchroniseert. Vink je vijf lasten achter elkaar af, dan gaat dat in één keer naar GitHub in plaats van in vijf aparte opslagmomenten, zodat je data-repository niet onnodig groeit.","Verbeterd: verlaat je de app of ga je naar een ander tabblad, dan synchroniseert hij meteen. Zolang een wijziging wacht, staat er Wacht op synchroniseren."]},{"version":"2.18.2","date":"30 oktober 2026","items":["Opgelost: had je de app in twee tabbladen of vensters open, bijvoorbeeld op je laptop, dan kon het ene tabblad de wijzigingen van het andere overschrijven. Tabbladen nemen elkaars wijzigingen nu direct over.","Verbeterd: de app vraagt de browser je gegevens blijvend te bewaren, zodat iOS ze niet opruimt als er weinig ruimte is. Onder Instellingen → Gegevens zie je of dat gelukt is."]},{"version":"2.18.1","date":"30 oktober 2026","items":["Verbeterd: op een breed scherm, zoals een laptop of externe monitor, gebruikt de app nu de volle breedte. De zijbalk is wat smaller.","Verbeterd: op een heel breed scherm staat het Overzicht in drie kolommen, zodat je alles in één keer ziet."]},{"version":"2.18.0","date":"29 oktober 2026","items":["Nieuw: stel onder Instellingen → Huishouden je loondag in. Valt die in het weekend of op een feestdag, dan rekent de app met de werkdag ervoor, zoals vrijdag 23 oktober in plaats van zondag 25 oktober.","Nieuw: Tot je loon in het Overzicht. Je ziet hoeveel er tot je volgende loon nog van je eigen rekening afgaat: je eigen lasten en gezamenlijke lasten die je zelf betaalt. Gezamenlijke lasten van de gezamenlijke rekening tellen niet mee.","Verbeterd: met een loondag loopt Eerstvolgende in het Overzicht door tot je volgende loon, in plaats van twee weken vooruit.","Verbeterd: je loondag staat net als je inkomen alleen in je eigen versleutelde bestand."]},{"version":"2.17.0","date":"29 oktober 2026","items":["Nieuw: thema's. Kies onder Instellingen → Weergave tussen Automatisch, Licht en Donker. Automatisch volgt je iPhone, iPad of laptop.","Nieuw: een accentkleur: Petrol, Blauw, Paars, Terracotta of Leisteen. Knoppen, tabbladen en het label Samen kleuren mee; de kleuren van categorieën, grafieken en meldingen blijven gelijk.","Verbeterd: je thema geldt alleen voor het apparaat waarop je het kiest, zodat je partner haar eigen keuze houdt."]},{"version":"2.16.1","date":"29 oktober 2026","items":["Verbeterd: eigen lasten hebben nu ook een label, Eigen, net zoals gezamenlijke lasten het label Samen hebben. In Maand, het Overzicht en Lasten zie je zo meteen wat van jou alleen is."]},{"version":"2.16.0","date":"29 oktober 2026","items":["Nieuw: het tabblad Inzicht, tussen Lasten en Instellingen. Daar staan de jaargrafiek, de vergelijking met vorig jaar, per categorie, inkomen en wat overblijft, en Wat als. Het filter Alles, Gezamenlijk, Eigen werkt er ook.","Verbeterd: het Overzicht is korter en laat zien wat er nu moet gebeuren: contracten die aandacht vragen, deze maand, de afschrijvingen om af te vinken, de gezamenlijke rekening en verrekenen.","Verbeterd: het Overzicht heeft een huisje als pictogram; Inzicht krijgt de grafiek. Op de laptop openen de toetsen 1 tot en met 5 de onderdelen."]},{"version":"2.15.1","date":"29 oktober 2026","items":["Verbeterd: Instellingen is ingedeeld in vier groepen die je in- en uitklapt: Synchronisatie, Huishouden, Gegevens en Over de app. De app onthoudt welke je open hebt.","Verbeterd: Synchronisatie staat bovenaan, met in de kop of je gekoppeld bent. Is er een wachtwoord nodig, dan klapt de groep vanzelf open.","Verbeterd: exporteren en back-up staan samen onder Gegevens."]},{"version":"2.15.0","date":"29 oktober 2026","items":["Nieuw: Datum voorbij. Lasten waarvan de datum geweest is en die je nog niet hebt afgevinkt, staan in Maand en het Overzicht apart bovenaan. Zo zie je meteen wat je nog moet controleren.","Nieuw: aan het eind van de maand toont het Overzicht bij Eerstvolgende ook de afschrijvingen van de komende twee weken in de volgende maand. Die kun je daar meteen afvinken.","Nieuw: in de eerste twee weken van een maand zie je ook wat er van eind vorige maand nog niet is afgevinkt."]},{"version":"2.14.4","date":"29 oktober 2026","items":["Verbeterd: afschrijvingen in Maand en het Overzicht nemen minder ruimte in. Naam en bedrag staan bovenaan, met jouw deel onder het bedrag, en de labels over de volle breedte eronder. Op de iPhone zie je zo veel meer lasten tegelijk.","Verbeterd: het label Nog afvinken is weg; het lege vinkje zegt hetzelfde."]},{"version":"2.14.3","date":"29 oktober 2026","items":["Verbeterd: op de iPhone en iPad staat de knop Nieuwe last bij Lasten, naast het zoekveld. Hij zweeft niet meer over de afschrijvingen, zodat je elk vinkje kunt raken. Op de laptop staat hij zoals altijd in de zijbalk."]},{"version":"2.14.2","date":"29 oktober 2026","items":["Verbeterd: de knoppen Alles, Gezamenlijk en Eigen staan nu bij de inhoud waar ze op werken: bij Maand naast de maandkiezer, bij Overzicht en Lasten bovenaan. Bij Instellingen verdwijnen ze, omdat ze daar niets doen."]},{"version":"2.14.1","date":"27 oktober 2026","items":["Verbeterd: de handleiding in de download heet nu README.md in plaats van LEESMIJ.md, zodat GitHub hem op de pagina van je repository toont. Het oude bestand LEESMIJ.md kun je uit de repository verwijderen."]},{"version":"2.14.0","date":"27 oktober 2026","items":["Nieuw: exporteren onder Instellingen → Exporteren. Het Excel-bestand bevat al je lasten, alle afschrijvingen van het gekozen jaar met gepland en werkelijk bedrag, een overzicht per maand en per categorie.","Nieuw: een CSV met alle afschrijvingen van een jaar, met puntkomma's en komma's zodat Excel in het Nederlands hem goed opent.","Verbeterd: bij Wat als staat de knop Weg op de telefoon naast het bedrag."]},{"version":"2.13.0","date":"27 oktober 2026","items":["Nieuw: Wat als in het Overzicht. Reken een verandering door zonder je lasten aan te passen: een ander bedrag voor bestaande lasten, lasten die vervallen of nieuwe lasten erbij.","Nieuw: je ziet direct het verschil in totale vaste lasten, jouw deel, de inleg per persoon en, als je je inkomen hebt ingevuld, wat je vrij te besteden hebt. Scenario's bewaar je met een naam; ze staan in je eigen bestand en zijn alleen voor jou zichtbaar.","Opgelost: op de iPhone was de pagina bij Overzicht en Instellingen iets breder dan het scherm, waardoor Safari een beetje uitzoomde. Dat kwam door verborgen tooltips in de grafiek en de keuzerondjes bij de standaardverdeling."]},{"version":"2.12.0","date":"27 oktober 2026","items":["Nieuw: het Overzicht vergelijkt je kosten met vorig jaar: hoeveel procent duurder of goedkoper, de grootste stijgers en dalers per last en de verschillen per categorie.","Nieuw: de jaargrafiek toont vorig jaar als gestippelde omtrek achter elke balk, zodra er verschil is."]},{"version":"2.11.0","date":"27 oktober 2026","items":["Nieuw: tik in Maand of Overzicht op het bedrag van een afschrijving om het werkelijk afgeschreven bedrag in te vullen, bijvoorbeeld bij een variabele rekening. De last wordt dan meteen afgevinkt en het geplande bedrag staat doorgestreept ernaast.","Nieuw: Eenmalig bij Hoe vaak, voor een afrekening, naheffing of andere afschrijving die één keer voorkomt. Die telt mee in de maand zelf en in het jaar, maar niet als vaste last per maand. Bij Lasten staan ze onder Eenmalig.","Nieuw: Maand en het Overzicht tonen gepland tegenover werkelijk als die verschillen. De jaargrafiek en het verrekenen rekenen met het werkelijke bedrag.","Let op: werk alle apparaten bij, ook dat van je partner. Een versie ouder dan 2.11.0 toont een eenmalige post als maandelijkse last."]},{"version":"2.10.0","date":"27 oktober 2026","items":["Nieuw: kies bij een gezamenlijke last wie hem betaalt: de gezamenlijke rekening, of één van jullie van een eigen rekening.","Nieuw: het Overzicht houdt bij wat de ander moet bijdragen, bijvoorbeeld Anne betaalt jou € 572,50, met de laatste betalingen. Met Markeer als verrekend zet je het saldo op nul; dat kun je ongedaan maken.","Nieuw: bij het afvinken legt de app vast wie betaalde, het bedrag en de verdeling op dat moment. Latere wijzigingen aan de last veranderen het saldo dus niet.","Verbeterd: de inleg op de gezamenlijke rekening telt alleen lasten die van die rekening gaan."]},{"version":"2.9.0","date":"27 oktober 2026","items":["Nieuw: vul onder Instellingen → Huishouden je netto inkomen in. Het staat versleuteld in je eigen bestand en is alleen voor jou zichtbaar.","Nieuw: het Overzicht toont welk deel van je inkomen naar vaste lasten gaat en wat er per maand vrij te besteden is.","Nieuw: gezamenlijke lasten naar inkomen verdelen. Delen jullie allebei je inkomen, dan berekent de app de standaardverdeling automatisch. Tot die tijd geldt het vaste percentage.","Verbeterd: de namen van categorieën in Instellingen staan in gewone tekstkleur."]},{"version":"2.8.0","date":"27 oktober 2026","items":["Nieuw: eigen categorieën. Onder Instellingen → Huishouden voeg je categorieën toe, zoals Kinderopvang of Huisdieren, en wijzig je de naam en kleur van elke categorie. Ze worden gedeeld met je partner.","Nieuw: een categorie verwijderen kan ook; de lasten erin gaan dan naar Overig.","Verbeterd: nieuwe kleuren voor de categorieën, die ook voor kleurenblinden goed van elkaar te onderscheiden zijn.","Let op: werk alle apparaten bij, ook dat van je partner. Een versie ouder dan 2.6.2 toont de eigen categorieën als Overig."]},{"version":"2.7.0","date":"27 oktober 2026","items":["Nieuw: zoeken in Lasten op naam, notitie of contract- en polisnummer. Hoofdletters en accenten maken niet uit, en de zoekterm wordt gemarkeerd.","Nieuw: sorteren in Lasten per categorie, op bedrag, naam, dag van afschrijving of einddatum van het contract. Je keuze wordt onthouden.","Nieuw: sneltoets / om op de laptop direct te zoeken; Esc maakt het zoekveld leeg."]},{"version":"2.6.2","date":"27 oktober 2026","items":["Verbeterd: het blok Per categorie in het Overzicht volgt het filter, net als het kostenblok. Bij Alles en Gezamenlijk tellen gezamenlijke lasten volledig mee, bij Eigen zie je je eigen kosten. De percentages tellen op tot 100%.","Verbeterd: de app bewaart voortaan gegevens die een nieuwere versie toevoegt, ook op een apparaat dat nog niet is bijgewerkt. Zo raak je bij volgende uitbreidingen niets kwijt.","Verbeterd: wishlistpunten houden een vast nummer, ook in de app."]},{"version":"2.6.1","date":"27 oktober 2026","items":["Verbeterd: de balken in de kostengrafiek van het Overzicht tonen in groen wat in die maand is betaald en in blauw wat nog open staat, met een legenda. De tooltip en de schermlezer noemen beide bedragen.","Verbeterd: de wishlist heeft vijf nieuwe punten (10 tot en met 14)."]},{"version":"2.6.0","date":"26 oktober 2026","items":["Nieuw: prijswijzigingen met ingangsdatum. Pas je het bedrag van een bestaande last aan, dan kies je vanaf welke maand het nieuwe bedrag geldt; eerdere maanden houden het oude bedrag. Ook een aangekondigde verhoging per januari kun je alvast invoeren.","Nieuw: de prijsgeschiedenis per last staat in het formulier, met de mogelijkheid een wijziging te verwijderen.","Nieuw: bij Lasten zie je een komende prijswijziging en hoeveel een last ten opzichte van vorig jaar is gestegen of gedaald. De jaargrafiek en de maandlijsten rekenen per maand met het juiste bedrag.","Let op: werk alle apparaten bij, ook dat van je partner. Een oudere versie toont alleen het huidige bedrag en kan de prijsgeschiedenis wissen als je daar een last bewerkt."]},{"version":"2.5.0","date":"26 oktober 2026","items":["Nieuw: per last een einddatum, opzegtermijn, contract- of polisnummer en de website van de aanbieder, onder Contract en looptijd in het formulier.","Nieuw: het Overzicht waarschuwt bij contracten die binnen twee maanden opgezegd moeten worden of aflopen, en bij een contract dat net is verlopen.","Nieuw: kies Stopt na de einddatum voor een last die daarna vervalt, zoals een afgeloste lening. Na die maand telt hij niet meer mee en staat hij bij Lasten onder Beëindigd.","Let op: werk alle apparaten bij, ook dat van je partner. Een oudere versie kan de contractgegevens wissen als je daar een last bewerkt."]},{"version":"2.4.1","date":"26 oktober 2026","items":["Verbeterd: het kostenblok in het Overzicht volgt het filter. Bij Alles heet het Totale kosten, bij Gezamenlijk Gezamenlijke kosten en bij Eigen Jouw kosten. De bedragen en de jaargrafiek tellen gezamenlijke lasten dan volledig mee; daaronder staat wat jouw deel daarvan is."]},{"version":"2.4.0","date":"26 oktober 2026","items":["Nieuw: vier onderdelen in een logischere volgorde: Overzicht, Maand, Lasten en Instellingen. De app opent op het Overzicht.","Nieuw: het Overzicht toont de stand van deze maand, de eerstvolgende afschrijvingen om meteen af te vinken, jouw kosten met een jaargrafiek per maand, de gezamenlijke rekening en de verdeling per categorie.","Nieuw: Instellingen bundelt huishouden (namen en verdeling), dit apparaat en synchronisatie, back-up en informatie over de app.","Verbeterd: de maandkiezer en de maandsamenvatting staan alleen nog bij Maand, waar de maand ertoe doet. De samenvatting toont jouw deel van die maand in plaats van een jaargemiddelde.","Verbeterd: tik op de naam van een last in Maand of Overzicht om hem te bewerken.","Verbeterd: het filter Alles, Gezamenlijk, Eigen verdwijnt bij Instellingen, waar het niets doet."]},{"version":"2.3.0","date":"26 oktober 2026","items":["Nieuw: het versienummer staat klein naast de naam, linksboven. Tik erop om te zien wat er veranderde.","Nieuw: staat er een nieuwere versie klaar, dan verandert het label in Update beschikbaar. Tik erop en de app werkt zichzelf bij; je hoeft hem niet meer af te sluiten en opnieuw te openen.","Nieuw: het bestand version.json, waarmee de app controleert of er een nieuwe versie is. Upload het voortaan mee."]},{"version":"2.2.0","date":"26 oktober 2026","items":["Nieuw: bij Hoe vaak kun je kiezen voor Per half jaar. Je kiest de eerste maand van afschrijving; de last komt daarna elke zes maanden terug.","Nieuw: het versienummer en deze lijst met wijzigingen staan in de app onder Overzicht.","Let op: werk alle apparaten bij, ook dat van je partner. Een oudere versie toont halfjaarlijkse lasten maar één keer per jaar."]},{"version":"2.1.0","date":"26 oktober 2026","items":["Nieuw: indeling per schermgrootte. iPhone: tabbladen in een balk onderin en grotere tikvlakken. iPad staand: brede samenvatting en twee kolommen. iPad liggend en laptop: vaste zijbalk met een werkvlak van twee tot drie kolommen.","Nieuw: Deze maand is gesplitst in Nog te betalen en Betaald, elk met aantal en totaal.","Nieuw: sneltoetsen op de laptop: N nieuwe last, pijltjes voor de maand, 1 2 3 voor de tabbladen.","Verbeterd: invoervelden zoomen op de iPhone niet meer in."]},{"version":"2.0.0","date":"21 oktober 2026","items":["Nieuw: elke last is Eigen of Gezamenlijk, met per last een eigen verdeling of de standaardverdeling.","Nieuw: filter Alles, Gezamenlijk of Eigen op alle schermen.","Nieuw: overzicht van de maandelijkse inleg per persoon op de gezamenlijke rekening.","Nieuw: synchronisatie gesplitst in een gezamenlijk bestand en een eigen bestand per persoon, elk met een eigen wachtwoord. Je partner ziet jouw eigen lasten niet.","Let op: opnieuw koppelen nodig. Bestaande lasten staan daarna onder Eigen."]},{"version":"1.1.0","date":"15 oktober 2026","items":["Nieuw: synchronisatie tussen apparaten via een privé GitHub-repository, versleuteld met een wachtwoord."]},{"version":"1.0.0","date":"15 oktober 2026","items":["Eerste versie: vaste lasten per maand, kwartaal of jaar bijhouden, per maand afvinken, overzicht per categorie, back-up en installeren als app."]}]/*END*/;
 const STORES=['samen','eigen'];
 const eur=new Intl.NumberFormat('nl-NL',{style:'currency',currency:'EUR'});
 const $=id=>document.getElementById(id);
@@ -150,6 +150,7 @@ function normPrices(p){
 const KNOWN_KEYS=['items','del','paid','meta'];
 function migStore(d){
   if(!d||!Array.isArray(d.items)) return null;
+  if(Object.hasOwn(d,'monthClosures')) globalThis.VasteLastenMonthClose.validate(d.monthClosures);
   const s=EMPTY();
   for(const k in d) if(!KNOWN_KEYS.includes(k)) s[k]=d[k];   // onderdelen van een nieuwere versie blijven bewaard
   s.items=d.items.map(i=>({...i,id:String(i.id),name:String(i.name||''),amount:+i.amount||0,
@@ -218,6 +219,8 @@ function showNeed(){
 
 let ui={tab:'maand',filter:'alle',me:'p1'};
 try{Object.assign(ui,JSON.parse(localStorage.getItem(UIKEY)||'{}'));}catch(e){}
+const amountsHidden=()=>ui.privateAmounts===true;
+document.documentElement.toggleAttribute('data-private-amounts',amountsHidden());
 function saveUi(){try{localStorage.setItem(UIKEY,JSON.stringify(ui));}catch(e){}}
 
 /* weergave: modus en accentkleur, per apparaat (in ui, niet gesynchroniseerd) */
@@ -344,9 +347,10 @@ const MERGE={
   prof:newest,                                                        // eigen: jouw inkomen (privé)
   settle:mergeById,                                                   // samen: verrekeningen tussen jullie
   minApp:(x,y)=>!x?y:!y?x:(cmpVer(x,y)>=0?x:y),                       // beide: de hoogste vereiste appversie
+  monthClosures:(a,b)=>globalThis.VasteLastenMonthClose.merge(a,b),
   scen:mergeById                                                      // eigen: scenario's (privé)
 };
-const withoutExamples=s=>({...s,items:s.items.filter(i=>!i.example),minApp:MERGE.minApp(s.minApp,DATA_NEEDS)});   // zo gaat het naar GitHub
+const withoutExamples=s=>({...s,items:s.items.filter(i=>!i.example),minApp:MERGE.minApp(s.minApp,(Object.hasOwn(s,'monthClosures')||s.items.some(i=>!i.example&&i.startYm))?APP_VERSION:DATA_NEEDS)});   // zo gaat het naar GitHub
 function canon(v){
   if(Array.isArray(v)) return '['+v.map(canon).join(',')+']';
   if(v&&typeof v==='object') return '{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+canon(v[k])).join(',')+'}';
@@ -372,7 +376,9 @@ if(coreMode&&coreProfile){
 
 const mkey=(y,m)=>y+'-'+String(m+1).padStart(2,'0');
 const daysIn=(y,m)=>new Date(y,m+1,0).getDate();
-const monthly=i=>i.freq==='o'?0:i.amount/(PERIOD[i.freq]||1);   // eenmalige posten tellen niet mee als vaste last per maand
+const validStartYm=k=>typeof k==='string'&&/^\d{4}-(0[1-9]|1[0-2])$/.test(k);
+const startedBy=(i,y,m)=>!validStartYm(i.startYm)||i.startYm<=mkey(y,m);
+const monthly=i=>{const t=today();return i.freq==='o'||!startedBy(i,t.y,t.m)?0:i.amount/(PERIOD[i.freq]||1);};   // eenmalige posten tellen niet mee als vaste last per maand
 const occurs=(i,m)=>{const p=PERIOD[i.freq]||1; return p===1||(((m-(i.month-1))%p)+p)%p===0;};
 /* looptijd: een last met "stopt" na de einddatum heeft na de maand van de einddatum geen afschrijvingen meer */
 const parseDate=s=>{const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d);};
@@ -385,7 +391,7 @@ const priceList=i=>Array.isArray(i.prices)&&i.prices.length?i.prices:[{from:'',a
 function amountAt(i,y,m){const k=mkey(y,m); let a=priceList(i)[0].a; for(const p of priceList(i)) if(p.from===''||p.from<=k) a=p.a; return a;}
 function curAmount(i){const t=new Date(); return amountAt(i,t.getFullYear(),t.getMonth());}
 const ymLabel=k=>MONTHS[+k.slice(5)-1]+' '+k.slice(0,4);
-const occursYM=(i,y,m)=>i.freq==='o'?i.ym===mkey(y,m):occurs(i,m)&&!endedBy(i,y,m);
+const occursYM=(i,y,m)=>i.freq==='o'?i.ym===mkey(y,m):startedBy(i,y,m)&&occurs(i,m)&&!endedBy(i,y,m);
 /* werkelijk afgeschreven bedrag: staat bij het vinkje van die maand; anders geldt het geplande bedrag */
 function paidEntry(i,k){const p=state[i.joint?'samen':'eigen'].paid[k]; return p&&p[i.id];}
 function amountFor(i,y,m){const e=paidEntry(i,mkey(y,m)); return e&&e.p&&e.a!=null?+e.a:amountAt(i,y,m);}
@@ -495,6 +501,71 @@ function monthList(items,y,m){
   const k=mkey(y,m), dim=daysIn(y,m);
   return items.filter(i=>occursYM(i,y,m)).map(i=>({...i,amount:amountFor(i,y,m),planned:amountAt(i,y,m),d:Math.min(i.day,dim),paid:isPaid(i,k)}))
     .sort((a,b)=>a.d-b.d||a.name.localeCompare(b.name));
+}
+const closureEvents=(scope,key)=>state[scope].monthClosures?.[key]||{};
+function editablePayment(scope,key){
+  const events=closureEvents(scope,key), heads=globalThis.VasteLastenMonthClose.heads(events);
+  if(!heads.length||(heads.length===1&&events[heads[0]].rows===null)) return true;
+  toast('Open deze maand in de betrokken kluis om een betaling te wijzigen.');
+  return false;
+}
+function displayedMonth(items,y,m){
+  const key=mkey(y,m), live=monthList(items,y,m), rows=[];
+  for(const scope of STORES){
+    if(ui.filter!=='alle'&&ui.filter!==scope) continue;
+    const events=closureEvents(scope,key), heads=globalThis.VasteLastenMonthClose.heads(events);
+    if(heads.length>1) continue;
+    const closed=events[heads[0]]?.rows;
+    if(closed) rows.push(...closed.map(row=>({...row,joint:scope==='samen',closed:true})));
+    else rows.push(...live.filter(row=>stOf(row)===scope));
+  }
+  return rows.sort((a,b)=>a.d-b.d||a.name.localeCompare(b.name));
+}
+function closureBlock(scope,key){
+  const events=closureEvents(scope,key), heads=globalThis.VasteLastenMonthClose.heads(events);
+  const versions=Object.entries(events).sort(([,a],[,b])=>b.at-a.at);
+  const label=scope==='samen'?'Gezamenlijke kluis':'Eigen kluis';
+  const date=at=>new Date(at).toLocaleString('nl-NL',{dateStyle:'short',timeStyle:'short'});
+  const button=(action,text)=>'<button type="button" class="btn small" data-month-close="'+scope+
+    '" data-month-action="'+esc(action)+'">'+text+'</button>';
+  const list=rows=>rows.length?'<ul class="movers">'+rows.map(row=>'<li><span>'+esc(row.name)+
+    ' · '+esc(row.category)+' · '+(row.paid?'betaald':'open')+'</span><span class="num">'+fmt(row.amount)+
+    ' (gepland '+fmt(row.planned)+')</span></li>').join('')+'</ul>':
+    '<p class="note">Geen afschrijvingen.</p>';
+  const closed=events[heads[0]]?.rows!==null&&heads.length===1;
+  let control;
+  if(heads.length>1){
+    control='<p role="status">Er zijn meerdere versies. Kies welke versie voor deze kluis geldt.</p>'+
+      heads.map(id=>'<details><summary>'+date(events[id].at)+' · '+(events[id].rows?'Afgesloten':'Heropend')+
+        '</summary>'+(events[id].rows?list(events[id].rows):'')+button(id,'Deze versie kiezen')+'</details>').join('');
+  }else if(closed){
+    control='<p class="note">Afgesloten · '+date(events[heads[0]].at)+'</p>'+button('reopen','Maand heropenen');
+  }else control=key<=mkey(today().y,today().m)?button('close','Maand afsluiten'):'';
+  const history=versions.filter(([id,event])=>event.rows&&(!closed||id!==heads[0]));
+  if(!control&&!history.length) return '';
+  return '<div class="panel"><h4>'+label+'</h4>'+control+(history.length?
+    '<details><summary>Eerdere afsluitingen ('+history.length+')</summary>'+
+    history.map(([,event])=>'<details><summary>'+date(event.at)+'</summary>'+list(event.rows)+'</details>').join('')+
+    '</details>':'')+'</div>';
+}
+function changeMonthClosure(button){
+  if(needVer){needToast();return;}
+  if(!coreMode||!coreReady) return;
+  const scope=button.dataset.monthClose, action=button.dataset.monthAction, key=mkey(view.y,view.m);
+  if(!STORES.includes(scope)) return;
+  const events=closureEvents(scope,key), api=globalThis.VasteLastenMonthClose, heads=api.heads(events);
+  let rows;
+  if(action==='close'&&heads.length<=1&&(!heads.length||events[heads[0]].rows===null)&&key<=mkey(today().y,today().m)){
+    rows=monthList(all().filter(item=>!item.example&&stOf(item)===scope),view.y,view.m).map(item=>({
+      id:item.id,name:item.name,category:cat(item.cat).name,amount:item.amount,planned:item.planned,
+      split:item.joint?p1pct(item):100,d:item.d,paid:item.paid
+    }));
+  }else if(action==='reopen'&&heads.length===1&&events[heads[0]].rows!==null) rows=null;
+  else if(heads.length>1&&heads.includes(action)) rows=events[action].rows;
+  else return;
+  state[scope].monthClosures={...state[scope].monthClosures,[key]:api.append(events,crypto.randomUUID(),rows)};
+  state[scope].minApp=MERGE.minApp(state[scope].minApp,APP_VERSION);
+  save(); render();
 }
 const sumAmt=a=>a.reduce((s,i)=>s+i.amount,0);
 /* dagen tot een afschrijving (negatief = datum voorbij) */
@@ -643,13 +714,22 @@ $('conflictReview')?.addEventListener('click',event=>{
 
 function render(){
   _cats=null;
+  updatePrivacyView();
   document.querySelectorAll('#filters button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===ui.filter)));
   const items=shown();
   /* maand */
   const T=today();
   $('monthLabel').textContent=MONTHS[view.m]+' '+view.y;
   $('thisMonth').hidden=view.y===T.y&&view.m===T.m;
-  const list=monthList(items,view.y,view.m);
+  const key=mkey(view.y,view.m);
+  const scopes=STORES.filter(scope=>ui.filter==='alle'||scope===ui.filter);
+  const panel=$('monthClosePanel');
+  const panelOpen=panel.querySelector('details')?.open||scopes.some(scope=>Object.keys(closureEvents(scope,key)).length);
+  const controls=coreMode&&coreReady?scopes.map(scope=>closureBlock(scope,key)).join(''):'';
+  panel.innerHTML=controls?'<details'+(panelOpen?' open':'')+'><summary>Maandafsluiting</summary>'+controls+'</details>':'';
+  const list=displayedMonth(items,view.y,view.m);
+  const hasClosureConflict=scopes.some(scope=>globalThis.VasteLastenMonthClose.heads(closureEvents(scope,key)).length>1);
+  $('v-maand').querySelector('.summary').hidden=hasClosureConflict;
   const total=sumAmt(list), paid=sumAmt(list.filter(i=>i.paid));
   const mine=list.reduce((s,i)=>s+myAmt(i,i.amount),0);
   $('dueLbl').textContent={alle:'Af te schrijven',samen:'Gezamenlijk af te schrijven',eigen:'Eigen lasten af te schrijven'}[ui.filter];
@@ -662,7 +742,8 @@ function render(){
   $('paidBar').value=total?paid/total*100:0;
   const nPaid=list.filter(i=>i.paid).length;
   $('countNote').textContent=list.length?nPaid+' van '+list.length+' afgevinkt':'';
-  renderMonth(list); renderLasten(items); renderOverview(items);
+  if(hasClosureConflict) $('maandList').innerHTML=''; else renderMonth(list);
+  renderLasten(items); renderOverview(items);
   renderDevicePanel(); renderInstall(); renderSetState(); renderConflictReview(); renderCr06Fixture();
   if(!$('splitPanel').contains(document.activeElement)) renderSplitPanel();
   renderCatPanel(); renderIncomePanel(); renderPayPanel(); fillYears();
@@ -706,6 +787,12 @@ const emptyMsg=()=>({alle:'Nog geen vaste lasten. Voeg je hypotheek, verzekering
 /* één regel in een maandlijst; tik op de naam om te bewerken, op het vakje om af te vinken */
 function rowHtml(i,y,m){
   const k=mkey(y,m), pl=Math.abs(i.amount-i.planned)>=0.005;
+  if(i.closed) return '<div class="row mrow'+(i.paid?' paid':'')+'">'+
+    '<div class="day"><span class="num">'+i.d+'</span><small>'+MONTHS[m].slice(0,3)+'</small></div>'+
+    '<div class="mid"><span class="name">'+esc(i.name)+'</span><span class="amts"><span class="amt num">'+fmt(i.amount)+'</span>'+
+    (pl?'<span class="sub num">Gepland '+fmt(i.planned)+'</span>':'')+
+    (i.joint?'<span class="sub num">jij '+fmt(myAmt(i,i.amount))+'</span>':'')+'</span>'+
+    '<span class="meta">'+esc(i.category)+' · '+(i.paid?'Betaald':'Open')+'</span></div></div>';
   return '<div class="row mrow'+(i.paid?' paid':'')+'">'+
     '<div class="day"><span class="num">'+i.d+'</span><small>'+MONTHS[m].slice(0,3)+'</small></div>'+
     '<div class="mid">'+
@@ -718,7 +805,7 @@ function rowHtml(i,y,m){
 }
 function renderMonth(list){
   const el=$('maandList');
-  if(!shown().length){el.innerHTML='<div class="empty">'+emptyMsg()+'</div>';return;}
+  if(!list.length&&!shown().length){el.innerHTML='<div class="empty">'+emptyMsg()+'</div>';return;}
   if(!list.length){el.innerHTML='<div class="empty">Geen afschrijvingen in '+MONTHS[view.m]+'.</div>';return;}
   const open=list.filter(i=>!i.paid), done=list.filter(i=>i.paid);
   const T=today(), past=view.y*12+view.m<T.y*12+T.m, now=view.y===T.y&&view.m===T.m;
@@ -816,7 +903,6 @@ function renderOverview(items){
   const T=today(), mName=MONTHS[T.m];
   const list=monthList(items,T.y,T.m), open=list.filter(i=>!i.paid);
   const total=sumAmt(list), paid=total-sumAmt(open);
-  let h='';
   /* deze maand */
   const hMonth='<div class="card ov-month"><h3>Deze maand <span class="note" style="text-transform:capitalize">'+mName+' '+T.y+'</span></h3>'+
     (list.length
@@ -828,7 +914,7 @@ function renderOverview(items){
   /* eerstvolgende afschrijvingen */
   const D=dueLists(items), late=D.late.slice(0,5), nxt=D.soon.slice(0,5), nRow=i=>rowHtml(i,i._y,i._m);
   const lateMore=D.late.length-late.length, curShown=nxt.filter(i=>i._m===T.m).length;
-  h+='<div class="card ov-next"><h3>Afschrijvingen</h3>'+
+  const hNext='<div class="card ov-next"><h3>Afschrijvingen</h3>'+
     (late.length?'<h4 class="subh late"><span>Datum voorbij</span><span class="num">'+D.late.length+' · '+fmt(sumAmt(D.late))+'</span></h4>'+
        '<div class="list mlist">'+late.map(nRow).join('')+'</div>'+
        (lateMore>0?'<button class="link" data-goto="maand">Nog '+lateMore+' meer in Maand →</button>':''):'')+
@@ -885,11 +971,29 @@ function renderOverview(items){
       :'<div class="note">Reken een verandering door zonder je lasten aan te passen, zoals een hogere hypotheekrente na de rentevaste periode of kinderopvang erbij.</div>')+
     '<div class="btns"><button class="btn" data-scen="">Scenario doorrekenen</button></div></div>';
   /* jaarvergelijking: dit jaar tegenover vorig jaar, per last en per categorie */
-  const yearOf=(i,y)=>MONTHS.reduce((s,_,m)=>s+(occursYM(i,y,m)?basis({...i,amount:amountFor(i,y,m)}):0),0);
-  const diffs=items.map(i=>{const a=yearOf(i,T.y), b=yearOf(i,T.y-1); return {i,a,b,d:a-b};}).filter(x=>Math.abs(x.d)>=0.005);
+  let priceDelta=0, scheduleDelta=0;
+  const diffs=items.map(i=>{
+    let a=0, b=0;
+    for(let m=0;m<MONTHS.length;m++){
+      const current=occursYM(i,T.y,m), previous=occursYM(i,T.y-1,m);
+      if(!current&&!previous) continue;
+      const planned=current?basis({...i,amount:amountAt(i,T.y,m)}):0;
+      const priorPlanned=previous?basis({...i,amount:amountAt(i,T.y-1,m)}):0;
+      if(current&&previous) priceDelta+=planned-priorPlanned;
+      else scheduleDelta+=planned-priorPlanned;
+      if(current) a+=basis({...i,amount:amountFor(i,T.y,m)});
+      if(previous) b+=basis({...i,amount:amountFor(i,T.y-1,m)});
+    }
+    return {i,a,b,d:a-b};
+  }).filter(x=>Math.abs(x.d)>=0.005);
   const dy=year-prevYear, dpct=prevYear>0?dy/prevYear*100:0;
   const pctTxt=p=>(p>0?'+':'−')+Math.abs(p).toFixed(Math.abs(p)<10?1:0).replace('.',',')+'%';
   const eurTxt=v=>(v>0?'+':'−')+fmt(Math.abs(v));
+  const drivers=[
+    ['Prijswijzigingen',priceDelta],
+    ['Andere of eenmalige afschrijvingen',scheduleDelta],
+    ['Afwijkingen van geplande bedragen',dy-priceDelta-scheduleDelta]
+  ].filter(([,delta])=>Math.abs(delta)>=0.005);
   const catD={}; diffs.forEach(x=>{const c=cat(x.i.cat); catD[c.id]=catD[c.id]||{c,d:0}; catD[c.id].d+=x.d;});
   const catList=Object.values(catD).filter(x=>Math.abs(x.d)>=0.005).sort((a,b)=>Math.abs(b.d)-Math.abs(a.d)).slice(0,4);
   const up=diffs.filter(x=>x.d>0).sort((a,b)=>b.d-a.d).slice(0,3), down=diffs.filter(x=>x.d<0).sort((a,b)=>a.d-b.d).slice(0,2);
@@ -900,7 +1004,10 @@ function renderOverview(items){
       (up.length?'<div><div class="lbl">Grootste stijgers</div><ul class="movers">'+up.map(mover).join('')+'</ul></div>':'')+
       (down.length?'<div><div class="lbl">Gedaald</div><ul class="movers">'+down.map(mover).join('')+'</ul></div>':'')+
       (catList.length>1?'<div><div class="lbl">Per categorie</div><ul class="movers">'+catList.map(x=>'<li><span><span class="dot" style="background:var('+x.c.c+')"></span>'+esc(x.c.name)+'</span><span class="num '+(x.d>0?'up':'down')+'">'+eurTxt(x.d)+'</span></li>').join('')+'</ul></div>':''))+
-    '<div class="note">Op basis van je prijsgeschiedenis, eenmalige posten en ingevulde werkelijke bedragen. Lasten tellen voor '+(T.y-1)+' mee alsof ze toen ook liepen.</div></div>';
+    (drivers.length?'<div><div class="lbl">Opbouw van het verschil</div><ul class="movers yoy-drivers">'+
+      drivers.map(([label,delta])=>'<li><span>'+label+'</span><span class="num">'+eurTxt(delta)+'</span></li>').join('')+
+      '</ul><div class="note">Prijswijzigingen vergelijken geplande bedragen voor dezelfde last in dezelfde maand van beide jaren.</div></div>':'')+
+    '<div class="note">Op basis van je prijsgeschiedenis, eenmalige posten en ingevulde werkelijke bedragen. Terugkerende lasten zonder ingangsmaand tellen voor '+(T.y-1)+' mee alsof ze toen ook liepen.</div></div>';
   /* inkomen en wat er overblijft: altijd jouw deel van al je lopende lasten, los van het filter */
   let hIncome='';
   const inc=myIncome();
@@ -982,7 +1089,9 @@ function renderOverview(items){
   const alerts=items.map(i=>({i,s:contractStatus(i)})).filter(x=>x.s&&(x.s.level==='warn'||x.s.level==='info'));
   const hAlert=alerts.length?'<div class="card ov-alert"><h3>Contracten <span class="note">'+alerts.length+(alerts.length===1?' vraagt':' vragen')+' aandacht</span></h3><ul class="alerts">'+
     alerts.map(x=>'<li class="'+x.s.level+'"><button class="info" data-edit="'+esc(x.i.id)+'"><span class="name">'+esc(x.i.name)+'</span><span class="note">'+esc(x.s.text)+'</span></button></li>').join('')+'</ul></div>':'';
-  el.innerHTML='<div class="ov"><div class="ov-left">'+hAlert+hPay+hMonth+hInleg+hSettle+'</div>'+h+'</div>';
+  const support=hInleg+hSettle;
+  el.innerHTML='<div class="ov"><div class="ov-left">'+hAlert+hPay+hMonth+'</div>'+hNext+
+    (support?'<div class="ov-support">'+support+'</div>':'')+'</div>';
   if(!ins.contains(document.activeElement)) ins.innerHTML='<div class="ins">'+hIncome+hi+'</div>';
 }
 
@@ -1630,9 +1739,32 @@ function coreMigrationHtml(){
     fieldHtml('core-mig-e','Bestaand eigen wachtwoord','type="password" autocomplete="current-password"')+'</div>'+
     '<div class="err" id="core-mig-err"></div><div class="btns"><button class="btn primary" id="core-migrate">Migreer naar PWA-Core</button></div></div>';
 }
+function coreSyncDetailsHtml(){
+  if(!coreReady||!coreRuntime) return '';
+  const dateFormat=new Intl.DateTimeFormat('nl-NL',{dateStyle:'medium',timeStyle:'medium'});
+  const rows=coreRuntime.getSyncDetails().map(detail=>{
+    const title=detail.scope==='shared'?'Gezamenlijke kluis':'Jouw persoonlijke kluis';
+    const local=detail.storageError?'Lokale opslag niet bevestigd':
+      detail.pendingStorage?'Lokale opslag bezig':
+      !detail.configured?(coreProfile?.localOnly?'Alleen lokaal':'Verbinding nog niet bevestigd'):
+      detail.dirty?'Wijzigingen wachten op synchronisatie':'Geen wachtende wijzigingen';
+    const time=detail.configured&&detail.lastConfirmedAt
+      ? dateFormat.format(detail.lastConfirmedAt) : 'Onbekend';
+    return '<li><b>'+title+'</b><br>'+local+'<br>Laatste bevestigde synchronisatie: '+esc(time)+'</li>';
+  });
+  return '<details class="core-sync-details"><summary>Status per kluis</summary><ul>'+rows.join('')+'</ul></details>';
+}
 function renderSyncPanel(){
   renderSetState();
   const el=$('syncPanel');
+  const detailsOpen=el.querySelector('.core-sync-details')?.open;
+  const detailsFocused=document.activeElement?.matches('.core-sync-details summary');
+  const restoreDetails=()=>{
+    const details=el.querySelector('.core-sync-details');
+    if(!details) return;
+    details.open=!!detailsOpen;
+    if(detailsFocused) details.querySelector('summary').focus();
+  };
   const security=$('vlSecurityPanel');
   const keepSecurity=coreMode&&pwc.open?[...security.querySelectorAll('input[type="password"],input[type="text"]')].map(i=>[i.id,i.value,i.type]):[];
   const securityFocus=security.contains(document.activeElement)?document.activeElement.id:null;
@@ -1642,14 +1774,14 @@ function renderSyncPanel(){
   if(coreMode){
     if(coreProfile?.localOnly){
       $('vlSecurityPanel').innerHTML='<h4>Beveiliging</h4><p class="note">Deze administratie wordt alleen lokaal bewaard. De bestaande wachtwoorden en kluisvergrendeling blijven actief.</p>';
-      el.innerHTML=h+'<div class="ok-line">'+esc(coreProfile?.name||'Mijn administratie')+' · lokale PWA-Core-kluis · actief als <b>'+esc(nameOf(coreProfile.me))+'</b>.</div><div class="note">Je gegevens zijn versleuteld op dit apparaat opgeslagen. Na het koppelen worden wijzigingen via GitHub Sync met je andere apparaat gedeeld.</div><div class="err" id="s-err">'+esc(corePersistError||syncError)+'</div>'+coreLocalSyncHtml()+'<div class="btns"><button class="btn danger" id="core-lock">Kluizen vergrendelen</button></div>';
-      renderCoreGate(); return;
+      el.innerHTML=h+'<div class="ok-line">'+esc(coreProfile?.name||'Mijn administratie')+' · lokale PWA-Core-kluis · actief als <b>'+esc(nameOf(coreProfile.me))+'</b>.</div><div class="note">Je gegevens zijn versleuteld op dit apparaat opgeslagen. Na het koppelen worden wijzigingen via GitHub Sync met je andere apparaat gedeeld.</div><div class="err" id="s-err">'+esc(corePersistError||syncError)+'</div>'+coreSyncDetailsHtml()+coreLocalSyncHtml()+'<div class="btns"><button class="btn danger" id="core-lock">Kluizen vergrendelen</button></div>';
+      restoreDetails(); renderCoreGate(); return;
     }
     if(!cfg){
       el.innerHTML=h+'<div class="err">De Core-kluizen zijn lokaal aanwezig, maar de GitHub-koppeling ontbreekt. Herstel eerst de koppeling met dezelfde privé-repository.</div>';renderCoreGate();return;
     }
     if(!coreReady){
-      el.innerHTML=h+'<div class="ok-line">PWA-Core v1.4.0 is actief. De kluizen zijn vergrendeld.</div><div class="note">Ontgrendel beide kluizen om je gegevens te openen. De gezamenlijke kluis en jouw persoonlijke kluis blijven onafhankelijk versleuteld.</div>';
+      el.innerHTML=h+'<div class="ok-line">PWA-Core v1.6.0 is actief. De kluizen zijn vergrendeld.</div><div class="note">Ontgrendel beide kluizen om je gegevens te openen. De gezamenlijke kluis en jouw persoonlijke kluis blijven onafhankelijk versleuteld.</div>';
       renderCoreGate(); return;
     }
     const passkeyEnrolled=coreRuntime&&coreRuntime.isBiometricEnrolled(cfg.me);
@@ -1657,18 +1789,18 @@ function renderSyncPanel(){
       '<div class="btns">'+
       (!passkeyEnrolled?'<button class="btn" id="core-passkey-existing">Bestaande passkey koppelen</button><button class="btn" id="core-passkey">Nieuwe passkey instellen</button>':'<span class="ok-line">Passkey voor beide actieve kluizen ingesteld.</span>')+
       '</div>';
-    el.innerHTML=h+'<div class="ok-line">PWA-Core v1.4.0 · actief als <b>'+esc(nameOf(cfg.me))+'</b>.</div>'+
+    el.innerHTML=h+'<div class="ok-line">PWA-Core v1.6.0 · actief als <b>'+esc(nameOf(cfg.me))+'</b>.</div>'+
       '<div class="note">Administratie: <b>'+esc(coreProfile?.name||'Mijn administratie')+'</b>. Actieve kluizen: <code>'+esc(corePathFor('samen'))+'</code> en <code>'+esc(corePathFor('eigen'))+'</code>. De persoonlijke kluis van de andere gebruiker blijft vergrendeld.</div>'+
       (coreProfile?.workspaceId&&coreProfile.workspaceId!=='default'?'<div class="note">Kluiscode om dezelfde administratie op een ander apparaat te koppelen: <code>'+esc(coreProfile.workspaceId)+'</code>.</div>':'')+
       '<div class="err" id="s-err">'+esc(corePersistError||syncError)+'</div>'+
-      '<div class="btns"><button class="btn" id="core-sync">Nu synchroniseren</button>'+
+      coreSyncDetailsHtml()+'<div class="btns"><button class="btn" id="core-sync">Nu synchroniseren</button>'+
       (hist.open?'':'<button class="btn" id="h-open">Vorige versie herstellen</button>')+
       '<button class="btn danger" id="core-lock">Kluizen vergrendelen</button></div>'+corePairingHtml()+histHtml()+
-      '<div class="note">Je gegevens worden lokaal versleuteld opgeslagen. De synchronisatie gebruikt de gepinde PWA-Core v1.4.0-release.</div>';
+      '<div class="note">Je gegevens worden lokaal versleuteld opgeslagen. De synchronisatie gebruikt de gepinde PWA-Core v1.6.0-release.</div>';
     $('vlSecurityPanel').innerHTML='<h4>Passkey</h4><div class="err" id="vl-security-err"></div>'+passkeyControls+'<h4>Wachtwoord</h4>'+(pwc.open?'':'<button class="btn" id="pw-open">Wachtwoord wijzigen</button>')+pwHtml();
     for(const [id,value,type] of keepSecurity){const input=$(id);if(input){input.type=type;input.value=value;if(METER.includes(id))updateMeter(id);}}
     if(securityFocus&&$(securityFocus))$(securityFocus).focus();
-    renderCoreGate(); return;
+    restoreDetails(); renderCoreGate(); return;
   }
   if(cfg){
     const where='<code>'+esc(cfg.owner)+'/'+esc(cfg.repo)+'</code>';
@@ -1954,7 +2086,7 @@ async function completeDevicePairing(generation){
         if(!authorized())throw new SyncError('Koppeling geannuleerd.');
         cfg={owner,repo,me,salt:{},iter:{}};
         localStorage.setItem(CFGKEY,JSON.stringify(cfg));
-        coreProfile={version:1,id:workspaceId,workspaceId,name,storageType:'online',owner,repo,me,coreRelease:'v1.4.0',emptySetup:true};
+        coreProfile={version:1,id:workspaceId,workspaceId,name,storageType:'online',owner,repo,me,coreRelease:'v1.6.0',emptySetup:true};
         saveCoreProfile();
         localStorage.removeItem(CORE_DRAFT_KEY);
         if(workspaceId==='default')localStorage.setItem(CORE_EMPTY_SETUP_KEY,'1');
@@ -2002,7 +2134,7 @@ async function connectExistingCore(){
   await persistCoreConnection(owner,repo,me,token);
   ui.me=me; saveUi();
   state=result.state;
-  coreProfile={version:1,id:workspaceId,workspaceId,name,storageType:'online',owner,repo,me,coreRelease:'v1.4.0',emptySetup:true};
+  coreProfile={version:1,id:workspaceId,workspaceId,name,storageType:'online',owner,repo,me,coreRelease:'v1.6.0',emptySetup:true};
   saveCoreProfile();
   if(pendingDevicePairingNonce){const {markPairingNonceUsed}=await import('./device-pairing.js');markPairingNonceUsed(localStorage,pendingDevicePairingNonce);pendingDevicePairingNonce=null;}
   pendingWorkspaceId=null; localStorage.removeItem(CORE_DRAFT_KEY);
@@ -2034,7 +2166,7 @@ async function connectLocalCore(){
     throw new SyncError(result.error?.message||'De lokale kluis kon niet volledig worden gepubliceerd. Je kunt veilig opnieuw proberen.');
   }
   state=result.state;
-  coreProfile={...coreProfile,version:1,owner,repo,me,storageType:'online',localOnly:false,coreRelease:'v1.4.0',emptySetup:true};
+  coreProfile={...coreProfile,version:1,owner,repo,me,storageType:'online',localOnly:false,coreRelease:'v1.6.0',emptySetup:true};
   saveCoreProfile(); pendingWorkspaceId=null; localStorage.removeItem(CORE_DRAFT_KEY);
   if(coreProfile.workspaceId==='default') localStorage.setItem(CORE_EMPTY_SETUP_KEY,'1');
   coreMode=true; coreReady=true; coreConnected=true; corePersistError=''; syncError=''; lastSync=new Date();
@@ -2149,7 +2281,7 @@ async function migrateToCore(){
     throw new SyncError(reason+' De bestaande lokale gegevens en legacybestanden zijn behouden. Je kunt de migratie opnieuw proberen.');
   }
   state=result.state;
-  coreProfile={version:1,id:'default',workspaceId:'default',name:coreProfile?.name||'Mijn administratie',storageType:'online',owner:cfg.owner,repo:cfg.repo,me:cfg.me,coreRelease:'v1.4.0'};
+  coreProfile={version:1,id:'default',workspaceId:'default',name:coreProfile?.name||'Mijn administratie',storageType:'online',owner:cfg.owner,repo:cfg.repo,me:cfg.me,coreRelease:'v1.6.0'};
   saveCoreProfile();
   coreMode=true;
   coreReady=true; coreConnected=true;
@@ -2187,7 +2319,7 @@ async function initializeEmptyCore(){
     const result=await (await ensureCoreRuntime()).initializeEmpty({me,passwords,settings:{owner,repo,token}});
     if(!result.complete) throw new SyncError('De online lege start is gestopt bij '+(result.failedDomain||'een van de kluizen')+'. Eerder bevestigde lege kluizen zijn behouden. '+(result.error?.message||''));
     state=result.state; cfg={owner,repo,me,salt:{},iter:{}};
-    coreProfile={version:1,id:workspaceId,workspaceId,name,storageType:'online',owner,repo,me,coreRelease:'v1.4.0',emptySetup:true};
+    coreProfile={version:1,id:workspaceId,workspaceId,name,storageType:'online',owner,repo,me,coreRelease:'v1.6.0',emptySetup:true};
     coreConnected=true; lastSync=new Date();
     toast('De nieuwe administratie is online aangemaakt en door GitHub bevestigd.');
   }else{
@@ -2195,7 +2327,7 @@ async function initializeEmptyCore(){
     const result=await (await ensureCoreRuntime()).initializeEmptyLocal({me,passwords});
     if(!result.complete) throw new SyncError('De lokale lege start is gestopt bij '+(result.failedDomain||'een van de kluizen')+'. Eerder aangemaakte lege kluizen zijn behouden. '+(result.error?.message||''));
     state=result.state;
-    coreProfile={version:1,id:workspaceId,workspaceId,name,storageType:'local',me,coreRelease:'v1.4.0',localOnly:true,emptySetup:true};
+    coreProfile={version:1,id:workspaceId,workspaceId,name,storageType:'local',me,coreRelease:'v1.6.0',localOnly:true,emptySetup:true};
     coreConnected=false; lastSync=null;
     toast('De nieuwe lokale administratie is aangemaakt. De gegevens staan alleen op dit apparaat.');
   }
@@ -2344,6 +2476,40 @@ async function resetLocalCoreForSetup(){
   state={samen:EMPTY(),eigen:EMPTY()};
   renderCoreGate(); renderSyncPanel();
 }
+async function downloadRejectedCoreVault(){
+  const profile=coreProfile;
+  const person=profile?.me;
+  const scope=$('core-recovery-scope')?.value;
+  const field=$('core-recovery-password');
+  const password=field?.value||'';
+  if(coreReady||!profile||!password) throw new SyncError('Vul het wachtwoord van de gekozen kluis in.');
+  const button=$('core-recovery-download');
+  const message=$('core-recovery-err');
+  field.value='';
+  try{
+    const runtime=await ensureCoreRuntime();
+    if(coreReady||coreProfile!==profile) throw new SyncError('De actieve administratie is gewijzigd.');
+    const envelope=await runtime.exportRejectedVault({person,scope,password});
+    if(coreReady||coreProfile!==profile||coreRuntime!==runtime) throw new SyncError('De actieve administratie is gewijzigd.');
+    const file=scope==='shared'?'vaste-lasten-herstel-gezamenlijk.json':'vaste-lasten-herstel-eigen.json';
+    download(file,new Blob([JSON.stringify(envelope,null,2)],{type:'application/json'}));
+    if(message) message.textContent='Versleutelde herstelkopie gedownload.';
+  }finally{
+    if(button){button.disabled=false; button.textContent='Herstelkopie downloaden';}
+  }
+}
+
+function coreRecoveryHtml(){
+  return '<details class="core-token-details"><summary>Herstelkopie bij ongeldige kluisinhoud</summary>'+
+    '<p class="hint">Download de bestaande versleutelde kopie als een kluis door ongeldige inhoud gesloten blijft.</p>'+
+    '<div class="field"><label for="core-recovery-scope">Kies kluis</label><select id="core-recovery-scope">'+
+    '<option value="shared">Gezamenlijke kluis</option><option value="personal">Jouw persoonlijke kluis</option></select></div>'+
+    '<div class="field"><label for="core-recovery-password">Wachtwoord van de gekozen kluis</label>'+
+    '<input id="core-recovery-password" type="password" autocomplete="current-password"></div>'+
+    '<div class="err" role="status" id="core-recovery-err"></div>'+
+    '<button type="button" class="btn" id="core-recovery-download">Herstelkopie downloaden</button></details>';
+}
+
 function renderCoreGate(){
   const firstStart=coreSetupMode||(!coreMode&&!cfg);
   if(!coreSetupMode&&((coreMode&&coreReady)||(!coreMode&&cfg)||(firstStart&&vaultChoiceDismissed))){
@@ -2370,6 +2536,7 @@ function renderCoreGate(){
     (firstStart?'<p class="muted">Je gegevens worden versleuteld op dit apparaat bewaard en kunnen via je eigen private GitHub-repository synchroniseren.</p>'+coreWorkspaceChooserHtml()+'<div class="segmented" role="tablist" aria-label="Gegevenskluis"><button type="button" role="tab" aria-selected="'+(coreSetupTab==='new')+'" data-vl-setup="new">Nieuw beginnen</button><button type="button" role="tab" aria-selected="'+(coreSetupTab==='link')+'" data-vl-setup="link">Bestaande koppelen</button></div><div class="vl-auth-form"'+(coreSetupTab==='link'?'':' hidden')+'>'+coreFirstStartConnectHtml()+'</div><div class="vl-auth-form"'+(coreSetupTab==='new'?'':' hidden')+'>'+coreEmptySetupHtml()+'</div>'+'<div class="btns"><button class="btn" id="core-vault-existing">Oude synchronisatie-instellingen openen</button>'+(coreSetupMode&&coreProfile?'<button class="btn danger" id="core-reset-local">Lokale kluizen van deze administratie vervangen</button>':'')+'</div>' : '<p class="muted">'+esc(coreProfile?.name||'Mijn administratie')+'</p>')+
     ((!firstStart&&(cfg||coreProfile?.localOnly))?biometricControls+'<div class="vl-auth-form stack">'+passwordControls+'</div>'+
       '<div class="btns"><button class="btn btn-small btn-ghost" id="core-vault-setup">Kies kluis</button><button class="btn btn-small btn-ghost" id="core-new-workspace">Nieuwe kluis</button></div>'+
+      coreRecoveryHtml()+
       (cfg&&!coreProfile?.localOnly?'<details class="core-token-details"><summary>GitHub-token opnieuw invoeren</summary><p class="hint">Nodig na een nieuwe installatie of als je token is verlopen. De token wordt versleuteld in de lokale beveiligde opslag bewaard.</p><div class="field"><label for="core-token">GitHub-token</label><input id="core-token" type="password" autocomplete="off" spellcheck="false"></div><div class="err" id="core-token-err"></div><button class="btn" id="core-token-save">Verbinding herstellen</button></details>':'')
       :(firstStart?'':'<p class="note">De Core-kluizen zijn aanwezig, maar de lokale repository-instellingen ontbreken. Herstel eerst de koppeling.</p>'))+
     '</section>';
@@ -2499,6 +2666,9 @@ function asNewest(old,cur,t){
   }
   for(const k of ['meta','inc','prof']){ if(cur[k]!==undefined) out[k]=cur[k]; else delete out[k]; }
   out.minApp=MERGE.minApp(old.minApp,cur.minApp);
+  if(cur.schema>=3) out.schema=Math.max(old.schema||0,cur.schema);
+  if(old.monthClosures||cur.monthClosures)
+    out.monthClosures=globalThis.VasteLastenMonthClose.merge(old.monthClosures,cur.monthClosures);
   return out;
 }
 async function restoreFrom(sha){
@@ -2544,7 +2714,47 @@ function showTab(name){
   const f=$('filters'), home=name==='maand'?document.querySelector('#v-maand .month'):$('fslot-'+name);
   if(home&&name==='maand'){ if(home.nextElementSibling!==f) home.after(f); } else if(home&&f.parentNode!==home) home.appendChild(f);
   f.hidden=name==='instellingen';
+  updatePrivacyView();
 }
+function updatePrivacyView(){
+  const hidden=amountsHidden();
+  $('privacyToggle').textContent=hidden?'Bedragen tonen':'Bedragen verbergen';
+  $('privacyStatus').hidden=!hidden;
+  if(!hidden) return;
+  const month=ui.tab==='maand', period=month?view:today();
+  $('privacyMonthNav').hidden=!month;
+  $('privacyLock').hidden=!coreMode||!coreReady;
+  const summary=month||ui.tab==='overzicht'?MONTHS[period.m]+' '+period.y:$('pTitle').textContent;
+  $('privacySummary').textContent=summary;
+}
+$('privacyToggle').onclick=()=>{
+  ui.privateAmounts=!amountsHidden();
+  document.documentElement.toggleAttribute('data-private-amounts',amountsHidden());
+  $('privacyError').hidden=true;
+  if(amountsHidden()){
+    closeForm(); closeScen(); closeAmt();
+  }
+  saveUi(); render();
+};
+$('privacyPrev').onclick=()=>{view=prevYM(view.y,view.m);updatePrivacyView();};
+$('privacyNext').onclick=()=>{view=nextYM(view.y,view.m);updatePrivacyView();};
+$('privacyLock').onclick=async()=>{
+  const error=$('privacyError');
+  error.hidden=true;
+  try{await lockCore();}
+  catch{
+    error.textContent='Vergrendelen is niet gelukt. Probeer het opnieuw.';
+    error.hidden=false;
+  }
+};
+document.addEventListener('click',event=>{
+  if(!amountsHidden()||event.target.closest('#privacyToolbar,#privacyStatus,#coreGate,.tabs,#sideTog')) return;
+  event.preventDefault(); event.stopImmediatePropagation();
+},true);
+document.addEventListener('submit',event=>{
+  if(!amountsHidden()||event.target.closest('#coreGate')) return;
+  event.preventDefault(); event.stopImmediatePropagation();
+},true);
 function toTop(){ if(window.scrollY>0) window.scrollTo({top:0}); }
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('.tab'); if(!b) return;
   const same=b.dataset.tab===ui.tab; showTab(b.dataset.tab);
@@ -2556,6 +2766,10 @@ document.addEventListener('keydown',e=>{
   if(t&&t.id==='l-q'&&e.key==='Escape'){t.value=''; lq=''; renderLasten(shown()); t.blur(); return;}
   if(t&&(t.isContentEditable||/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName))) return;
   const k=e.key;
+  if(amountsHidden()){
+    if(/^[1-5]$/.test(k)){showTab(TABS[+k-1]);toTop();}
+    return;
+  }
   if(k==='n'||k==='N'){e.preventDefault(); openForm(null);}
   else if(k==='/'){e.preventDefault(); showTab('lasten'); $('l-q').focus();}
   else if(k==='ArrowLeft'&&ui.tab==='maand'){e.preventDefault(); $('prev').click();}
@@ -2577,7 +2791,8 @@ $('syncPill').onclick=()=>{showTab('instellingen'); openGroup('sync'); $('syncPa
 function appBackupSnapshot(){
   const clean=st=>{
     const value=structuredClone(state[st]);
-    delete value.schema; delete value.domain; delete value.__pwaSync;
+    delete value.schema; delete value.domain; delete value.__pwaSync; delete value.monthClosures;
+    if(st==='samen') delete value.scen;
     return value;
   };
   return {v:2,samen:clean('samen'),eigen:clean('eigen')};
@@ -2597,13 +2812,21 @@ document.addEventListener('click',e=>{
   if(catPickOpen&&!e.target.closest('#catPick')) closeCatPick();
   if(e.target.closest('#needBtn')){checkUpdate(true).then(applyUpdate); return;}
   if(needVer&&e.target.closest('[data-toggle],[data-add],[data-edit],[data-amt],[data-scen],#addBtn,#addBtn2')){e.stopImmediatePropagation(); e.preventDefault(); needToast(); return;}
+  const close=e.target.closest('[data-month-close]');
+  if(close){changeMonthClosure(close);return;}
   const t=e.target.closest('[data-toggle]');
   if(t){const f=findItem(t.dataset.toggle); if(!f) return;
     const k=t.dataset.key||mkey(view.y,view.m), P=state[f.st].paid;
+    if(!editablePayment(f.st,k)) return;
     setPaid(f,k,!(P[k]&&P[k][f.item.id]&&P[k][f.item.id].p)); save(); render(); return;}
   if(e.target.closest('[data-add]')){openForm(null); return;}
   const scb=e.target.closest('[data-scen]'); if(scb){openScen(scb.dataset.scen||null); return;}
-  const am=e.target.closest('[data-amt]'); if(am){openAmt(am.dataset.amt,am.dataset.key); return;}
+  const am=e.target.closest('[data-amt]');
+  if(am){
+    const item=findItem(am.dataset.amt);
+    if(item&&editablePayment(item.st,am.dataset.key)) openAmt(am.dataset.amt,am.dataset.key);
+    return;
+  }
   const ed=e.target.closest('[data-edit]'); if(ed){const f=findItem(ed.dataset.edit); if(f) openForm(f); return;}
   const go=e.target.closest('[data-goto]'); if(go){const T=today(); view={y:T.y,m:T.m}; showTab(go.dataset.goto); render(); toTop(); return;}
   const bar=e.target.closest('[data-month]'); if(bar){view={y:today().y,m:+bar.dataset.month}; showTab('maand'); render(); toTop(); return;}
@@ -2654,6 +2877,7 @@ document.addEventListener('click',e=>{
     renderCoreGate();
     $('coreEmptySetup')?.scrollIntoView({behavior:'smooth',block:'start'});
   }
+  if(id==='core-recovery-download') busy(id,'Controleren…',downloadRejectedCoreVault,'core-recovery-err');
   if(id==='core-personal-verify') busy(id,'Controleren…',verifyOwnCorePassword,'core-gate-err');
   if(id==='core-gate-back'){
     coreGateStep='personal'; pendingPersonalPassword='';
@@ -2713,7 +2937,8 @@ async function restore(txt){
   let backup;
   try{
     backup=migrateAll(JSON.parse(txt));
-    if(!backup) throw new Error('ongeldige back-up');
+    if(!backup||(!coreMode&&STORES.some(scope=>Object.hasOwn(backup[scope],'monthClosures'))))
+      throw new Error('ongeldige back-up');
   }catch(e){
     toast('Dit is geen geldige back-up. Plak de volledige tekst die je eerder kopieerde.');
     return;
@@ -2761,7 +2986,7 @@ function ymOptions(sel){
   if(sel&&!has) o='<option value="'+sel+'">'+ymLabel(sel)+'</option>'+o;
   $('f-ym').innerHTML=o; $('f-ym').value=sel||mkey(T.y,T.m);
 }
-function syncFreqUi(){const f=$('f-freq').value; $('monthField').hidden=f==='m'||f==='o'; $('ymField').hidden=f!=='o'; syncPriceUi();}
+function syncFreqUi(){const f=$('f-freq').value; $('monthField').hidden=f==='m'||f==='o'; $('ymField').hidden=f!=='o'; $('startMonthField').hidden=f==='o'||!formHasStart; syncPriceUi();}
 $('f-freq').onchange=syncFreqUi;
 const typeVal=()=>$('f-type-s').checked?'samen':'eigen';
 function syncTypeUi(){
@@ -2777,30 +3002,38 @@ function fillPayer(v){
 }
 $('f-type-e').onchange=syncTypeUi; $('f-type-s').onchange=syncTypeUi;
 
-function openForm(f){
+let formHasStart=false;
+function openForm(f,{duplicate=false}={}){
   if(needVer){needToast(); return;}
-  editing=f||null; const item=f&&f.item;
-  $('formTitle').textContent=item?'Vaste last bewerken':'Nieuwe vaste last';
+  editing=duplicate?null:f||null; const item=f&&f.item;
+  $('duplicateHint').hidden=!duplicate;
+  $('duplicateBtn').hidden=!(editing&&!item.example);
+  $('formTitle').textContent=duplicate?'Kopie van vaste last':item?'Vaste last bewerken':'Nieuwe vaste last';
   const st=f?f.st:(ui.filter==='samen'?'samen':'eigen');
   $('f-type-s').checked=st==='samen'; $('f-type-e').checked=st!=='samen';
-  $('f-name').value=item?item.name:'';
+  $('f-type-s').disabled=$('f-type-e').disabled=duplicate;
+  $('f-name').value=item?(duplicate?item.name+' (kopie)':item.name):'';
   $('f-amount').value=item?curAmount(item).toFixed(2).replace('.',','):'';
-  formPrices=item?priceList(item).map(p=>({...p})):null;
+  formPrices=item&&!duplicate?priceList(item).map(p=>({...p})):null;
   $('f-from').innerHTML=fromOptions();
   fillCats(item?cat(item.cat).id:cats()[0].id);
   $('f-freq').value=item?item.freq:'m';
+  const now=today(), thisMonth=mkey(now.y,now.m);
+  formHasStart=duplicate||validStartYm(item?.startYm);
+  $('f-start-month').value=duplicate?thisMonth:item?.startYm||'';
   $('f-day').value=item?item.day:1;
   $('f-month').value=item?item.month:(view.m+1);
   $('f-note').value=item?item.note||'':'';
   $('f-split').value=item&&item.split!=null?(me()==='p1'?item.split:100-item.split):'';
-  $('f-end').value=item&&item.end||''; $('f-after').value=item&&item.after==='stop'?'stop':'door';
-  $('f-notice').value=item&&item.notice?item.notice:''; $('f-noticeU').value=item&&item.noticeU==='d'?'d':'m';
-  $('f-ref').value=item&&item.ref||''; $('f-url').value=item&&item.url||'';
-  $('contractBox').open=!!(item&&(item.end||item.notice||item.ref||item.url));
+  const contract=duplicate?null:item;
+  $('f-end').value=contract&&contract.end||''; $('f-after').value=contract&&contract.after==='stop'?'stop':'door';
+  $('f-notice').value=contract&&contract.notice?contract.notice:''; $('f-noticeU').value=contract&&contract.noticeU==='d'?'d':'m';
+  $('f-ref').value=contract&&contract.ref||''; $('f-url').value=contract&&contract.url||'';
+  $('contractBox').open=!!(contract&&(contract.end||contract.notice||contract.ref||contract.url));
   fillPayer(item&&item.payer); syncUrlUi(); syncFreqUi();
-  ymOptions(item&&item.ym||mkey(view.y,view.m));
+  ymOptions(duplicate?thisMonth:item&&item.ym||mkey(view.y,view.m));
   syncTypeUi();
-  $('delBtn').hidden=!item; $('delBtn').classList.remove('armed'); $('delBtn').textContent='Verwijderen';
+  $('delBtn').hidden=!editing; $('delBtn').classList.remove('armed'); $('delBtn').textContent='Verwijderen';
   $('formErr').textContent='';
   $('scrim').hidden=false; setTimeout(()=>$('f-name').focus(),50);
 }
@@ -2839,6 +3072,10 @@ function closeForm(){$('scrim').hidden=true; editing=null;}
 function parseAmount(v){v=String(v).trim().replace(/[€\s]/g,''); if(v.includes(',')||/^-?\d{1,3}(\.\d{3})+$/.test(v)) v=v.replace(/\./g,'').replace(',','.');   /* 1.800 = duizendtal, 152.35 = decimaal */ const n=parseFloat(v); return isFinite(n)?Math.round(n*100)/100:NaN;}
 $('addBtn').onclick=$('addBtn2').onclick=()=>openForm(null);
 $('cancelBtn').onclick=closeForm;
+$('duplicateBtn').onclick=()=>{
+  if(!editing||editing.item.example) return;
+  openForm(editing,{duplicate:true});
+};
 $('scrim').addEventListener('click',e=>{if(e.target===$('scrim')) closeForm();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&catPickOpen){const id=catPickOpen; closeCatPick(); const b=document.querySelector('[data-catpick="'+id+'"]'); if(b) b.focus();}
   if(e.key==='Escape'&&!$('scrim').hidden) closeForm(); if(e.key==='Escape'&&!$('amtScrim').hidden) closeAmt(); if(e.key==='Escape'&&!$('scenScrim').hidden) closeScen();});
@@ -2864,6 +3101,10 @@ $('form').addEventListener('submit',e=>{
   if(nv!==''&&!(/^\d+$/.test(nv)&&+nv<=999)){$('formErr').textContent='Vul de opzegtermijn in als een heel getal, bijvoorbeeld 1.';$('contractBox').open=true;return;}
   if(nv!==''&&+nv>0&&!end){$('formErr').textContent='Vul ook de einddatum in; de opzegtermijn rekent vanaf die datum terug.';$('contractBox').open=true;return;}
   if(url===null){$('formErr').textContent='Dit is geen geldig webadres. Gebruik bijvoorbeeld www.aanbieder.nl.';$('contractBox').open=true;return;}
+  const startYm=formHasStart&&$('f-freq').value!=='o'?$('f-start-month').value:'';
+  if(formHasStart&&$('f-freq').value!=='o'&&!validStartYm(startYm)){
+    $('formErr').textContent='Kies een geldige ingangsmaand.';return;
+  }
   const t=Date.now();
   /* prijsgeschiedenis bijwerken: een gewijzigd bedrag krijgt een ingangsmaand, of corrigeert het huidige bedrag */
   let prices=[{from:'',a:amount}];
@@ -2879,7 +3120,7 @@ $('form').addEventListener('submit',e=>{
   }
   const data={name,amount:curAmount({prices}),prices:prices.length>1?prices:null,cat:$('f-cat').value,freq:$('f-freq').value,ym:$('f-freq').value==='o'?$('f-ym').value:'',day,month:parseInt($('f-month').value,10)||1,note:$('f-note').value.trim(),example:false,u:t,split,
     payer:target==='samen'&&$('f-payer').value!=='rek'?$('f-payer').value:null,
-    end,after:$('f-after').value==='stop'?'stop':'door',notice:nv===''?0:+nv,noticeU:$('f-noticeU').value==='d'?'d':'m',ref:$('f-ref').value.trim(),url};
+    ...(formHasStart?{startYm}:{}),end,after:$('f-after').value==='stop'?'stop':'door',notice:nv===''?0:+nv,noticeU:$('f-noticeU').value==='d'?'d':'m',ref:$('f-ref').value.trim(),url};
   const wasEdit=!!editing;
   if(editing){
     const {st,item}=editing;
@@ -2891,6 +3132,7 @@ $('form').addEventListener('submit',e=>{
       state[target].items.push({...item,...data,id:item.id});
     }else{ if(!state[st].items.includes(item)) state[st].items.push(item); Object.assign(item,data); }   // ook als een ander tabblad hem net verving
   }else state[target].items.push({id:uid(),...data});
+  if(startYm) state[target].minApp=MERGE.minApp(state[target].minApp,APP_VERSION);
   save(); closeForm(); render(); toast(wasEdit?'Opgeslagen':name+' toegevoegd');
 });
 
@@ -2909,12 +3151,13 @@ function openAmt(id,k){
 const closeAmt=()=>{$('amtScrim').hidden=true; amtCtx=null;};
 $('amtCancel').onclick=closeAmt;
 $('amtScrim').addEventListener('click',e=>{if(e.target===$('amtScrim')) closeAmt();});
-$('amtReset').onclick=()=>{const {f,k}=amtCtx, P=state[f.st].paid; setPaid(f,k,!!(P[k]&&P[k][f.item.id]&&P[k][f.item.id].p),{a:null}); closeAmt(); save(); render(); toast('Gepland bedrag hersteld');};
+$('amtReset').onclick=()=>{const {f,k}=amtCtx, P=state[f.st].paid; if(!editablePayment(f.st,k)) return; setPaid(f,k,!!(P[k]&&P[k][f.item.id]&&P[k][f.item.id].p),{a:null}); closeAmt(); save(); render(); toast('Gepland bedrag hersteld');};
 $('amtForm').addEventListener('submit',e=>{
   e.preventDefault();
   const v=parseAmount($('amt-v').value);
   if(!(v>=0)){$('amtErr').textContent='Vul een bedrag in, bijvoorbeeld 312,40.';return;}
   const {f,k,planned}=amtCtx;
+  if(!editablePayment(f.st,k)) return;
   setPaid(f,k,true,{a:Math.abs(v-planned)<0.005?null:v}); closeAmt(); save(); render(); toast('Opgeslagen als betaald');
 });
 
@@ -3004,10 +3247,10 @@ $('scenForm').addEventListener('submit',e=>{
 });
 
 /* ---------- exporteren naar Excel en CSV ---------- */
-const XLSX_URL='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+const XLSX_URL='./js/vendor/xlsx-0.20.3.full.min.js';
 function loadXLSX(){
-  if(window.XLSX) return Promise.resolve(window.XLSX);
-  return new Promise((res,rej)=>{const s=document.createElement('script'); s.src=XLSX_URL; s.integrity='sha384-vtjasyidUo0kW94K5MXDXntzOJpQgBKXmE7e2Ga4LG0skTTLeBi97eFAXsqewJjw'; s.crossOrigin='anonymous'; s.referrerPolicy='no-referrer'; s.onload=()=>window.XLSX?res(window.XLSX):rej(); s.onerror=()=>rej(); document.head.appendChild(s);});
+  if(window.XLSX?.version==='0.20.3') return Promise.resolve(window.XLSX);
+  return new Promise((res,rej)=>{const s=document.createElement('script'); s.src=XLSX_URL; s.integrity='sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT'; s.referrerPolicy='no-referrer'; s.onload=()=>window.XLSX?.version==='0.20.3'?res(window.XLSX):rej(); s.onerror=()=>{s.remove();rej(new Error('Excel-bibliotheek niet beschikbaar'));}; document.head.appendChild(s);});
 }
 function fillYears(){const y=today().y, sel=$('x-year'); if(sel.options.length) return; sel.innerHTML=[y-1,y,y+1].map(v=>'<option value="'+v+'"'+(v===y?' selected':'')+'>'+v+'</option>').join('');}
 const soort=i=>i.joint?'Gezamenlijk':'Eigen';
@@ -3042,6 +3285,7 @@ function exportRows(y){
    Een geïnstalleerde app op het beginscherm gaat slecht om met gewone downloads. */
 const SHARE_FIRST=()=>window.matchMedia('(pointer:coarse)').matches;
 async function deliver(name,blob,what){
+  if(amountsHidden()) return;
   try{
     const file=new File([blob],name,{type:blob.type});
     if(SHARE_FIRST()&&navigator.canShare&&navigator.share&&navigator.canShare({files:[file]})){
@@ -3072,7 +3316,7 @@ async function exportXlsx(){
     sheet(R.pc,'Per categorie '+y,[1,2,3],[],[22,16,18,20]);
     const buf=X.write(wb,{type:'array',bookType:'xlsx',compression:true});
     await deliver('vaste-lasten-'+y+'.xlsx',new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),'Excel-bestand');
-  }catch(e){toast(navigator.onLine?'Het Excel-bestand kon niet worden gemaakt. Probeer het opnieuw.':'Voor de eerste export is internet nodig.');}
+  }catch(e){toast(navigator.onLine?'Het Excel-bestand kon niet worden gemaakt. Probeer het opnieuw.':'Het Excel-bestand kon offline niet worden gemaakt. Open de app online om de bestanden bij te werken.');}
   b.disabled=false; b.textContent='Excel-bestand';
 }
 function exportCsv(){

@@ -4,7 +4,7 @@ Dezelfde opbouw en werkwijze gelden voor al Geerts apps (Cryptotracker, Vaste La
 
 ## Aan het begin van een sessie
 1. Lees het blok **Stand** in **`README.md`**, **`ROADMAP.md`** (open punten en wensen), **`ARCHITECTUUR.md`** (opbouw, datamodel, conventies, stijl) en **`DECISIONS.md`** (eerdere besluiten). In het claude.ai-project staan kopieën onder `claude/`.
-2. Lees daarna alleen de code die je voor de vraag nodig hebt. Het app-script staat in `index.html` (één IIFE); zoek op functienaam (zie ARCHITECTUUR §3) in plaats van het hele bestand te lezen. `js/core/` is PWA-Core: niet hier aanpassen (zie hieronder).
+2. Lees daarna alleen de code die je voor de vraag nodig hebt. Het app-script staat in `js/app.js` (één IIFE), de app-stijlen in `css/app.css`; zoek op functienaam (zie ARCHITECTUUR §3) in plaats van het hele bestand te lezen. `js/core/` is PWA-Core: niet hier aanpassen (zie hieronder).
 3. Lees **niet** de volledige chatgeschiedenis of de hele `CHANGELOG.md`; de bovenste paar versies zijn genoeg.
 4. Bij HTML/CSS: volg `html-best-practices.md` uit het claude.ai-project.
 5. Koppel de repository `Gertjun/vaste-lasten` met schrijfrechten (`add_repo` met `access: push`). Haal `git fetch origin main` op en maak vanaf `main` een branch `claude/…`.

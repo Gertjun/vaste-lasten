@@ -15,11 +15,7 @@ import argparse, concurrent.futures as cf, glob, os, re, subprocess, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 # test -> reden (met roadmapnummer). Deze tests leunen op de modus "oude synchronisatie" van vóór PWA-Core.
-BEKEND = {
-    'test_tabbladen': 'W44: in de modus "oude synchronisatie" begint een tweede tabblad leeg en maakt het de lijst in het eerste tabblad ook leeg.',
-    'test_bundelen': 'W45: na koppelen via de oude synchronisatie zijn de voorbeeldlasten weg; de test vinkt die voorbeelden af.',
-    'test_bijwerken': 'W45: na koppelen via de oude synchronisatie zijn de voorbeeldlasten weg; de test vinkt die voorbeelden af.',
-}
+BEKEND = {}
 
 
 def run(name):

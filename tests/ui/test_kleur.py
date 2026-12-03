@@ -12,7 +12,6 @@ def rgb(s):
 def lum(c):
     c=[x/255 for x in c]; c=[x/12.92 if x<=0.03928 else ((x+0.055)/1.055)**2.4 for x in c]; return 0.2126*c[0]+0.7152*c[1]+0.0722*c[2]
 contrast=lambda a,b:(max(lum(a),lum(b))+0.05)/(min(lum(a),lum(b))+0.05)
-PICK=os.path.exists(_vl.APP+'/index.html') and 'data-catpick' in open(_vl.APP+'/index.html',encoding='utf-8').read()
 with sync_playwright() as p:
     br=p.chromium.launch()
     for w,h in [(393,852),(1440,900)]:
@@ -39,21 +38,20 @@ with sync_playwright() as p:
             # ook in een platte lijst (andere sortering) houdt elk blok zijn kleur
             pg.select_option('#l-sort','amount'); ok(pg.locator('#lastenList .row.tint').count()==pg.locator('#lastenList .row').count(),f'{tag}: ook gesorteerd op bedrag getint')
             pg.select_option('#l-sort','cat')
-            if PICK:
-                dot=pg.locator('#lastenList [data-catpick]').first; cid=dot.get_attribute('data-catpick'); bb=dot.bounding_box()
-                ok(bb['width']>=44 and bb['height']>=44,f'{tag}: bolletje is een knop van minstens 44 px ({bb["width"]:.0f}x{bb["height"]:.0f})')
-                dot.click(); pop=pg.locator('#catPick'); ok(pop.is_visible() and pop.locator('input[type=radio]').count()==9,f'{tag}: kiezer met negen kleuren opent')
-                hs=pop.locator('label.swatch').evaluate_all('a=>a.map(x=>x.getBoundingClientRect().height)'); ok(min(hs)>=44,f'{tag}: kleurvakjes minstens 44 px')
-                bg0=pg.locator(f'#lastenList .group:has([data-catpick="{cid}"]) .row').first.evaluate('r=>getComputedStyle(r).backgroundColor')
-                cur=pop.locator('input:checked').get_attribute('value'); new='c5' if cur!='c5' else 'c2'
-                pop.locator(f'label.swatch:has(input[value="{new}"])').click(); pg.wait_for_timeout(200)
-                bg1=pg.locator(f'#lastenList .group:has([data-catpick="{cid}"]) .row').first.evaluate('r=>getComputedStyle(r).backgroundColor')
-                ok(bg1!=bg0 and pg.locator('#catPick').count()==0,f'{tag}: kleur meteen toegepast, kiezer dicht')
-                ok('opgeslagen' in pg.inner_text('#toast').lower(),f'{tag}: melding Kleur opgeslagen')
-                pg.click('#t-instellingen'); ok(pg.locator(f'#catPanel .catrow[data-cat="{cid}"] input[value="{new}"]').is_checked(),f'{tag}: ook zo te zien in Instellingen')
-                pg.click('#t-lasten'); pg.locator(f'[data-catpick="{cid}"]').click(); pg.keyboard.press('Escape'); ok(pg.locator('#catPick').count()==0,f'{tag}: Esc sluit de kiezer')
-                pg.locator(f'[data-catpick="{cid}"]').click(); pg.locator('#lastenList .row').last.click(position={'x':5,'y':5}); ok(pg.locator('#catPick').count()==0,f'{tag}: ergens anders tikken sluit de kiezer')
-                pg.reload(); pg.click('#t-lasten'); ok(pg.locator(f'#lastenList .group:has([data-catpick="{cid}"]) .row').first.evaluate('r=>getComputedStyle(r).backgroundColor')==bg1,f'{tag}: kleur onthouden na herladen')
+            dot=pg.locator('#lastenList [data-catpick]').first; cid=dot.get_attribute('data-catpick'); bb=dot.bounding_box()
+            ok(bb['width']>=44 and bb['height']>=44,f'{tag}: bolletje is een knop van minstens 44 px ({bb["width"]:.0f}x{bb["height"]:.0f})')
+            dot.click(); pop=pg.locator('#catPick'); ok(pop.is_visible() and pop.locator('input[type=radio]').count()==9,f'{tag}: kiezer met negen kleuren opent')
+            hs=pop.locator('label.swatch').evaluate_all('a=>a.map(x=>x.getBoundingClientRect().height)'); ok(min(hs)>=44,f'{tag}: kleurvakjes minstens 44 px')
+            bg0=pg.locator(f'#lastenList .group:has([data-catpick="{cid}"]) .row').first.evaluate('r=>getComputedStyle(r).backgroundColor')
+            cur=pop.locator('input:checked').get_attribute('value'); new='c5' if cur!='c5' else 'c2'
+            pop.locator(f'label.swatch:has(input[value="{new}"])').click(); pg.wait_for_timeout(200)
+            bg1=pg.locator(f'#lastenList .group:has([data-catpick="{cid}"]) .row').first.evaluate('r=>getComputedStyle(r).backgroundColor')
+            ok(bg1!=bg0 and pg.locator('#catPick').count()==0,f'{tag}: kleur meteen toegepast, kiezer dicht')
+            ok('opgeslagen' in pg.inner_text('#toast').lower(),f'{tag}: melding Kleur opgeslagen')
+            pg.click('#t-instellingen'); ok(pg.locator(f'#catPanel .catrow[data-cat="{cid}"] input[value="{new}"]').is_checked(),f'{tag}: ook zo te zien in Instellingen')
+            pg.click('#t-lasten'); pg.locator(f'[data-catpick="{cid}"]').click(); pg.keyboard.press('Escape'); ok(pg.locator('#catPick').count()==0,f'{tag}: Esc sluit de kiezer')
+            pg.locator(f'[data-catpick="{cid}"]').click(); pg.locator('#lastenList .row').last.click(position={'x':5,'y':5}); ok(pg.locator('#catPick').count()==0,f'{tag}: ergens anders tikken sluit de kiezer')
+            pg.reload(); pg.click('#t-lasten'); ok(pg.locator(f'#lastenList .group:has([data-catpick="{cid}"]) .row').first.evaluate('r=>getComputedStyle(r).backgroundColor')==bg1,f'{tag}: kleur onthouden na herladen')
             ok(pg.evaluate('document.documentElement.scrollWidth')<=w and not errs,f'{tag}: geen overflow of fouten {errs}')
             ctx.close()
     br.close()

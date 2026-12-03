@@ -3,6 +3,11 @@
 > **Dit bestand (verleden):** per versie wat er voor de gebruiker veranderde, nieuwste bovenaan, met achter de versie de roadmappunten die erin zijn gebouwd.
 > **Niet hier:** waarom → [`DECISIONS.md`](DECISIONS.md); wat er nog moet → [`ROADMAP.md`](ROADMAP.md).
 
+## 3.10.2 — ontwikkelkandidaat
+
+- Synchronisatiedetails voor de gezamenlijke en de actieve persoonlijke kluis.
+- Core 1.6.0, app-scripts uitsluitend same-origin; SheetJS 0.20.3 lokaal met licentie, offlinecache en geverifieerde export. Ingangsmaand en maandafsluiting verhogen uitsluitend betrokken kluis naar schema 3/4; eerdere schema-2-clients stoppen veilig. D4 update-instructie in README. Technisch gevalideerde broncommit `6d3c4078e6ddca34d53f4c6e239683d8b43b0bb0`: [CI #915](https://github.com/Gertjun/vaste-lasten/actions/runs/47203375358) groen (169/169 Node, 1132 UI OK, nul fouten/bekende uitzonderingen, echte upgrade, offline XLSX-export en 40 vergelijkende samples). [Portfolio-compatibiliteit #3](https://github.com/Gertjun/PWA-Core/actions/runs/47211374216) geslaagd op dezelfde broncommit. Geen fysieke acceptatie of publicatie.
+
 ## 3.10.1 — 25 november 2026
 
 - Hersteld: de Core-menu- en loginopmaak wordt uitsluitend binnen deze schermen toegepast. Regressietests controleren nu de toegepaste menu- en loginopmaak.

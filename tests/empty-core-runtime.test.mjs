@@ -98,6 +98,7 @@ function runtimeHarness({ remoteFiles = new Map(), failUploadPath = null, worksp
         getEnvelope: () => clone(envelope),
         getSyncMeta: () => ({ ...meta }),
         setSyncMeta: (next) => { meta = { ...next }; },
+        getStorageStatus: () => ({ pending: false, lastError: null }),
         async flush() {},
         async reset() {
           envelope = null; dataKey = null; data = null; meta = { sha: null, dirty: false };
@@ -262,6 +263,25 @@ test('runtime: lokale lege Core-kluizen werken zonder GitHub-client of synchroni
   assert.deepEqual(reopened.samen.items, []);
   assert.deepEqual(reopened.eigen.items, []);
   await h.core.lock();
+});
+
+test('syncdetails blijven beperkt tot de twee actieve kluizen en huidige workspace', async () => {
+  const first = runtimeHarness({ workspaceId: '11111111-1111-4111-8111-111111111111' });
+  const second = runtimeHarness({ workspaceId: '22222222-2222-4222-8222-222222222222' });
+  await first.core.initializeEmptyLocal({ me: 'p1', passwords });
+  await second.core.initializeEmptyLocal({ me: 'p2', passwords });
+  first.vaults.shared.setSyncMeta({ lastSyncAt: 123, dirty: true });
+  first.vaults['personal-p2'].setSyncMeta({ lastSyncAt: 999, dirty: true });
+  first.vaults['personal-p1'].getStorageStatus = () => ({ pending: true, lastError: { message: 'synthetisch' } });
+
+  assert.deepEqual(first.core.getSyncDetails(), [
+    { scope: 'shared', configured: false, lastConfirmedAt: 123, dirty: true, pendingStorage: false, storageError: false },
+    { scope: 'personal', configured: false, lastConfirmedAt: null, dirty: true, pendingStorage: true, storageError: true },
+  ]);
+  assert.deepEqual(second.core.getSyncDetails().map(row => row.lastConfirmedAt), [null, null]);
+  await first.core.lock();
+  assert.throws(() => first.core.getSyncDetails(), /vergrendeld/);
+  await second.core.lock();
 });
 
 test('runtime: lokale lege start weigert niet-lege bestaande kluis en overschrijft niets', async () => {

@@ -1,4 +1,5 @@
 // App-adapter voor de drie onafhankelijke Vaste Lasten-domeinen.
+import './month-close.js';
 import * as coreCrypto from './core/crypto.js';
 // De Core-factories worden geïnjecteerd zodat de domeinregels afzonderlijk testbaar blijven.
 
@@ -31,6 +32,13 @@ export function createVaultDomains({ workspaceId = 'default' } = {}) {
     'personal-p1': Object.freeze({ storagePrefix: `vaste-lasten-${workspaceId}-personal-p1`, path: `${root}/eigen-p1.json`, domain: 'personal-p1', workspaceId }),
     'personal-p2': Object.freeze({ storagePrefix: `vaste-lasten-${workspaceId}-personal-p2`, path: `${root}/eigen-p2.json`, domain: 'personal-p2', workspaceId }),
   });
+}
+
+export const CORE_DOMAIN_SCHEMA = 4;
+function schemaFor(...stores) {
+  if (stores.some(store => store.schema === 4 || Object.hasOwn(store, 'monthClosures'))) return 4;
+  return stores.some(store => store.schema === 3 ||
+    (Array.isArray(store.items) && store.items.some(item => item?.startYm))) ? 3 : 2;
 }
 
 const clone = (value) => structuredClone(value ?? {});
@@ -70,18 +78,27 @@ export function splitLegacyState(state, me, domains = VAULT_DOMAINS) {
     : {};
 
   return {
-    shared: { ...shared, ...workspaceFields('shared'), schema: 2, domain: 'shared' },
+    shared: { ...shared, ...workspaceFields('shared'), schema: schemaFor(shared), domain: 'shared' },
     [`personal-${me}`]: {
       ...personal, ...workspaceFields(`personal-${me}`),
-      schema: 2, domain: `personal-${me}`,
+      schema: schemaFor(personal), domain: `personal-${me}`,
     },
   };
 }
 
 export function validateDomainPayload(payload, id, domains = VAULT_DOMAINS) {
   assertDomainId(id, domains);
-  if (!isRecord(payload) || ![1, 2].includes(payload.schema) || payload.domain !== domains[id].domain) {
+  if (!isRecord(payload) || ![1, 2, 3, CORE_DOMAIN_SCHEMA].includes(payload.schema) || payload.domain !== domains[id].domain) {
     throw new Error(`De inhoud van de kluis hoort niet bij het domein ${id} of heeft een onbekend schema.`);
+  }
+  if (Array.isArray(payload.items) && payload.items.some(item => item?.startYm &&
+    (payload.schema < 3 || typeof item.startYm !== 'string' ||
+      !/^\d{4}-(0[1-9]|1[0-2])$/.test(item.startYm)))) {
+    throw new Error('De ingangsmaand hoort bij Core-schema 3 en moet een geldige maand zijn.');
+  }
+  if (Object.hasOwn(payload, 'monthClosures')) {
+    if (payload.schema !== CORE_DOMAIN_SCHEMA) throw new Error('Maandafsluiting vereist Core-schema 4.');
+    globalThis.VasteLastenMonthClose.validate(payload.monthClosures);
   }
   const expectedWorkspaceId = domains[id].workspaceId;
   if (payload.workspaceId !== expectedWorkspaceId) {
@@ -114,7 +131,7 @@ export function mergeDomainPayload(local, remote, id, mergeStore, domains = VAUL
   return validateDomainPayload({
     ...merged,
     ...(domains[id].workspaceId ? { workspaceId: domains[id].workspaceId } : {}),
-    schema: 2,
+    schema: schemaFor(local, remote, merged),
     domain: domains[id].domain,
   }, id, domains);
 }
@@ -130,7 +147,10 @@ export function createVaultRegistry({
   const registry = {};
   try {
     for (const [id, spec] of Object.entries(domains)) {
-      const vault = createVault({ storagePrefix: spec.storagePrefix, kdfIterations, storage });
+      const vault = createVault({
+        storagePrefix: spec.storagePrefix, kdfIterations, storage,
+        validatePayload: (payload) => !!validateDomainPayload(payload, id, domains),
+      });
       registry[id] = { vault, path: spec.path, storage };
       registry[id].sync = createSync({ vault, appName });
       registry[id].lock = createSessionLock({ storagePrefix: spec.storagePrefix });
@@ -258,7 +278,7 @@ export async function openAndSyncDomain({
     // Bij normaal ontgrendelen mag de remote administratie bestaande records bevatten;
     // controleer de domein- en workspace-identiteit, maar dwing geen lege payload af.
     migrate: (incoming) => validateDomainPayload(incoming, id, domains),
-    schemaVersion: 2,
+    schemaVersion: CORE_DOMAIN_SCHEMA,
   };
 
   try {
@@ -375,7 +395,7 @@ export async function initializeEmptyDomain({
     merge: (local, incoming) => mergeDomainPayload(local, incoming, id, mergeStore, domains),
     // Alleen de eerste lege start mag remote inhoud aannemen als deze nog leeg is.
     migrate: (incoming) => assertEmptyDomainPayload(incoming, id, domains),
-    schemaVersion: 2,
+    schemaVersion: CORE_DOMAIN_SCHEMA,
   };
   const result = await entry.sync.syncNow(syncOptions);
   await entry.vault.flush();

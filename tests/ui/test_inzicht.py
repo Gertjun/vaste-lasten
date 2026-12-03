@@ -7,12 +7,28 @@ srv=subprocess.Popen(['python3','-m','http.server','8773','-d',_vl.APP],stdout=s
 ok=lambda c,m: print(('OK   ' if c else 'FOUT ')+m)
 with sync_playwright() as p:
     br=p.chromium.launch()
-    for w,h in [(393,852),(820,1180),(1440,900)]:
+    for w,h in [(320,640),(393,852),(820,1180),(1440,900)]:
         ctx=br.new_context(viewport={'width':w,'height':h},is_mobile=w<500,has_touch=w<1000,service_workers='block'); ctx.route('https://fonts.googleapis.com/**',lambda r:r.fulfill(status=200,body=''))
         pg=ctx.new_page(); errs=[]; pg.on('pageerror',lambda e:errs.append(str(e))); pg.clock.set_fixed_time('2026-10-29T10:00:00'); pg.goto('http://localhost:8773/')
         tabs=pg.locator('.tab').all_inner_texts(); ok([t.strip() for t in tabs]==['Overzicht','Maand','Lasten','Inzicht','Instellingen'],f'{w}: vijf tabbladen {tabs}')
         ov=pg.locator('#v-overzicht')
         for c in ['ov-month','ov-next','ov-inleg']: ok(ov.locator('.'+c).count()==1,f'{w}: {c} in Overzicht')
+        month_link=ov.locator('.ov-month [data-goto="maand"]')
+        month_link.focus()
+        pg.keyboard.press('Tab')
+        ok(pg.locator('.ov-next :focus').count()==1,f'{w}: Tab gaat van maandlink naar afschrijvingen')
+        ok(month_link.bounding_box()['height']>=44,f'{w}: maandlink heeft een tikvlak van 44 CSS-px')
+        if w==320:
+            cards=ov.locator('.ov .card').evaluate_all(
+                'cards => cards.map(c => [c.classList[1], c.getBoundingClientRect().top])')
+            positions=dict(cards)
+            ok(positions['ov-month']<positions['ov-next']<positions['ov-inleg'],
+               f'{w}: maand en afschrijvingen vóór gezamenlijke rekening')
+            row=ov.locator('.ov-next .mrow').first
+            name=row.locator('.name').bounding_box()
+            amount=row.locator('.amts').bounding_box()
+            ok(name['y']+name['height']<=amount['y'],f'{w}: bedrag staat onder de naam')
+            ok(pg.evaluate('document.documentElement.scrollWidth')<=w,f'{w}: Overzicht blijft binnen schermbreedte')
         for c in ['ov-cost','ov-yoy','ov-cats','ov-scen','ov-income']: ok(ov.locator('.'+c).count()==0,f'{w}: {c} niet meer in Overzicht')
         pg.click('#t-inzicht'); ins=pg.locator('#v-inzicht')
         ok(all(ins.locator('.'+c).count()==1 for c in ['ov-cost','ov-yoy','ov-cats','ov-scen']),f'{w}: grafiek, vergelijking, categorie en Wat als in Inzicht')

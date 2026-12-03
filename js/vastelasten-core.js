@@ -7,7 +7,7 @@ import { createBundleBiometric, generateBundleKey, wrapVaultKey, unwrapVaultKey 
 import { createClient } from './core/github.js';
 import * as coreCrypto from './core/crypto.js';
 import {
-  VAULT_DOMAINS,
+  VAULT_DOMAINS, CORE_DOMAIN_SCHEMA,
   createVaultDomains,
   createVaultRegistry,
   acquireActiveLocks,
@@ -167,6 +167,24 @@ export function createVasteLastenCore({
     };
   }
 
+  function getSyncDetails() {
+    requireSession();
+    return activeIds().map((id) => {
+      const { vault } = registry[id];
+      const { dirty, lastSyncAt } = vault.getSyncMeta();
+      const { pending, lastError } = vault.getStorageStatus();
+      return {
+        scope: id === 'shared' ? 'shared' : 'personal',
+        configured: settings !== null,
+        lastConfirmedAt: Number.isFinite(lastSyncAt) && lastSyncAt > 0 && lastSyncAt <= 8.64e15
+          ? lastSyncAt : null,
+        dirty: dirty === true,
+        pendingStorage: pending === true,
+        storageError: pending === true && !!lastError,
+      };
+    });
+  }
+
   function syncOptions(id) {
     if (!settings) throw new Error('Er is nog geen actieve GitHub-verbinding; synchroniseren kan pas na verbinden.');
     const spec = domains[id];
@@ -174,7 +192,7 @@ export function createVasteLastenCore({
       settings: { ...settings, path: spec.path },
       merge: (local, remote) => mergeDomainPayload(local, remote, id, mergeStore, domains),
       migrate: (remote) => validateDomainPayload(remote, id, domains),
-      schemaVersion: 2,
+      schemaVersion: CORE_DOMAIN_SCHEMA,
     };
   }
 
@@ -367,7 +385,7 @@ export function createVasteLastenCore({
           settings: remoteSettings,
           merge: rejectUnexpectedRemote,
           migrate: rejectUnexpectedRemote,
-          schemaVersion: 2,
+          schemaVersion: CORE_DOMAIN_SCHEMA,
         });
         await vault.flush();
         const confirmed = await clientFactory(remoteSettings).getFile();
@@ -746,6 +764,23 @@ export function createVasteLastenCore({
     return isBiometricEnrolled(person);
   }
 
+  async function exportRejectedVault({ person, scope, password }) {
+    if (session) throw new Error('Vergrendel beide kluizen voordat je een herstelkopie downloadt.');
+    if (!['p1', 'p2'].includes(person) || !['shared', 'personal'].includes(scope)) {
+      throw new Error('Kies een actieve kluis van deze administratie.');
+    }
+    const id = scope === 'shared' ? 'shared' : `personal-${person}`;
+    const { vault, lock } = registry[id];
+    if (!vault.hasVault()) throw new Error('Er is geen lokale envelop voor deze kluis.');
+    const handle = await lock.acquireSessionLock();
+    if (!handle) throw new Error('Sluit of vergrendel deze kluis in het andere tabblad.');
+    try {
+      return await vault.exportInvalidLocalEnvelope(password);
+    } finally {
+      await handle.release();
+    }
+  }
+
   async function restoreDomain(id, envelope, asNewest) {
     requireSession();
     if (!settings) throw new Error('Herstellen vereist een actieve GitHub-verbinding.');
@@ -816,6 +851,7 @@ export function createVasteLastenCore({
     initializeEmptyLocal,
     migrate,
     getState,
+    getSyncDetails,
     persistState,
     flushLocal,
     sync,
@@ -824,6 +860,7 @@ export function createVasteLastenCore({
     enrollBiometric,
     enrollExistingBiometric,
     restoreDomain,
+    exportRejectedVault,
     hasVault,
     resetLocalVaults,
     dispose,

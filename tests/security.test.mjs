@@ -1,4 +1,5 @@
 import vm from 'node:vm';
+import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -50,23 +51,31 @@ test('restored category colors are restricted to the CSS palette', () => {
 });
 
 
-test('CSP limits scripts to same-origin and the required XLSX CDN', () => {
+test('CSP limits scripts to same-origin only', () => {
   const match = index.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)">/);
   assert.ok(match, 'CSP meta tag is present');
   const policy = match[1];
-  assert.match(policy, /script-src 'self' https:\/\/cdnjs\.cloudflare\.com/);
+  assert.match(policy, /script-src 'self';/);
   assert.doesNotMatch(policy, /script-src[^;]*unsafe-inline/);
+  assert.doesNotMatch(policy, /cdnjs\.cloudflare\.com|cdn\.sheetjs\.com/);
   assert.match(policy, /connect-src 'self' https:\/\/api\.github\.com/);
   assert.match(policy, /object-src 'none'/);
 });
 
 
-test('XLSX CDN script uses SRI and anonymous CORS', () => {
-  assert.match(html, /s\.integrity='sha384-vtjasyidUo0kW94K5MXDXntzOJpQgBKXmE7e2Ga4LG0skTTLeBi97eFAXsqewJjw'/);
-  assert.match(html, /s\.crossOrigin='anonymous'/);
-  assert.match(html, /s\.referrerPolicy='no-referrer'/);
+test('Local SheetJS 0.20.3 bytes, SRI, license and precache match the pinned distribution', async () => {
+  const bytes = await readFile(new URL('../js/vendor/xlsx-0.20.3.full.min.js', import.meta.url));
+  assert.equal(createHash('sha256').update(bytes).digest('hex'), 'cc015130aa8521e7f088f88898eba949ccdcbfb38df0bd129b44b7273c3a6f41');
+  assert.equal('sha384-'+createHash('sha384').update(bytes).digest('base64'), 'sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT');
+  assert.ok(html.includes("s.integrity='sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT'"));
+  assert.ok(html.includes("const XLSX_URL='./js/vendor/xlsx-0.20.3.full.min.js'"));
+  assert.ok(html.includes("window.XLSX?.version==='0.20.3'"));
+  const license = await readFile(new URL('../js/vendor/SheetJS-LICENSE.txt', import.meta.url));
+  assert.equal(createHash('sha256').update(license).digest('hex'), '4d2a38ac35cda06a555c84074a819d413339cd3691b822cae50f8f322fe01f64');
+  const sw = await readFile(new URL('../sw.js', import.meta.url), 'utf8');
+  assert.ok(sw.includes('"./js/vendor/xlsx-0.20.3.full.min.js"'));
+  assert.doesNotMatch(sw, /cdnjs\.cloudflare\.com|cdn\.sheetjs\.com/);
 });
-
 
 test('historische PRF-test is syntactisch geldig en geïsoleerd', async () => {
   const page = await readFile(new URL('../prf-test.html', import.meta.url), 'utf8');

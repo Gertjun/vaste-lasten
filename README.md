@@ -18,7 +18,7 @@ Werkafspraken voor Claude: [`CLAUDE.md`](CLAUDE.md). Testen: [`tests/README.md`]
 
 ## Stand
 
-Bijgewerkt: 25 november 2026 · kandidaat 3.10.1 met PWA-Core v1.4.0. De praktijktest van 3.9.1 is door de gebruiker bevestigd; de nieuwe harmonisatie moet nog worden gevalideerd.
+Bijgewerkt: 3 december 2026 · gepubliceerd 3.10.1/Core 1.4.0; ontwikkelkandidaat 3.10.2/Core 1.6.0 in [PR #50](https://github.com/Gertjun/vaste-lasten/pull/50). Technisch gevalideerde broncommit `6d3c4078e6ddca34d53f4c6e239683d8b43b0bb0`: [CI #915](https://github.com/Gertjun/vaste-lasten/actions/runs/47203375358) groen (169/169 Node, 1132 UI OK, nul fouten/bekende uitzonderingen, echte upgrade, offline XLSX-export en 40 vergelijkende samples). [Portfolio-compatibiliteit #3](https://github.com/Gertjun/PWA-Core/actions/runs/47211374216) geslaagd op dezelfde broncommit. Schema 2–4 per domein; oude schema-2-clients blijven bruikbaar voor niet-opgewaardeerde kluizen en stoppen vóór remote schrijven bij schema 3/4. D4: bij blijvende Update beschikbaar na de eerste klik normaal ontgrendelen, gegevens controleren en opnieuw klikken; geen cache of kluis wissen. SheetJS 0.20.3 lokaal, eerste Excel-export ook offline na installatie. D1/D4 blijven van kracht. Fysieke praktijkcontrole na publicatie; geen merge, formele kandidaatacceptatie of publicatie. Zie [fasebewijs](docs/PWA-PILOT-FASE-4.md).
 
 - Twee afzonderlijke QR- of tekstcodes voor de gezamenlijke en actieve persoonlijke kluis; geen PIN of wachtwoord bij overdracht. De codes geven volledige toegang en mogen niet gedeeld worden.
 - Bestaande kluizen, paden en wachtwoorden blijven behouden. Handmatige koppeling blijft mogelijk. Automatische en fysieke acceptatie nog vereist.

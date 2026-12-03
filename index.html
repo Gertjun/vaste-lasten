@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vaste Lasten</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://api.github.com; media-src 'self' blob:; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://api.github.com; media-src 'self' blob:; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0d6570">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -41,6 +41,20 @@
  </div>
  <main class="main">
   <div class="phead"><h1 id="pTitle">Overzicht</h1></div>
+  <div id="privacyToolbar">
+    <button class="btn small" id="privacyToggle" type="button" aria-controls="privacyStatus">Bedragen verbergen</button>
+  </div>
+  <section class="card" id="privacyStatus" aria-labelledby="privacyTitle" hidden>
+    <h2 id="privacyTitle">Bedragen verborgen</h2>
+    <p id="privacySummary" role="status"></p>
+    <div class="btns" id="privacyMonthNav" hidden>
+      <button class="btn small" id="privacyPrev" type="button">Vorige maand</button>
+      <button class="btn small" id="privacyNext" type="button">Volgende maand</button>
+    </div>
+    <p class="note">Maak bedragen zichtbaar om details te openen, te bewerken of te exporteren.</p>
+    <button class="btn small" id="privacyLock" type="button" hidden>Vergrendelen</button>
+    <p class="err" id="privacyError" role="alert" hidden></p>
+  </section>
   <div class="need-upd" id="needUpd" role="alert" hidden></div>
   <div id="conflictReview" class="conflict-review" role="region" aria-label="Gegevens die beoordeling nodig hebben" hidden></div>
   <div id="cr06Fixture" class="conflict-review" aria-label="CR06 acceptatietest" hidden></div>
@@ -73,6 +87,7 @@
         <div><span class="lbl">Jouw deel</span><span class="num" id="avgAmt">€ 0,00</span></div>
       </div>
     </section>
+    <div id="monthClosePanel"></div>
     <div id="maandList"></div>
   </section>
 
@@ -125,7 +140,7 @@
         <div class="note" id="x-note">Het bestand is niet versleuteld. Bewaar het op een veilige plek.</div>
       </div>
       <div class="panel" id="backupPanel"><h4>Back-up</h4>
-        <div class="note">Een back-up bevat al je gegevens, onversleuteld. Bewaar hem op een veilige plek en nooit in een openbare repository.</div>
+        <div class="note">Deze back-up is onversleuteld en bevat geen maandafsluitingen. Bewaar hem op een veilige plek en nooit in een openbare repository.</div>
         <div class="btns"><button class="btn" id="copyBk">Kopieer back-up</button><button class="btn" id="dlBk" hidden>Download als bestand</button><label class="btn file-label" for="fileBk">Bestand terugzetten</label><input type="file" id="fileBk" accept="application/json,.json" hidden></div>
         <div class="note" id="bkShareNote" hidden>Het deelmenu opent: kies Bewaar in Bestanden, of AirDrop naar je laptop. Dat werkt ook voor de Excel- en CSV-export.</div>
         <textarea id="bkText" placeholder="Of plak hier een back-up en kies Terugzetten" aria-label="Back-up tekst"></textarea>
@@ -163,6 +178,7 @@
     <div class="field" id="splitField" hidden><label for="f-split">Jouw deel (%)</label><input id="f-split" type="number" min="0" max="100" inputmode="numeric"><span class="hint" id="splitHint"></span></div>
     <div class="field" id="payerField" hidden><label for="f-payer">Wie betaalt deze last?</label><select id="f-payer"></select><span class="hint">Betaalt één van jullie hem van een eigen rekening, dan houdt de app bij wat de ander moet bijdragen.</span></div>
     <div class="field" id="ymField" hidden><label for="f-ym">In welke maand?</label><select id="f-ym"></select><span class="hint">Voor een afrekening, naheffing of andere afschrijving die één keer voorkomt.</span></div>
+    <div class="field" id="startMonthField" hidden><label for="f-start-month">Ingangsmaand</label><input id="f-start-month" type="month"><span class="hint">De terugkerende last telt vanaf deze maand mee.</span></div>
     <div class="field" id="monthField" hidden><label for="f-month">Eerste maand van afschrijving</label><select id="f-month"></select></div>
     <div class="field"><label for="f-note">Notitie (optioneel)</label><input id="f-note" placeholder="Bijv. wat erin zit of waarom" autocomplete="off"></div>
     <details class="fdetails" id="contractBox"><summary>Contract en looptijd</summary>
@@ -179,9 +195,13 @@
         <div class="hint">Met een einddatum en opzegtermijn waarschuwt het Overzicht je op tijd. Kies Stopt als de last daarna vervalt, zoals een afgeloste lening.</div>
       </div>
     </details>
+    <p class="hint" id="duplicateHint" hidden>De kopie blijft in dezelfde kluis. Eerdere betalingen, prijzen en contractgegevens worden niet meegenomen.</p>
     <div class="err" id="formErr"></div>
     <div class="btns btns-space-between">
-      <button type="button" class="btn danger" id="delBtn" hidden>Verwijderen</button>
+      <div class="btns btns-auto">
+        <button type="button" class="btn danger" id="delBtn" hidden>Verwijderen</button>
+        <button type="button" class="btn" id="duplicateBtn" hidden>Kopie maken</button>
+      </div>
       <div class="btns btns-auto">
         <button type="button" class="btn" id="cancelBtn">Annuleren</button>
         <button type="submit" class="btn primary">Opslaan</button>
@@ -223,6 +243,7 @@
 <script src="./js/vendor/qrcode.js"></script>
 <script src="./js/vendor/qrcode_UTF8.js"></script>
 <script src="./js/vendor/jsQR.js"></script>
+<script src="./js/month-close.js"></script>
 <script src="./js/app.js"></script>
 
 </body>
