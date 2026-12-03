@@ -9,7 +9,7 @@ import base64
 import hashlib
 import io
 from decimal import Decimal
-from urllib.request import Request, urlopen
+from pathlib import Path
 
 import _vl
 from playwright.sync_api import expect, sync_playwright
@@ -235,31 +235,26 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(SimpleHTTPRequestHandler, dir
             assert 'Fictieve scenario-uitgave' not in csv_text and 'Privé proefdraaien' not in csv_text
             print('OK persoonlijk scenario behouden bij herstel, geweerd uit gezamenlijke kluis en CSV')
             xlsx = page.locator('#x-xlsx')
+            xlsx_url = origin + '/js/vendor/xlsx-0.20.3.full.min.js'
+            context.route(xlsx_url, lambda route: route.abort())
             xlsx.click()
             expect(page.locator('#toast')).to_contain_text('Het Excel-bestand kon niet worden gemaakt')
             expect(xlsx).to_be_enabled()
             context.set_offline(True)
             xlsx.click()
-            expect(page.locator('#toast')).to_contain_text('Voor de eerste export is internet nodig.')
+            expect(page.locator('#toast')).to_contain_text('Het Excel-bestand kon offline niet worden gemaakt.')
             expect(xlsx).to_be_enabled()
             with page.expect_download() as downloaded:
                 page.locator('#x-csv').click()
             with open(downloaded.value.path(), encoding='utf-8-sig') as exported:
                 assert exported.read() == csv_text
             print('OK Excel-foutmelding online en offline, CSV blijft offline beschikbaar')
-            # Real, independently hashed distribution bytes; the browser still
-            # enforces the candidate CSP and SRI on the exact cross-origin URL.
+            # Restore network access to the actual local library; no external
+            # fetch or fulfilled mock for the successful export.
             context.set_offline(False)
-            xlsx_url = 'https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js'
-            with urlopen(Request(xlsx_url, headers={'Origin': origin}), timeout=45) as response:
-                assert response.geturl() == xlsx_url
-                cors = response.headers.get('Access-Control-Allow-Origin')
-                assert cors in ('*', origin), 'SheetJS requires anonymous CORS for SRI'
-                library = response.read(2_000_000)
+            context.unroute(xlsx_url)
+            library = (Path(_vl.APP) / 'js/vendor/xlsx-0.20.3.full.min.js').read_bytes()
             assert hashlib.sha256(library).hexdigest() == 'cc015130aa8521e7f088f88898eba949ccdcbfb38df0bd129b44b7273c3a6f41'
-            context.route(xlsx_url, lambda route: route.fulfill(
-                status=200, body=library,
-                headers={'content-type': 'application/javascript', 'access-control-allow-origin': cors}))
             year = page.locator('#x-year').input_value()
             with page.expect_download() as downloaded:
                 xlsx.click()

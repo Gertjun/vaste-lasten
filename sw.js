@@ -41,7 +41,8 @@ const PRECACHE=[
   "./js/device-pairing.js",
   "./js/vendor/qrcode.js",
   "./js/vendor/qrcode_UTF8.js",
-  "./js/vendor/jsQR.js"
+  "./js/vendor/jsQR.js",
+  "./js/vendor/xlsx-0.20.3.full.min.js"
 ];
 const ASSETS=PRECACHE;
 const SCOPE=new URL(self.registration.scope);
@@ -50,7 +51,6 @@ const SHELL=new URL('./index.html',SCOPE).href;
 // Ruim alleen aantoonbaar eigen oude releasecaches op; geen generieke delete.
 const ownReleaseCache=k=>/^vaste-lasten-\d+\.\d+\.\d+(?:-core-v\d+\.\d+\.\d+)?$/.test(k);
 const staticOrigins=new Set(['https://fonts.googleapis.com','https://fonts.gstatic.com']);
-const XLSX_URL='https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js';
 async function readOwn(request){
   try{return await (await caches.open(CACHE)).match(request)}catch(e){return undefined}
 }
@@ -66,7 +66,7 @@ self.addEventListener('fetch',e=>{
   const u=new URL(e.request.url),sameOrigin=u.origin===SCOPE.origin;
   if(u.hostname==='api.github.com'||u.pathname.endsWith('/version.json'))return;
   if(sameOrigin&&!u.href.startsWith(SCOPE.href))return;
-  if(!sameOrigin&&u.href!==XLSX_URL&&!staticOrigins.has(u.origin))return;
+  if(!sameOrigin&&!staticOrigins.has(u.origin))return;
   if(e.request.mode==='navigate'){
     if(!sameOrigin)return;
     e.respondWith((async()=>{

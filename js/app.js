@@ -3247,10 +3247,10 @@ $('scenForm').addEventListener('submit',e=>{
 });
 
 /* ---------- exporteren naar Excel en CSV ---------- */
-const XLSX_URL='https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js';
+const XLSX_URL='./js/vendor/xlsx-0.20.3.full.min.js';
 function loadXLSX(){
   if(window.XLSX?.version==='0.20.3') return Promise.resolve(window.XLSX);
-  return new Promise((res,rej)=>{const s=document.createElement('script'); s.src=XLSX_URL; s.integrity='sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT'; s.crossOrigin='anonymous'; s.referrerPolicy='no-referrer'; s.onload=()=>window.XLSX?.version==='0.20.3'?res(window.XLSX):rej(); s.onerror=()=>rej(); document.head.appendChild(s);});
+  return new Promise((res,rej)=>{const s=document.createElement('script'); s.src=XLSX_URL; s.integrity='sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT'; s.referrerPolicy='no-referrer'; s.onload=()=>window.XLSX?.version==='0.20.3'?res(window.XLSX):rej(); s.onerror=()=>{s.remove();rej(new Error('Excel-bibliotheek niet beschikbaar'));}; document.head.appendChild(s);});
 }
 function fillYears(){const y=today().y, sel=$('x-year'); if(sel.options.length) return; sel.innerHTML=[y-1,y,y+1].map(v=>'<option value="'+v+'"'+(v===y?' selected':'')+'>'+v+'</option>').join('');}
 const soort=i=>i.joint?'Gezamenlijk':'Eigen';
@@ -3316,7 +3316,7 @@ async function exportXlsx(){
     sheet(R.pc,'Per categorie '+y,[1,2,3],[],[22,16,18,20]);
     const buf=X.write(wb,{type:'array',bookType:'xlsx',compression:true});
     await deliver('vaste-lasten-'+y+'.xlsx',new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),'Excel-bestand');
-  }catch(e){toast(navigator.onLine?'Het Excel-bestand kon niet worden gemaakt. Probeer het opnieuw.':'Voor de eerste export is internet nodig.');}
+  }catch(e){toast(navigator.onLine?'Het Excel-bestand kon niet worden gemaakt. Probeer het opnieuw.':'Het Excel-bestand kon offline niet worden gemaakt. Open de app online om de bestanden bij te werken.');}
   b.disabled=false; b.textContent='Excel-bestand';
 }
 function exportCsv(){

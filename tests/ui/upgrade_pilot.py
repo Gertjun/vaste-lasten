@@ -1,6 +1,7 @@
 """WP4.18/WP9.4: echte 3.10.1→3.10.2 browserupdate, twee lokale kluizen."""
 import argparse
 import json
+import base64
 from pathlib import Path
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from threading import Thread
@@ -156,6 +157,26 @@ try:
             expect(page.locator('#verBtn')).to_have_text('v3.10.2')
             unlock(page)
             assert records(backup_data(page)) == before
+            # First-ever Excel export is offline, after a real worker upgrade.
+            assert page.evaluate("()=>typeof window.XLSX === 'undefined'")
+            assert page.evaluate("""async name=>!!(await (await caches.open(name)).match(new URL('./js/vendor/xlsx-0.20.3.full.min.js',location.href)))""",new_cache)
+            open_settings(page, 'data')
+            year = page.locator('#x-year').input_value()
+            with page.expect_download() as downloaded:
+                page.locator('#x-xlsx').click()
+            data = Path(downloaded.value.path()).read_bytes()
+            assert data[:4] == bytes.fromhex('504b0304')
+            assert downloaded.value.suggested_filename == f'vaste-lasten-{year}.xlsx'
+            result = page.evaluate("""encoded=>{
+                const X=window.XLSX, bytes=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));
+                const wb=X.read(bytes,{type:'array'});
+                return {version:X.version,names:wb.SheetNames,
+                  rows:X.utils.sheet_to_json(wb.Sheets.Lasten,{header:1})};
+            }""",base64.b64encode(data).decode('ascii'))
+            assert result['version']=='0.20.3'
+            assert result['names']==['Lasten',f'Afschrijvingen {year}',f'Per maand {year}',f'Per categorie {year}']
+            assert {r[0]:r[4] for r in result['rows'][1:]}=={'Synthetisch samen':123,'Synthetisch eigen':45}
+            print('PASS WP9.2: first XLSX export from real offline precache, two vaults unchanged',flush=True)
             restore(page,fixture([], [entry('upgrade-e2','Synthetisch offline',67)]))
             after = records(backup_data(page))
             assert after['samen']==before['samen']
