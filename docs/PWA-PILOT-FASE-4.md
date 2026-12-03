@@ -16,8 +16,8 @@ De [Template-demo](https://github.com/Gertjun/PWA-Template/pull/6) is geacceptee
 | WP4.13 | Wat als-scenario’s blijven in de actieve persoonlijke kluis. JSON-back-up neemt persoonlijke scenario’s mee, maar bij herstel blijven bestaande persoonlijke scenario’s ook behouden als een oudere back-up ze mist. Een geïmporteerd scenarioveld voor de gezamenlijke kluis wordt genegeerd. CSV en XLSX exporteren geboekte lasten op basis van dezelfde bron, zonder scenarioposten. Chromium toetst aanmaken, back-up, herstel en CSV. |
 | WP4.15 | In Overzicht volgen maandacties en eerstvolgende afschrijvingen elkaar op in de lees- en tabvolgorde. Bij 320 CSS-px staat het bedrag onder de naam. Contractmeldingen en Tot je loon houden hun bestaande voorrang. W42 in [ROADMAP.md](../../ROADMAP.md) betreft de releaseweergave van de wishlist. |
 | WP4.14 | Kopie maken opent een concept met actueel bedrag, categorie, ritme en verdeling in dezelfde kluis. De gewone opslagroute maakt een nieuw ID aan. Afvink-, prijs- en contracthistorie blijven bij het origineel. Een terugkerende kopie krijgt een aanpasbare ingangsmaand (standaard de huidige maand) en telt in eerdere maanden niet mee. De betrokken Core-kluis gebruikt dan gegevensschema 3. Voor legacy-sync is de minimaal vereiste appversie 3.10.2. |
-| WP4.16 | Chromium controleert CSV-inhoud en een niet-beschikbare externe XLSX-bron. Excel geeft online en offline een passende foutmelding en de exportknop blijft bruikbaar. Dezelfde CSV blijft offline beschikbaar. De samenstelling van een daadwerkelijk XLSX-bestand en het delen op iOS staan open. |
-| WP4.17 | Meet toekomstige wijzigingen aan filtering, grafiek en renders met identieke synthetische gegevens. |
+| WP4.16 | Chromium controleert CSV-inhoud en een niet-beschikbare externe XLSX-bron. Excel geeft online en offline een passende foutmelding en de exportknop blijft bruikbaar. Dezelfde CSV blijft offline beschikbaar. Een afzonderlijke lokale proef met de gepinde XLSX-bibliotheek bevestigt vier werkbladen en het categorietotaal. Delen op iOS staat open. |
+| WP4.17 | Reproduceerbare nulmeting voor nieuwe lokale kluizen en voor het filteren en herberekenen van onder meer de jaargrafiek. Zie de meting hieronder. |
 | WP4.18 | Valideer de definitieve pin, Core/legacy routes, offline cache, twee tabbladen, twee werkruimten, twee personen, herstel en relevante fysieke QR/passkey-routes. Exacte PR-HEAD en feitelijk uitgevoerde CI-jobs worden in de PR geregistreerd. |
 
 ## Gerichte pilotcontrole
@@ -33,3 +33,14 @@ Leg per kalendermaand en per kluis een versleutelde momentopname vast van de afs
 Heropenen is een expliciete correctiestap per kluis en maand. Daarbij komt de live maand terug voor correctie en blijft de eerdere afsluiting raadpleegbaar. Een hernieuwde afsluiting legt een nieuwe versie vast. Bij gelijktijdige offline afsluitingen of heropeningen voor dezelfde maand en kluis is een zichtbare conflictbeoordeling nodig voordat één versie leidend wordt.
 
 Acceptatiecriteria: een openstaande post blijft open in de momentopname, een latere prijswijziging verandert het afgesloten bedrag niet, een correctie na heropenen levert een nieuwe versie op, en synchronisatie geeft een persoonlijk maandbeeld uitsluitend vrij aan de eigenaar van die kluis. De afgesloten versie geldt in Maand. Inzicht en de huidige exports blijven op de lopende administratie gebaseerd. Afsluitingen blijven buiten de bestaande onversleutelde JSON-back-up. Een back-up terugzetten behoudt de afsluitingen in de actieve kluizen. Een export van afgesloten maanden valt onder een afzonderlijk besluit bij WP4.16.
+
+## Prestatiemeting (WP4.17)
+
+Voer vanuit de repository `python tests/ui/meet_pilot.py` uit met Playwright en Chromium. Op 3 december 2026 gemeten op Linux x86_64 met Chromium 151.0.7922.34, 390 × 844 CSS-px, zonder externe netwerkverzoeken. De appbestanden zijn gemeten op commit `da8c2d579dce353ebf40a37f539cc8a11eda8132`.
+
+| Synthetische dataset | Aanmaken en openen nieuwe kluis, mediaan | Filter Alles → Eigen en herberekening, mediaan | Hoogste filtermeting |
+|---|---:|---:|---:|
+| 100 maandlasten | 328,4 ms | 8,0 ms | 15,0 ms |
+| 500 maandlasten | 323,7 ms | 28,0 ms | 75,0 ms |
+
+Per dataset zijn drie lege lokale administraties aangemaakt en gevuld via de bestaande JSON-herstelroute. De klok staat tijdens de proef op 3 december 2026. Binnen elke administratie zijn na drie opwarmrondes tien filterwissels gemeten. De filtermeting omvat de synchrone verwerking en opbouw van de DOM, inclusief de jaargrafiek. De tijd voor het daadwerkelijk tekenen van het scherm valt buiten die meting. De aanmaaktijd loopt van de Playwright-klik tot het verdwijnen van het ontgrendelscherm, inclusief de Playwright-aansturing. De dataset wordt pas daarna geladen. De cijfers zijn een nulmeting voor vergelijkingen op dezelfde omgeving. Praktijkmetingen op iPhone, iPad en Windows staan open.
