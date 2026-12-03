@@ -18,7 +18,7 @@ Werkafspraken voor Claude: [`CLAUDE.md`](CLAUDE.md). Testen: [`tests/README.md`]
 
 ## Stand
 
-Bijgewerkt: 25 november 2026 · kandidaat 3.10.1 met PWA-Core v1.4.0. De praktijktest van 3.9.1 is door de gebruiker bevestigd; de nieuwe harmonisatie moet nog worden gevalideerd.
+Bijgewerkt: 3 december 2026 · ontwikkelkandidaat 3.10.2 met PWA-Core v1.6.0 in [PR #50](https://github.com/Gertjun/vaste-lasten/pull/50). Op 55b8d570944913f6f995f0b6080d081e15aeff8b is [CI #908](https://github.com/Gertjun/vaste-lasten/actions/runs/47098227490) onafhankelijk groen: 168/168 Node, 1.097 browsercontroles, drie bestaande legacyafwijkingen W44/W45, pin/precache en cache-isolatie. Nieuwe vergelijkende prestatiemeting loopt op de pilotbranch; fysieke pilot en publicatie blijven open. Zie [pilotmatrix](docs/PWA-PILOT-FASE-4.md). De eerder bevestigde 3.9.1-praktijktest geldt niet als acceptatie van deze kandidaat.
 
 - Twee afzonderlijke QR- of tekstcodes voor de gezamenlijke en actieve persoonlijke kluis; geen PIN of wachtwoord bij overdracht. De codes geven volledige toegang en mogen niet gedeeld worden.
 - Bestaande kluizen, paden en wachtwoorden blijven behouden. Handmatige koppeling blijft mogelijk. Automatische en fysieke acceptatie nog vereist.
