@@ -54,15 +54,18 @@ test('CSP limits scripts to same-origin and the required XLSX CDN', () => {
   const match = index.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)">/);
   assert.ok(match, 'CSP meta tag is present');
   const policy = match[1];
-  assert.match(policy, /script-src 'self' https:\/\/cdnjs\.cloudflare\.com/);
+  assert.match(policy, /script-src 'self' https:\/\/cdn\.sheetjs\.com\/xlsx-0\.20\.3\/package\/dist\/xlsx\.full\.min\.js;/);
   assert.doesNotMatch(policy, /script-src[^;]*unsafe-inline/);
+  assert.doesNotMatch(policy, /cdnjs\.cloudflare\.com/);
   assert.match(policy, /connect-src 'self' https:\/\/api\.github\.com/);
   assert.match(policy, /object-src 'none'/);
 });
 
 
 test('XLSX CDN script uses SRI and anonymous CORS', () => {
-  assert.match(html, /s\.integrity='sha384-vtjasyidUo0kW94K5MXDXntzOJpQgBKXmE7e2Ga4LG0skTTLeBi97eFAXsqewJjw'/);
+  assert.match(html, /s\.integrity='sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT'/);
+  assert.ok(html.includes("const XLSX_URL='https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js'"));
+  assert.ok(html.includes("window.XLSX?.version==='0.20.3'"));
   assert.match(html, /s\.crossOrigin='anonymous'/);
   assert.match(html, /s\.referrerPolicy='no-referrer'/);
 });

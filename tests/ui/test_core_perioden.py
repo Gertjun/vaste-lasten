@@ -5,6 +5,11 @@ from threading import Thread
 
 import csv
 import json
+import base64
+import hashlib
+import io
+from decimal import Decimal
+from urllib.request import urlopen
 
 import _vl
 from playwright.sync_api import expect, sync_playwright
@@ -242,6 +247,47 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(SimpleHTTPRequestHandler, dir
             with open(downloaded.value.path(), encoding='utf-8-sig') as exported:
                 assert exported.read() == csv_text
             print('OK Excel-foutmelding online en offline, CSV blijft offline beschikbaar')
+            # Real, independently hashed distribution bytes; the browser still
+            # enforces the candidate CSP and SRI on the exact cross-origin URL.
+            context.set_offline(False)
+            xlsx_url = 'https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js'
+            with urlopen(xlsx_url, timeout=45) as response:
+                assert response.geturl() == xlsx_url
+                cors = response.headers.get('Access-Control-Allow-Origin')
+                assert cors == '*', 'SheetJS requires anonymous CORS for SRI'
+                library = response.read(2_000_000)
+            assert hashlib.sha256(library).hexdigest() == 'cc015130aa8521e7f088f88898eba949ccdcbfb38df0bd129b44b7273c3a6f41'
+            context.route(xlsx_url, lambda route: route.fulfill(
+                status=200, body=library,
+                headers={'content-type': 'application/javascript', 'access-control-allow-origin': '*'}))
+            year = page.locator('#x-year').input_value()
+            with page.expect_download() as downloaded:
+                xlsx.click()
+            assert downloaded.value.suggested_filename == f'vaste-lasten-{year}.xlsx'
+            with open(downloaded.value.path(), 'rb') as exported:
+                data = exported.read()
+            assert data[:4] == b'PK\\x03\\x04'
+            workbook = page.evaluate('''encoded => {
+                const bytes = Uint8Array.from(atob(encoded), c => c.charCodeAt(0));
+                const X = window.XLSX;
+                const wb = X.read(bytes, {type: 'array'});
+                return {version:X.version, names:wb.SheetNames,
+                    rows:X.utils.sheet_to_json(wb.Sheets[wb.SheetNames[1]], {header:1}),
+                    months:X.utils.sheet_to_json(wb.Sheets[wb.SheetNames[2]], {header:1}),
+                    categories:X.utils.sheet_to_json(wb.Sheets[wb.SheetNames[3]], {header:1})};
+            }''', base64.b64encode(data).decode('ascii'))
+            assert workbook['version'] == '0.20.3'
+            assert workbook['names'] == ['Lasten', f'Afschrijvingen {year}', f'Per maand {year}', f'Per categorie {year}']
+            csv_rows = list(csv.DictReader(io.StringIO(csv_text.lstrip('\\ufeff')), delimiter=';'))
+            assert len(workbook['rows']) == len(csv_rows) + 1
+            assert [r[1] for r in workbook['rows'][1:]] == [r['Naam'] for r in csv_rows]
+            expected = sum((Decimal(r['Werkelijk'].replace(',', '.')) for r in csv_rows), Decimal(0))
+            assert abs(Decimal(str(workbook['months'][-1][1])) - expected) < Decimal('0.005')
+            assert abs(sum((Decimal(str(r[1])) for r in workbook['categories'][1:]), Decimal(0)) - expected) < Decimal('0.005')
+            assert 'Fictieve scenario-uitgave' not in json.dumps(workbook) and 'Privé proefdraaien' not in json.dumps(workbook)
+            expect(xlsx).to_be_enabled()
+            print('OK echte SheetJS 0.20.3 XLSX-export: vier werkbladen, CSV-equivalente namen en totalen, CSP/SRI')
+
             page.locator('#t-inzicht').click()
             page.locator('#filters [data-filter="alle"]').click()
             january = page.locator('.chart .bars [data-month="0"]')

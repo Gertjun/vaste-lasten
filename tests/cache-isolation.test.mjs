@@ -66,3 +66,14 @@ test('WP9.2: failed cache write never suppresses a valid network response',async
   const h=harness();h.failWrite();
   assert.equal((await h.request(asset)).body,'network');assert.equal((await h.request(shell,'navigate')).body,'network');assert.deepEqual(h.puts,[]);
 });
+
+
+test('WP9.2: only the exact pinned SheetJS file enters the external cache',async()=>{
+  const h=harness();
+  const pinned='https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js';
+  for(const u of ['https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js',pinned+'?unexpected=1','https://cdn.sheetjs.com/other.js'])assert.equal(h.request(u),undefined,u);
+  assert.equal((await h.request(pinned)).body,'network');
+  assert.deepEqual(h.puts,[[current,pinned]]);
+  h.setNetwork(async()=>{throw Error('offline')});
+  assert.equal((await h.request(pinned)).body,'network');
+});
