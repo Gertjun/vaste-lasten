@@ -347,7 +347,7 @@ button.info .name{display:block}
 .sw.p{background:var(--bar-paid)}.sw.o{background:var(--bar-open)}
 .sw.avg{width:14px;height:0;border-top:2px dashed var(--muted);border-radius:0}
 .bars button:focus-visible{outline:2px solid var(--accent);outline-offset:1px;border-radius:4px}
-.tip{position:absolute;bottom:calc(var(--h) + 6px);left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-size:12px;font-weight:500;padding:4px 8px;border-radius:6px;white-space:nowrap;pointer-events:none;display:none;z-index:3;font-variant-numeric:tabular-nums}
+.tip{position:absolute;bottom:calc(var(--h) + 6px);left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-size:12px;font-weight:500;padding:4px 8px;border-radius:6px;inline-size:max-content;max-inline-size:min(160px,calc(100vw - 120px));overflow-wrap:anywhere;pointer-events:none;display:none;z-index:3;font-variant-numeric:tabular-nums}
 .bars button.tl .tip{left:0;transform:none}.bars button.tr .tip{left:auto;right:0;transform:none}
 @media (hover:hover){.bars button:hover .tip{display:block}}
 .bars button:focus-visible .tip{display:block}

@@ -242,6 +242,27 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(SimpleHTTPRequestHandler, dir
             with open(downloaded.value.path(), encoding='utf-8-sig') as exported:
                 assert exported.read() == csv_text
             print('OK Excel-foutmelding online en offline, CSV blijft offline beschikbaar')
+            page.locator('#t-inzicht').click()
+            page.locator('#filters [data-filter="alle"]').click()
+            january = page.locator('.chart .bars [data-month="0"]')
+            page.set_viewport_size({'width': 320, 'height': 640})
+            for theme in ('light', 'dark'):
+                page.evaluate('(theme) => document.documentElement.dataset.theme = theme', theme)
+                expect(january).to_have_accessible_name(
+                    'januari: € 75,00, waarvan € 25,00 betaald, 2026: € 50,00. Open deze maand.')
+                assert january.locator('.vl-chart-stack .o').evaluate(
+                    'element => getComputedStyle(element).backgroundColor'
+                ) != january.locator('.vl-chart-stack .p').evaluate(
+                    'element => getComputedStyle(element).backgroundColor'
+                )
+                january.focus()
+                page.keyboard.press('Tab')
+                page.keyboard.press('Shift+Tab')
+                tooltip = january.locator('.tip')
+                expect(tooltip).to_be_visible()
+                box = tooltip.bounding_box()
+                assert box['x'] >= 0 and box['x'] + box['width'] <= 320, box
+            print('OK grafiektip op 320 CSS-px, betaald/open en toegankelijke waarden in licht en donker')
             assert not errors, errors
             context.close()
     finally:
