@@ -9,7 +9,7 @@ import base64
 import hashlib
 import io
 from decimal import Decimal
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
 import _vl
 from playwright.sync_api import expect, sync_playwright
@@ -251,22 +251,22 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(SimpleHTTPRequestHandler, dir
             # enforces the candidate CSP and SRI on the exact cross-origin URL.
             context.set_offline(False)
             xlsx_url = 'https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js'
-            with urlopen(xlsx_url, timeout=45) as response:
+            with urlopen(Request(xlsx_url, headers={'Origin': origin}), timeout=45) as response:
                 assert response.geturl() == xlsx_url
                 cors = response.headers.get('Access-Control-Allow-Origin')
-                assert cors == '*', 'SheetJS requires anonymous CORS for SRI'
+                assert cors in ('*', origin), 'SheetJS requires anonymous CORS for SRI'
                 library = response.read(2_000_000)
             assert hashlib.sha256(library).hexdigest() == 'cc015130aa8521e7f088f88898eba949ccdcbfb38df0bd129b44b7273c3a6f41'
             context.route(xlsx_url, lambda route: route.fulfill(
                 status=200, body=library,
-                headers={'content-type': 'application/javascript', 'access-control-allow-origin': '*'}))
+                headers={'content-type': 'application/javascript', 'access-control-allow-origin': cors}))
             year = page.locator('#x-year').input_value()
             with page.expect_download() as downloaded:
                 xlsx.click()
             assert downloaded.value.suggested_filename == f'vaste-lasten-{year}.xlsx'
             with open(downloaded.value.path(), 'rb') as exported:
                 data = exported.read()
-            assert data[:4] == b'PK\\x03\\x04'
+            assert data[:4] == bytes.fromhex('504b0304')
             workbook = page.evaluate('''encoded => {
                 const bytes = Uint8Array.from(atob(encoded), c => c.charCodeAt(0));
                 const X = window.XLSX;
@@ -278,7 +278,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(SimpleHTTPRequestHandler, dir
             }''', base64.b64encode(data).decode('ascii'))
             assert workbook['version'] == '0.20.3'
             assert workbook['names'] == ['Lasten', f'Afschrijvingen {year}', f'Per maand {year}', f'Per categorie {year}']
-            csv_rows = list(csv.DictReader(io.StringIO(csv_text.lstrip('\\ufeff')), delimiter=';'))
+            csv_rows = list(csv.DictReader(io.StringIO(csv_text.lstrip(chr(0xfeff))), delimiter=';'))
             assert len(workbook['rows']) == len(csv_rows) + 1
             assert [r[1] for r in workbook['rows'][1:]] == [r['Naam'] for r in csv_rows]
             expected = sum((Decimal(r['Werkelijk'].replace(',', '.')) for r in csv_rows), Decimal(0))

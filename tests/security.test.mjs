@@ -63,7 +63,7 @@ test('CSP limits scripts to same-origin and the required XLSX CDN', () => {
 
 
 test('XLSX CDN script uses SRI and anonymous CORS', () => {
-  assert.match(html, /s\.integrity='sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT'/);
+  assert.ok(html.includes("s.integrity='sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT'"));
   assert.ok(html.includes("const XLSX_URL='https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js'"));
   assert.ok(html.includes("window.XLSX?.version==='0.20.3'"));
   assert.match(html, /s\.crossOrigin='anonymous'/);
