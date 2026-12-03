@@ -219,6 +219,8 @@ function showNeed(){
 
 let ui={tab:'maand',filter:'alle',me:'p1'};
 try{Object.assign(ui,JSON.parse(localStorage.getItem(UIKEY)||'{}'));}catch(e){}
+const amountsHidden=()=>ui.privateAmounts===true;
+document.documentElement.toggleAttribute('data-private-amounts',amountsHidden());
 function saveUi(){try{localStorage.setItem(UIKEY,JSON.stringify(ui));}catch(e){}}
 
 /* weergave: modus en accentkleur, per apparaat (in ui, niet gesynchroniseerd) */
@@ -712,6 +714,7 @@ $('conflictReview')?.addEventListener('click',event=>{
 
 function render(){
   _cats=null;
+  updatePrivacyView();
   document.querySelectorAll('#filters button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===ui.filter)));
   const items=shown();
   /* maand */
@@ -2711,7 +2714,47 @@ function showTab(name){
   const f=$('filters'), home=name==='maand'?document.querySelector('#v-maand .month'):$('fslot-'+name);
   if(home&&name==='maand'){ if(home.nextElementSibling!==f) home.after(f); } else if(home&&f.parentNode!==home) home.appendChild(f);
   f.hidden=name==='instellingen';
+  updatePrivacyView();
 }
+function updatePrivacyView(){
+  const hidden=amountsHidden();
+  $('privacyToggle').textContent=hidden?'Bedragen tonen':'Bedragen verbergen';
+  $('privacyStatus').hidden=!hidden;
+  if(!hidden) return;
+  const month=ui.tab==='maand', period=month?view:today();
+  $('privacyMonthNav').hidden=!month;
+  $('privacyLock').hidden=!coreMode||!coreReady;
+  const summary=month||ui.tab==='overzicht'?MONTHS[period.m]+' '+period.y:$('pTitle').textContent;
+  $('privacySummary').textContent=summary;
+}
+$('privacyToggle').onclick=()=>{
+  ui.privateAmounts=!amountsHidden();
+  document.documentElement.toggleAttribute('data-private-amounts',amountsHidden());
+  $('privacyError').hidden=true;
+  if(amountsHidden()){
+    closeForm(); closeScen(); closeAmt();
+  }
+  saveUi(); render();
+};
+$('privacyPrev').onclick=()=>{view=prevYM(view.y,view.m);updatePrivacyView();};
+$('privacyNext').onclick=()=>{view=nextYM(view.y,view.m);updatePrivacyView();};
+$('privacyLock').onclick=async()=>{
+  const error=$('privacyError');
+  error.hidden=true;
+  try{await lockCore();}
+  catch{
+    error.textContent='Vergrendelen is niet gelukt. Probeer het opnieuw.';
+    error.hidden=false;
+  }
+};
+document.addEventListener('click',event=>{
+  if(!amountsHidden()||event.target.closest('#privacyToolbar,#privacyStatus,#coreGate,.tabs,#sideTog')) return;
+  event.preventDefault(); event.stopImmediatePropagation();
+},true);
+document.addEventListener('submit',event=>{
+  if(!amountsHidden()||event.target.closest('#coreGate')) return;
+  event.preventDefault(); event.stopImmediatePropagation();
+},true);
 function toTop(){ if(window.scrollY>0) window.scrollTo({top:0}); }
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('.tab'); if(!b) return;
   const same=b.dataset.tab===ui.tab; showTab(b.dataset.tab);
@@ -2723,6 +2766,10 @@ document.addEventListener('keydown',e=>{
   if(t&&t.id==='l-q'&&e.key==='Escape'){t.value=''; lq=''; renderLasten(shown()); t.blur(); return;}
   if(t&&(t.isContentEditable||/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName))) return;
   const k=e.key;
+  if(amountsHidden()){
+    if(/^[1-5]$/.test(k)){showTab(TABS[+k-1]);toTop();}
+    return;
+  }
   if(k==='n'||k==='N'){e.preventDefault(); openForm(null);}
   else if(k==='/'){e.preventDefault(); showTab('lasten'); $('l-q').focus();}
   else if(k==='ArrowLeft'&&ui.tab==='maand'){e.preventDefault(); $('prev').click();}
@@ -3238,6 +3285,7 @@ function exportRows(y){
    Een geïnstalleerde app op het beginscherm gaat slecht om met gewone downloads. */
 const SHARE_FIRST=()=>window.matchMedia('(pointer:coarse)').matches;
 async function deliver(name,blob,what){
+  if(amountsHidden()) return;
   try{
     const file=new File([blob],name,{type:blob.type});
     if(SHARE_FIRST()&&navigator.canShare&&navigator.share&&navigator.canShare({files:[file]})){

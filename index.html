@@ -41,6 +41,20 @@
  </div>
  <main class="main">
   <div class="phead"><h1 id="pTitle">Overzicht</h1></div>
+  <div id="privacyToolbar">
+    <button class="btn small" id="privacyToggle" type="button" aria-controls="privacyStatus">Bedragen verbergen</button>
+  </div>
+  <section class="card" id="privacyStatus" aria-labelledby="privacyTitle" hidden>
+    <h2 id="privacyTitle">Bedragen verborgen</h2>
+    <p id="privacySummary" role="status"></p>
+    <div class="btns" id="privacyMonthNav" hidden>
+      <button class="btn small" id="privacyPrev" type="button">Vorige maand</button>
+      <button class="btn small" id="privacyNext" type="button">Volgende maand</button>
+    </div>
+    <p class="note">Maak bedragen zichtbaar om details te openen, te bewerken of te exporteren.</p>
+    <button class="btn small" id="privacyLock" type="button" hidden>Vergrendelen</button>
+    <p class="err" id="privacyError" role="alert" hidden></p>
+  </section>
   <div class="need-upd" id="needUpd" role="alert" hidden></div>
   <div id="conflictReview" class="conflict-review" role="region" aria-label="Gegevens die beoordeling nodig hebben" hidden></div>
   <div id="cr06Fixture" class="conflict-review" aria-label="CR06 acceptatietest" hidden></div>

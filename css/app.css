@@ -727,3 +727,11 @@ details summary{cursor:pointer;font-weight:600;color:var(--accent);padding:4px 0
   .ov-next .mrow .amt-btn{margin-left:-4px;margin-right:0}
   .ov-next .mrow .amts .spacer{display:none}
 }
+
+#privacyToolbar{display:flex;justify-content:flex-end;margin-bottom:12px}
+#privacyToggle{min-height:44px}
+#privacyStatus h2,#privacyStatus p{margin:0}
+#privacyLock{justify-self:start}
+:root[data-private-amounts] .main > :not(.phead,#privacyToolbar,#privacyStatus),
+:root[data-private-amounts] :is(#addBtn,#verBtn,#syncPill),
+:root[data-private-amounts] body > :not(.wrap,#coreGate){display:none!important}
