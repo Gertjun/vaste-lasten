@@ -63,3 +63,6 @@ Stand op 20 november 2026 (3.8.5): 27 tests geslaagd, 1051 keer OK, 3 bekende pr
 - Bij elke push en pull request start **Actions › Tests**. Bij de commit verschijnt een groen vinkje of een rood kruisje.
 - Bij een rood kruisje in de UI-tests staat onder de run bij **Artifacts** het `ui-testrapport` met de uitvoer en schermafbeeldingen.
 - De tests hebben geen invloed op de app zelf; GitHub Pages publiceert de bestanden in de hoofdmap.
+
+### Cache-isolatie (WP9.2)
+`tests/cache-isolation.test.mjs` oefent de echte serviceworker-handler met synthetische CacheStorage, inclusief activatie, scope, netwerkfout en cache-schrijffout. `tests/ui/test_cache_isolation.py` controleert dezelfde origin met een tweede app-cache in echte Chromium, echte serviceworker-installatie/activering en offline navigatie. Geen echte kluis, geen GitHub-API. Releaseversie blijft gelijk op de ontwikkelbranch tot afzonderlijk akkoord.

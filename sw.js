@@ -44,18 +44,44 @@ const PRECACHE=[
   "./js/vendor/jsQR.js"
 ];
 const ASSETS=PRECACHE;
+const SCOPE=new URL(self.registration.scope);
+const SHELL=new URL('./index.html',SCOPE).href;
+// CacheStorage is origin-breed, niet serviceworker-scopegebonden.
+// Ruim alleen aantoonbaar eigen oude releasecaches op; geen generieke delete.
+const ownReleaseCache=k=>/^vaste-lasten-\d+\.\d+\.\d+(?:-core-v\d+\.\d+\.\d+)?$/.test(k);
+const staticOrigins=new Set(['https://cdnjs.cloudflare.com','https://fonts.googleapis.com','https://fonts.gstatic.com']);
+async function readOwn(request){
+  try{return await (await caches.open(CACHE)).match(request)}catch(e){return undefined}
+}
+async function remember(request,response){
+  try{await (await caches.open(CACHE)).put(request,response.clone())}catch(e){/* netwerkantwoord blijft bruikbaar */}
+}
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()));});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
+self.addEventListener('activate',e=>{
+  e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>ownReleaseCache(k)&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));
+});
 self.addEventListener('fetch',e=>{
   if(e.request.method!=='GET')return;
-  const u=new URL(e.request.url);
+  const u=new URL(e.request.url),sameOrigin=u.origin===SCOPE.origin;
   if(u.hostname==='api.github.com'||u.pathname.endsWith('/version.json'))return;
+  if(sameOrigin&&!u.href.startsWith(SCOPE.href))return;
+  if(!sameOrigin&&!staticOrigins.has(u.origin))return;
   if(e.request.mode==='navigate'){
-    e.respondWith(fetch(e.request).then(r=>{const c=r.clone();caches.open(CACHE).then(x=>x.put('./index.html',c));return r;}).catch(()=>caches.match('./index.html')));
+    if(!sameOrigin)return;
+    e.respondWith((async()=>{
+      try{
+        const r=await fetch(e.request);
+        // Geen foutpagina of een andere HTML-route over de werkende app-shell.
+        if(r.ok&&(u.pathname===SCOPE.pathname||u.pathname===new URL(SHELL).pathname))await remember(SHELL,r);
+        return r;
+      }catch(error){const hit=await readOwn(SHELL);if(hit)return hit;throw error}
+    })());
     return;
   }
-  e.respondWith(caches.match(e.request).then(hit=>hit||fetch(e.request).then(r=>{
-    if(r.ok||r.type==='opaque'){const c=r.clone();caches.open(CACHE).then(x=>x.put(e.request,c));}
+  e.respondWith((async()=>{
+    const hit=await readOwn(e.request);if(hit)return hit;
+    const r=await fetch(e.request);
+    if(r.ok||r.type==='opaque')await remember(e.request,r);
     return r;
-  }).catch(()=>hit)));
+  })());
 });

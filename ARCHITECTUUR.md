@@ -25,7 +25,7 @@ Sinds 3.0.0 regelt de gedeelde kern **PWA-Core** (`js/core/`) kluis, versleuteli
 | `js/conflict-review.js`, `js/cr06-fixture.js` | Conflictadministratie en synthetische testconflicten (CR-scenario's). |
 | `js/vendor/` | QR-code maken en lezen (met licenties). |
 | `css/base.css` | Gedeelde basis-CSS uit PWA-Core. |
-| `sw.js` | Service worker. `CACHE='vaste-lasten-<versie>-core-v<core>'`. Navigatie network-first, de rest cache-first; `api.github.com` en `version.json` nooit uit de cache. `PRECACHE` moet alle Core-bestanden bevatten (controle: `node tools/precache.mjs`). |
+| `sw.js` | Service worker. `CACHE='vaste-lasten-<versie>-core-v<core>'`. Navigatie network-first, de rest cache-first in uitsluitend de eigen cache; `api.github.com` en `version.json` nooit uit de cache. Activering verwijdert alleen oude bekende Vaste Lasten-releasecaches. Andere apps op dezelfde origin, onbekende namen en requests naar zustermappen blijven ongemoeid. Een foutpagina of andere HTML-route vervangt nooit de offline app-shell. `PRECACHE` moet alle Core-bestanden bevatten (controle: `node tools/precache.mjs`). |
 | `version.json` | `{"version":"x.y.z"}`; de app toont "Update beschikbaar" als die afwijkt. |
 | `manifest.webmanifest`, `icon-*.png`, `apple-touch-icon.png` | Installatie op het beginscherm. |
 | `prf-test.html` | Losse hersteltest voor passkeys met PRF. |
