@@ -229,6 +229,19 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(SimpleHTTPRequestHandler, dir
                 csv_text = exported.read()
             assert 'Fictieve scenario-uitgave' not in csv_text and 'Privé proefdraaien' not in csv_text
             print('OK persoonlijk scenario behouden bij herstel, geweerd uit gezamenlijke kluis en CSV')
+            xlsx = page.locator('#x-xlsx')
+            xlsx.click()
+            expect(page.locator('#toast')).to_contain_text('Het Excel-bestand kon niet worden gemaakt')
+            expect(xlsx).to_be_enabled()
+            context.set_offline(True)
+            xlsx.click()
+            expect(page.locator('#toast')).to_contain_text('Voor de eerste export is internet nodig.')
+            expect(xlsx).to_be_enabled()
+            with page.expect_download() as downloaded:
+                page.locator('#x-csv').click()
+            with open(downloaded.value.path(), encoding='utf-8-sig') as exported:
+                assert exported.read() == csv_text
+            print('OK Excel-foutmelding online en offline, CSV blijft offline beschikbaar')
             assert not errors, errors
             context.close()
     finally:

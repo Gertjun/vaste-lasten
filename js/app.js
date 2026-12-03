@@ -900,7 +900,6 @@ function renderOverview(items){
   const T=today(), mName=MONTHS[T.m];
   const list=monthList(items,T.y,T.m), open=list.filter(i=>!i.paid);
   const total=sumAmt(list), paid=total-sumAmt(open);
-  let h='';
   /* deze maand */
   const hMonth='<div class="card ov-month"><h3>Deze maand <span class="note" style="text-transform:capitalize">'+mName+' '+T.y+'</span></h3>'+
     (list.length
@@ -912,7 +911,7 @@ function renderOverview(items){
   /* eerstvolgende afschrijvingen */
   const D=dueLists(items), late=D.late.slice(0,5), nxt=D.soon.slice(0,5), nRow=i=>rowHtml(i,i._y,i._m);
   const lateMore=D.late.length-late.length, curShown=nxt.filter(i=>i._m===T.m).length;
-  h+='<div class="card ov-next"><h3>Afschrijvingen</h3>'+
+  const hNext='<div class="card ov-next"><h3>Afschrijvingen</h3>'+
     (late.length?'<h4 class="subh late"><span>Datum voorbij</span><span class="num">'+D.late.length+' · '+fmt(sumAmt(D.late))+'</span></h4>'+
        '<div class="list mlist">'+late.map(nRow).join('')+'</div>'+
        (lateMore>0?'<button class="link" data-goto="maand">Nog '+lateMore+' meer in Maand →</button>':''):'')+
@@ -1087,7 +1086,9 @@ function renderOverview(items){
   const alerts=items.map(i=>({i,s:contractStatus(i)})).filter(x=>x.s&&(x.s.level==='warn'||x.s.level==='info'));
   const hAlert=alerts.length?'<div class="card ov-alert"><h3>Contracten <span class="note">'+alerts.length+(alerts.length===1?' vraagt':' vragen')+' aandacht</span></h3><ul class="alerts">'+
     alerts.map(x=>'<li class="'+x.s.level+'"><button class="info" data-edit="'+esc(x.i.id)+'"><span class="name">'+esc(x.i.name)+'</span><span class="note">'+esc(x.s.text)+'</span></button></li>').join('')+'</ul></div>':'';
-  el.innerHTML='<div class="ov"><div class="ov-left">'+hAlert+hPay+hMonth+hInleg+hSettle+'</div>'+h+'</div>';
+  const support=hInleg+hSettle;
+  el.innerHTML='<div class="ov"><div class="ov-left">'+hAlert+hPay+hMonth+'</div>'+hNext+
+    (support?'<div class="ov-support">'+support+'</div>':'')+'</div>';
   if(!ins.contains(document.activeElement)) ins.innerHTML='<div class="ins">'+hIncome+hi+'</div>';
 }
 
