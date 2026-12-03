@@ -126,10 +126,27 @@ try:
             expect(page.locator('#verBtn')).to_have_attribute('data-update','1')
             page.locator('#verBtn').click()
             expect(page.locator('#core-u-e')).to_be_visible(timeout=30000)
-            expect(page.locator('#verBtn')).to_have_text('v3.10.2',timeout=30000)
+            # De gepubliceerde 3.10.1 applyUpdate wacht op reg.update(),
+            # niet op activatie. #911: eerste reload toont weer 3.10.1.
+            # Wacht op daadwerkelijke nieuwe cache/activatie voordat één
+            # extra normale gebruikersactie wordt toegestaan.
             page.wait_for_function("""async ({old,current,sibling})=>{
               const keys=await caches.keys();return !keys.includes(old)&&keys.includes(current)&&keys.includes(sibling);
             }""",arg={'old':old_cache,'current':new_cache,'sibling':sibling},timeout=30000)
+            page.wait_for_function("""async()=>{const r=await navigator.serviceWorker.getRegistration();
+              return !!(r?.active?.state==='activated' && navigator.serviceWorker.controller && !r.installing && !r.waiting)}""",timeout=30000)
+            if page.locator('#verBtn').inner_text().strip() != 'v3.10.2':
+                expect(page.locator('#verBtn')).to_have_attribute('data-update','1')
+                # Oude versielabel is inert op het lockscherm. Eerst via
+                # bestaande wachtwoorden openen en vóór herladen vergelijken.
+                unlock(page)
+                assert records(backup_data(page)) == before
+                page.locator('#verBtn').click()
+                expect(page.locator('#core-u-e')).to_be_visible(timeout=30000)
+                print('WP9.4 Vaste Lasten: tweede normale updateklik nodig na activering',flush=True)
+            else:
+                print('WP9.4 Vaste Lasten: eerste updateklik voldoende',flush=True)
+            expect(page.locator('#verBtn')).to_have_text('v3.10.2',timeout=30000)
             assert page.evaluate("""async name=>(await (await caches.open(name)).match('/sibling/index.html')).text()""",sibling)=='sibling-marker'
             unlock(page)
             assert records(backup_data(page)) == before
