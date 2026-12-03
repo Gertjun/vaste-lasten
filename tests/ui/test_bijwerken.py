@@ -22,7 +22,7 @@ def handler(route):
     route.fulfill(status=404,json={})
 SAMEN='fiets regen koffie lantaarn'
 import re
-NEEDS=re.search(r"DATA_NEEDS='([^']+)'",open(_vl.APP+'/index.html',encoding='utf-8').read()).group(1)   # was 2.20.0
+NEEDS=re.search(r"DATA_NEEDS='([^']+)'",open(_vl.APP+'/js/app.js',encoding='utf-8').read()).group(1)   # was 2.20.0
 CRYPT='''async([env,pass,patch])=>{const te=new TextEncoder(),td=new TextDecoder(),e=JSON.parse(env);
   const ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)), b64=a=>btoa(String.fromCharCode(...a));
   const base=await crypto.subtle.importKey('raw',te.encode(pass),'PBKDF2',false,['deriveKey']);
@@ -35,6 +35,7 @@ CRYPT='''async([env,pass,patch])=>{const te=new TextEncoder(),td=new TextDecoder
 with sync_playwright() as p:
     br=p.chromium.launch()
     ctx=br.new_context(viewport={'width':393,'height':852},is_mobile=True,has_touch=True,service_workers='block')
+    _vl.seed_legacy_user_records(ctx)
     ctx.route('https://api.github.com/**',handler); ctx.route('https://fonts.googleapis.com/**',lambda r:r.fulfill(status=200,body=''))
     pg=ctx.new_page(); errs=[]; pg.on('pageerror',lambda e:errs.append(str(e))); pg.clock.set_fixed_time('2026-10-30T10:00:00'); pg.goto('http://localhost:8783/')
     pg.click('#t-instellingen'); pg.fill('#s-owner','geert'); pg.fill('#s-token','tok'); pg.click('#s-next1'); pg.wait_for_selector('#n-me',timeout=10000)
@@ -50,7 +51,7 @@ with sync_playwright() as p:
     pg.evaluate("document.dispatchEvent(new Event('visibilitychange'))"); pg.wait_for_timeout(2500)
     ok(pg.is_visible('#needUpd') and '9.0.0' in pg.inner_text('#needUpd'),'melding Werk de app bij met de versie')
     ok('Bijwerken nodig' in (pg.get_attribute('#syncPill','aria-label') or ''),'status Bijwerken nodig')
-    pg.click('#t-maand'); pg.click('#v-maand [data-toggle="vbe0"]'); pg.wait_for_timeout(300)
+    pg.click('#t-maand'); pg.click('#v-maand [data-toggle="fixture-e0"]'); pg.wait_for_timeout(300)
     ok(pg.locator('#v-maand .row.paid').count()==0 and 'Werk de app eerst bij' in pg.inner_text('#toast'),'afvinken geblokkeerd met uitleg')
     pg.click('#t-lasten'); pg.click('#addBtn2'); ok(pg.is_hidden('#scrim'),'nieuwe last opent niet')
     pg.click('#t-instellingen'); v0=pg.input_value('#m-split'); pg.fill('#m-split','70'); pg.click('#m-save'); pg.wait_for_timeout(300)
@@ -64,7 +65,7 @@ with sync_playwright() as p:
     env=pg.evaluate(CRYPT,[FILES['samen.json'][0].decode(),SAMEN,{'minApp':NEEDS}]); FILES['samen.json']=(env.encode(),'nieuw2')
     pg.evaluate("document.dispatchEvent(new Event('visibilitychange'))"); pg.wait_for_timeout(2500)
     ok(pg.is_hidden('#needUpd'),'melding verdwijnt als de gegevens weer passen')
-    pg.click('#t-maand'); pg.click('#v-maand [data-toggle="vbe0"]'); ok(pg.locator('#v-maand .row.paid').count()==1,'afvinken werkt weer')
+    pg.click('#t-maand'); pg.click('#v-maand [data-toggle="fixture-e0"]'); ok(pg.locator('#v-maand .row.paid').count()==1,'afvinken werkt weer')
     # koppelen op een nieuw apparaat met te nieuwe gegevens
     env=pg.evaluate(CRYPT,[FILES['samen.json'][0].decode(),SAMEN,{'minApp':'9.0.0'}]); FILES['samen.json']=(env.encode(),'nieuw3')
     c2=br.new_context(viewport={'width':393,'height':852},is_mobile=True,has_touch=True,service_workers='block'); c2.route('https://api.github.com/**',handler)

@@ -24,6 +24,7 @@ def handler(route):
 with sync_playwright() as p:
     br=p.chromium.launch()
     ctx=br.new_context(viewport={'width':393,'height':852},is_mobile=True,has_touch=True,service_workers='block')
+    _vl.seed_legacy_user_records(ctx)
     ctx.route('https://api.github.com/**',handler); ctx.route('https://fonts.googleapis.com/**',lambda r:r.fulfill(status=200,body=''))
     pg=ctx.new_page(); errs=[]; pg.on('pageerror',lambda e:errs.append(str(e))); pg.goto('http://localhost:8779/')
     pg.click('#t-instellingen'); pg.fill('#s-owner','geert'); pg.fill('#s-token','tok'); pg.click('#s-next1'); pg.wait_for_selector('#n-me',timeout=10000)
@@ -33,7 +34,7 @@ with sync_playwright() as p:
     n0=len(PUTS)
     # vijf wijzigingen snel achter elkaar
     pg.click('#t-maand')
-    for id in ['vbs0','vbs1','vbe0','vbe1','vbs2']: pg.click(f'#v-maand [data-toggle="{id}"]')
+    for id in ['fixture-s0','fixture-s1','fixture-e0','fixture-e1','fixture-s2']: pg.click(f'#v-maand [data-toggle="{id}"]')
     pg.wait_for_timeout(2500)
     ok(len(PUTS)==n0,f'na 2,5 seconde nog niets naar GitHub ({len(PUTS)-n0} commits)')
     ok('Wacht' in (pg.get_attribute('#syncPill','aria-label') or ''),'status: wacht op synchroniseren')
@@ -42,7 +43,7 @@ with sync_playwright() as p:
     ok('Gesynchroniseerd' in (pg.get_attribute('#syncPill','aria-label') or ''),'status: gesynchroniseerd')
     # app verlaten: direct synchroniseren
     n1=len(PUTS)
-    pg.click('#v-maand [data-toggle="vbe2"]'); pg.wait_for_timeout(500); ok(len(PUTS)==n1,'wijziging wacht')
+    pg.click('#v-maand [data-toggle="fixture-e2"]'); pg.wait_for_timeout(500); ok(len(PUTS)==n1,'wijziging wacht')
     pg.evaluate("Object.defineProperty(document,'visibilityState',{value:'hidden',configurable:true});document.dispatchEvent(new Event('visibilitychange'))")
     pg.wait_for_timeout(2500)
     ok(PUTS[n1:]==['eigen-p1.json'],f'app naar de achtergrond: direct gesynchroniseerd ({PUTS[n1:]})')

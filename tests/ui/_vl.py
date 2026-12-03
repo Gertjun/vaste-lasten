@@ -49,6 +49,28 @@ GATE_SCRIPT = r"""
 })();
 """
 
+def seed_legacy_user_records(ctx):
+    """Echte synthetische gebruikerslasten; geen voorbeelddata of productiegegevens.
+
+    Alleen een lege testcontext initialiseren. Tweede tabblad/reload mag de
+    bestaande opslag nooit opnieuw vullen of wijzigingen terugzetten.
+    De IDs zijn bewust vast en verschillen van de ingebouwde vbs/vbe-demo.
+    """
+    import json
+    def store(prefix, entries):
+        return {'items': [
+            {'id': prefix + str(i), 'name': name, 'amount': amount,
+             'cat': 'overig', 'freq': 'm', 'day': i+1, 'month': 1,
+             'note': '', 'example': False, 'u': 1700000000000+i, 'split': None}
+            for i, (name, amount) in enumerate(entries)
+        ], 'del': {}, 'paid': {}, 'meta': None}
+    state = {
+        'samen': store('fixture-s', [(f'Synthetische gezamenlijke last {i}', 100+i) for i in range(7)]),
+        'eigen': store('fixture-e', [(f'Synthetische eigen last {i}', 20+i) for i in range(5)])
+    }
+    ctx.add_init_script("if (!localStorage.getItem('vastelasten.v2')) localStorage.setItem('vastelasten.v2', " + json.dumps(json.dumps(state)) + ");")
+
+
 _orig_new_context = Browser.new_context
 
 
