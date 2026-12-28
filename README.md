@@ -18,7 +18,14 @@ Werkafspraken voor Claude: [`CLAUDE.md`](CLAUDE.md). Testen: [`tests/README.md`]
 
 ## Stand
 
-Bijgewerkt: 3 december 2026 · gepubliceerd 3.10.1/Core 1.4.0; ontwikkelkandidaat 3.10.2/Core 1.6.0 in [PR #50](https://github.com/Gertjun/vaste-lasten/pull/50). Technisch gevalideerde broncommit `6d3c4078e6ddca34d53f4c6e239683d8b43b0bb0`: [CI #915](https://github.com/Gertjun/vaste-lasten/actions/runs/47203375358) groen (169/169 Node, 1132 UI OK, nul fouten/bekende uitzonderingen, echte upgrade, offline XLSX-export en 40 vergelijkende samples). [Portfolio-compatibiliteit #3](https://github.com/Gertjun/PWA-Core/actions/runs/47211374216) geslaagd op dezelfde broncommit. Schema 2–4 per domein; oude schema-2-clients blijven bruikbaar voor niet-opgewaardeerde kluizen en stoppen vóór remote schrijven bij schema 3/4. D4: bij blijvende Update beschikbaar na de eerste klik normaal ontgrendelen, gegevens controleren en opnieuw klikken; geen cache of kluis wissen. SheetJS 0.20.3 lokaal, eerste Excel-export ook offline na installatie. D1/D4 blijven van kracht. Fysieke praktijkcontrole na publicatie; geen merge, formele kandidaatacceptatie of publicatie. Zie [fasebewijs](docs/PWA-PILOT-FASE-4.md).
+Bijgewerkt: 28 december 2026 · gepubliceerd 3.10.2/Core v1.6.0; kandidaat 3.10.3/Core v1.6.1, niet gemerged of gepubliceerd.
+
+- **Wat verandert in 3.10.3:** alleen het herstel van gegevensverlies bij een wachtwoordwijziging tijdens een lopende of mislukte opslag. Geen wijziging van kluisformaat, schema 2–4 of `DATA_NEEDS`.
+- **Getest (lokaal, synthetisch):** 173/173 Node, 1132 UI OK, 0 mislukt, echte browserupdate van 3.10.2 naar 3.10.3 met twee lokale kluizen en offline herstart. De vier nieuwe tests in `tests/password-change.test.mjs` mislukken op Core v1.6.0 en slagen op v1.6.1.
+- **Niet getest:** iPhone, iPad en Windows in de praktijk (ROADMAP W49).
+- **Tot 3.10.3 op al je apparaten staat:** wijzig een wachtwoord alleen online en houd de app open tot de synchronisatie is geslaagd.
+- **Bijwerken (D4):** blijft *Update beschikbaar* na de eerste klik staan, ontgrendel dan normaal, controleer je gegevens en klik nog één keer. Wis geen cache of kluis.
+- Bewijs voor 3.10.2: [fasebewijs](docs/PWA-PILOT-FASE-4.md) en [PR #50](https://github.com/Gertjun/vaste-lasten/pull/50).
 
 - Twee afzonderlijke QR- of tekstcodes voor de gezamenlijke en actieve persoonlijke kluis; geen PIN of wachtwoord bij overdracht. De codes geven volledige toegang en mogen niet gedeeld worden.
 - Bestaande kluizen, paden en wachtwoorden blijven behouden. Handmatige koppeling blijft mogelijk. Automatische en fysieke acceptatie nog vereist.
