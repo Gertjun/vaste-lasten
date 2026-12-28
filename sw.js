@@ -57,7 +57,8 @@ async function readOwn(request){
 async function remember(request,response){
   try{await (await caches.open(CACHE)).put(request,response.clone())}catch(e){/* netwerkantwoord blijft bruikbaar */}
 }
-self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()));});
+// cache:'reload' = altijd vers van de server; GitHub Pages laat de browser bestanden 10 minuten bewaren.
+self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{
   e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>ownReleaseCache(k)&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));
 });

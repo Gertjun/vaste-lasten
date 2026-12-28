@@ -20,8 +20,8 @@ Werkafspraken voor Claude: [`CLAUDE.md`](CLAUDE.md). Testen: [`tests/README.md`]
 
 Bijgewerkt: 28 december 2026 · gepubliceerd 3.10.2/Core v1.6.0; kandidaat 3.10.3/Core v1.6.1, niet gemerged of gepubliceerd.
 
-- **Wat verandert in 3.10.3:** alleen het herstel van gegevensverlies bij een wachtwoordwijziging tijdens een lopende of mislukte opslag. Geen wijziging van kluisformaat, schema 2–4 of `DATA_NEEDS`.
-- **Getest (lokaal, synthetisch):** 173/173 Node, 1132 UI OK, 0 mislukt, echte browserupdate van 3.10.2 naar 3.10.3 met twee lokale kluizen en offline herstart. De vier nieuwe tests in `tests/password-change.test.mjs` mislukken op Core v1.6.0 en slagen op v1.6.1.
+- **Wat verandert in 3.10.3:** herstel van gegevensverlies bij een wachtwoordwijziging tijdens een lopende of mislukte opslag, en een update haalt alle bestanden vers op. Geen wijziging van kluisformaat, schema 2–4 of `DATA_NEEDS`.
+- **Getest (lokaal, synthetisch):** 174/174 Node, 1134 UI OK, 0 mislukt, echte browserupdate van 3.10.2 naar 3.10.3 met twee lokale kluizen en offline herstart. De vier nieuwe tests in `tests/password-change.test.mjs` mislukken op Core v1.6.0 en slagen op v1.6.1.
 - **Niet getest:** iPhone, iPad en Windows in de praktijk (ROADMAP W49).
 - **Tot 3.10.3 op al je apparaten staat:** wijzig een wachtwoord alleen online en houd de app open tot de synchronisatie is geslaagd.
 - **Bijwerken (D4):** blijft *Update beschikbaar* na de eerste klik staan, ontgrendel dan normaal, controleer je gegevens en klik nog één keer. Wis geen cache of kluis.

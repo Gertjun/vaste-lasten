@@ -6,6 +6,7 @@
 ## 3.10.3 — kandidaat (niet gepubliceerd)
 
 - Hersteld: je wachtwoord wijzigen terwijl er nog een wijziging werd opgeslagen, kon die wijziging verloren laten gaan. De app bewaart nu altijd de nieuwste gegevens, in de gezamenlijke en in de persoonlijke kluis.
+- Hersteld: bij het bijwerken haalt de app alle bestanden vers op. Voorheen kon een apparaat het nieuwe versienummer tonen en toch een oud bestand bewaren, als het dat minder dan 10 minuten eerder had opgehaald.
 - PWA-Core v1.6.1 (was v1.6.0), de onderhoudsuitgave met alleen deze reparatie. Kluisformaat, gegevensschema en `DATA_NEEDS` blijven gelijk; een apparaat dat nog 3.10.2 heeft, kan gewoon blijven synchroniseren. Vergrendelen of een back-up terugzetten tijdens een wachtwoordwijziging breekt die wijziging nu af met een melding.
 
 ## 3.10.2 — ontwikkelkandidaat
