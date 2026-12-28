@@ -1,7 +1,8 @@
-"""WP4.18/WP9.4: echte 3.10.1→3.10.2 browserupdate, twee lokale kluizen."""
+"""WP4.18/WP9.4: echte browserupdate van de baseline naar deze versie, twee lokale kluizen."""
 import argparse
 import json
 import base64
+import re
 from pathlib import Path
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from threading import Thread
@@ -37,8 +38,12 @@ server = ThreadingHTTPServer(('127.0.0.1', 0), Handler)
 Thread(target=server.serve_forever, daemon=True).start()
 origin = f'http://127.0.0.1:{server.server_port}'
 url = origin + '/vaste-lasten/'
-old_cache = 'vaste-lasten-3.10.1-core-v1.4.0'
-new_cache = 'vaste-lasten-3.10.2-core-v1.6.0'
+def release(folder):
+    cache = re.search(r"const CACHE='([^']+)'", (folder / 'sw.js').read_text(encoding='utf-8')).group(1)
+    return cache, 'v' + json.loads((folder / 'version.json').read_text(encoding='utf-8'))['version']
+old_cache, old_version = release(root)
+new_cache, new_version = release(candidate)
+assert old_cache != new_cache and old_version != new_version, 'Baseline en kandidaat zijn dezelfde versie'
 sibling = 'shell:/sibling/:1.0.0'
 shared_pw = 'synthetic shared password 123'
 personal_pw = 'synthetic personal password 456'
@@ -101,7 +106,7 @@ try:
             page.wait_for_function("""async()=>{const r=await navigator.serviceWorker.getRegistration();
               return !!(r?.active?.state==='activated' && navigator.serviceWorker.controller && !r.installing && !r.waiting)}""",timeout=30000)
             page.goto(url)
-            expect(page.locator('#verBtn')).to_have_text('v3.10.1')
+            expect(page.locator('#verBtn')).to_have_text(old_version)
             page.locator('#core-empty-name').fill('Synthetische upgrade')
             page.locator('#core-empty-storage').select_option('local')
             page.locator('#core-empty-s').fill(shared_pw)
@@ -127,8 +132,8 @@ try:
             expect(page.locator('#verBtn')).to_have_attribute('data-update','1')
             page.locator('#verBtn').click()
             expect(page.locator('#core-u-e')).to_be_visible(timeout=30000)
-            # De gepubliceerde 3.10.1 applyUpdate wacht op reg.update(),
-            # niet op activatie. #911: eerste reload toont weer 3.10.1.
+            # De oude applyUpdate wacht op reg.update(),
+            # niet op activatie. #911: eerste reload toont weer de oude versie.
             # Wacht op daadwerkelijke nieuwe cache/activatie voordat één
             # extra normale gebruikersactie wordt toegestaan.
             page.wait_for_function("""async ({old,current,sibling})=>{
@@ -136,7 +141,7 @@ try:
             }""",arg={'old':old_cache,'current':new_cache,'sibling':sibling},timeout=30000)
             page.wait_for_function("""async()=>{const r=await navigator.serviceWorker.getRegistration();
               return !!(r?.active?.state==='activated' && navigator.serviceWorker.controller && !r.installing && !r.waiting)}""",timeout=30000)
-            if page.locator('#verBtn').inner_text().strip() != 'v3.10.2':
+            if page.locator('#verBtn').inner_text().strip() != new_version:
                 expect(page.locator('#verBtn')).to_have_attribute('data-update','1')
                 # Oude versielabel is inert op het lockscherm. Eerst via
                 # bestaande wachtwoorden openen en vóór herladen vergelijken.
@@ -147,14 +152,14 @@ try:
                 print('WP9.4 Vaste Lasten: tweede normale updateklik nodig na activering',flush=True)
             else:
                 print('WP9.4 Vaste Lasten: eerste updateklik voldoende',flush=True)
-            expect(page.locator('#verBtn')).to_have_text('v3.10.2',timeout=30000)
+            expect(page.locator('#verBtn')).to_have_text(new_version,timeout=30000)
             assert page.evaluate("""async name=>(await (await caches.open(name)).match('/sibling/index.html')).text()""",sibling)=='sibling-marker'
             unlock(page)
             assert records(backup_data(page)) == before
             lock(page)
             ctx.set_offline(True)
             page.reload(wait_until='load')
-            expect(page.locator('#verBtn')).to_have_text('v3.10.2')
+            expect(page.locator('#verBtn')).to_have_text(new_version)
             unlock(page)
             assert records(backup_data(page)) == before
             # First-ever Excel export is offline, after a real worker upgrade.

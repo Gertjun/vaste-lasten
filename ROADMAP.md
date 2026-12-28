@@ -3,9 +3,9 @@
 > **Dit bestand (toekomst):** alles wat nog moet of kan gebeuren: wensen, praktijktests en open punten. Het is de enige takenlijst.
 > **Niet hier:** wat al gebouwd is → [`CHANGELOG.md`](CHANGELOG.md); waarom → [`DECISIONS.md`](DECISIONS.md); de stand van nu → [`README.md`](README.md); hoe het in elkaar zit → [`ARCHITECTUUR.md`](ARCHITECTUUR.md).
 
-Bijgewerkt: 3 december 2026 · gepubliceerd 3.10.1 · kandidaat 3.10.2 (niet gepubliceerd)
+Bijgewerkt: 28 december 2026 · gepubliceerd 3.10.2 · kandidaat 3.10.3 (niet gepubliceerd)
 
-Elk punt houdt zijn W-nummer, ook in de app. Is een punt gebouwd, dan haal je het hier weg (`tools/release.py --wens W5` of `tools/wish.py W5`) en zet je het nummer in de changelog achter de versie. Tot 20 november 2026 heetten de nummers `#1`, `#3` enzovoort; het getal is gelijk gebleven. Volgende vrije nummer: W49.
+Elk punt houdt zijn W-nummer, ook in de app. Is een punt gebouwd, dan haal je het hier weg (`tools/release.py --wens W5` of `tools/wish.py W5`) en zet je het nummer in de changelog achter de versie. Tot 20 november 2026 heetten de nummers `#1`, `#3` enzovoort; het getal is gelijk gebleven. Volgende vrije nummer: W50.
 
 ## Eerst
 - W42 **Wishlist in de app op orde** (klein) — Bij de volgende versie: het commentaar bij `WISHLIST` in `index.html` naar `ROADMAP.md` laten verwijzen (doet `tools/release.py` vanzelf) en de nummers in de app als W-nummers tonen (nu `#1`). `CHANGELOG.md` is op 20 november op volgorde gezet en aangevuld met 3.8.5.
@@ -18,6 +18,7 @@ Elk punt houdt zijn W-nummer, ook in de app. Is een punt gebouwd, dan haal je he
   6. **Release:** precache bijwerken, tests uitvoeren, versie verhogen en apparaten bijwerken.
 
 ## Testen
+- W49 **Praktijktest wachtwoord wijzigen (3.10.3)** (klein) — Op iPhone, iPad en Windows met een testadministratie, niet met de echte kluizen: een last wijzigen en direct daarna het wachtwoord wijzigen, app herstarten, met het nieuwe wachtwoord openen en controleren dat de last er is; daarna op een tweede apparaat openen. Ook: bijwerken vanaf 3.10.2 en offline herstarten.
 - W48 **Praktijktest Core 1.4.0** — twee QR-codes op iPhone/iPad en Windows; tekstfallback, verkeerde administratie, verval, hergebruik, mislukte tweede import, herstart en passkey.
 - W44 **Gelijktijdige tabbladen (oude synchronisatie)** — technische regressie op echte synthetische gebruikerslasten #910: 13/13, beide tabbladen behouden gegevens, geen herleving. Oorspronkelijke demo-ID-test vervallen; geen algemene Core-/native multi-tabacceptatie afleiden. Releaseafsluiting na toestemming.
 - W45 **Bundelen en versiebarrière (oude synchronisatie)** — demonstratielasten blijven bewust buiten merge; tests met echte synthetische gebruikerslasten en actuele DATA_NEEDS-bron #910: 8/8 en 13/13 groen, geen uitzonderingen. Releaseafsluiting na toestemming.

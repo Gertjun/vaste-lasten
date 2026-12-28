@@ -11,7 +11,7 @@ const previous='vaste-lasten-3.10.1-core-v1.5.0';
 const foreign='shell:https://example.test/Games-Backlog/:1.35.0';
 const response=(body,ok=true)=>({body,ok,type:'basic',clone(){return response(body,ok)}});
 function harness(){
-  const events={},deleted=[],requests=[],puts=[];
+  const events={},deleted=[],requests=[],puts=[],installed=[];
   const stores=new Map([[current,new Map([[shell,response('own shell')]])],
     [previous,new Map()],[foreign,new Map([[asset,response('foreign poisoned asset')],[shell,response('foreign shell')]])],
     ['vaste-lasten-unrecognised',new Map()],['crypto-portfolio-5.7.0-core1.5.0',new Map()]]);
@@ -25,16 +25,22 @@ function harness(){
       if(!stores.has(k))stores.set(k,new Map());
       return {match:async r=>stores.get(k).get(key(r)),put:async(r,v)=>{
         if(failWrite)throw Error('cache write failed');puts.push([k,key(r)]);stores.get(k).set(key(r),v)
-      },addAll:async()=>{}}
+      },addAll:async list=>{installed.push(...list)}}
     }
   };
-  vm.runInNewContext(source,{URL,Set,Promise,caches,fetch:async r=>{requests.push(r.url);return network(r)},
+  vm.runInNewContext(source,{URL,Set,Promise,caches,Request:class{constructor(url,init={}){this.url=new URL(url,scope).href;this.cache=init.cache||'default'}},fetch:async r=>{requests.push(r.url);return network(r)},
     self:{registration:{scope},clients:{claim:async()=>{claimed=true}},skipWaiting:async()=>{},
       addEventListener:(type,fn)=>{events[type]=fn}}});
-  return {stores,deleted,requests,puts,setNetwork:fn=>{network=fn},failWrite:()=>{failWrite=true},
+  return {stores,deleted,requests,puts,installed,
+    install:()=>{let p;events.install({waitUntil:x=>p=x});return p},setNetwork:fn=>{network=fn},failWrite:()=>{failWrite=true},
     activate:()=>{let p;events.activate({waitUntil:x=>p=x});return p.then(()=>claimed)},
     request:(url,mode='cors',method='GET')=>{let p;events.fetch({request:{url,mode,method},respondWith:x=>p=x});return p}};
 }
+test('installatie haalt elk precachebestand vers op, buiten de browsercache om',async()=>{
+  const h=harness();await h.install();
+  assert.ok(h.installed.some(r=>r.url===scope+'js/core/vault-factory.js'));
+  assert.deepEqual(h.installed.filter(r=>r.cache!=='reload'),[]);
+});
 test('WP9.2: activation deletes only known old Vaste Lasten release caches',async()=>{
   const h=harness();assert.equal(await h.activate(),true);assert.deepEqual(h.deleted,[previous]);
   for(const name of [current,foreign,'vaste-lasten-unrecognised','crypto-portfolio-5.7.0-core1.5.0'])assert.ok(h.stores.has(name),name);
