@@ -7,10 +7,10 @@ Eén persoon, euro’s als gehele centen voor geboekte bedragen, exacte decimale
 | Object | Velden en invarianten |
 |---|---|
 | Dienstverband | Begindatum vanaf 2019-01-01 voor deze historie, optionele eindgrens, omschrijving en fiscale context. Eerdere dienstbetrekking krijgt een expliciete beginstand. Geen stil extrapoleren |
-| Loonafspraak | Ingangsdatum, bruto maandloon voor de afgesproken uren, uren/week, reiskosten belast en onbelast, werknemerspensioen vóór of na heffing volgens bewijs, loonheffingskorting, fiscale profielversie, omschrijving. Geen twee actieve afspraken per ingangsdatum en dienstverband |
-| Loonstrook | Tijdvak, betaaldatum, belastbaar loon, bruto componenten, werknemerspensioen, ingehouden loonheffing, overige inhoudingen, vergoedingen, werkelijk netto en verwijzingen naar ontvangsten. Een loonstrook kan meerdere transacties dekken |
-| Ontvangst | Unieke betaling met datum, netto, bronreferentie en toewijzingen. Werkelijk inkomen telt elke ontvangst precies eenmaal. Splitsingen moeten optellen tot de ontvangst. Geen toekomstige datum |
-| Incidentele post | Vakantiegeld, dertiende maand, eindejaarsuitkering, bonus, winstuitkering, overwerk, ploegentoeslag, nabetaling of overige inkomsten. Ontvangstdatum, bruto, netto, gespecificeerde inhoudingen, toelichting, ontvangst-id en desgewenst eerdere verdienperiode. Pas na ontvangst vastleggen |
+| Loonafspraak | Ingangsdatum, bruto maandloon voor de afgesproken uren, uren/week, reiskosten belast en onbelast, werknemerspensioen vóór of na heffing volgens bewijs, loonheffingskorting, fiscale profielversie, omschrijving. Geen twee actieve afspraken per ingangsdatum en dienstverband. Behoud de exacte kalenderdag.|
+| Loonstrook | Tijdvak, betaaldatum, belastbaar loon, bruto componenten, werknemerspensioen, ingehouden loonheffing, overige inhoudingen, vergoedingen, werkelijk netto en verwijzingen naar ontvangsten. Een loonstrook kan meerdere transacties dekken en omgekeerd.|
+| Ontvangst | Unieke betaling met datum, netto, bronreferentie en toewijzingen. Werkelijk inkomen telt elke ontvangst precies eenmaal. Splitsingen plus open restant moeten optellen tot de ontvangst. Geen toekomstige datum |
+| Incidentele post | Vakantiegeld, dertiende maand, eindejaarsuitkering, bonus, winstuitkering, overwerk, ploegentoeslag, nabetaling of overige inkomsten. Ontvangstdatum, bruto, netto, gespecificeerde inhoudingen, toelichting, toewijzingen aan ontvangsten en desgewenst eerdere verdienperiode. Pas na ontvangst vastleggen |
 | Begrotingskeuze | Uniek per maand, handmatig of verwijzing naar berekening of ontvangstset, gekozen bedrag, inclusief/exclusief incidenteel, bronrevisie, bevestigingsmoment. Bewaar voorgaande keuzes |
 | Huishouden | Per geldigheidsinterval eigen bijdragebeleid, partner netto en bijdrage, verdelingsinstelling. Geen partnerloonstroken, pensioen of fiscale invoer |
 | Analyse en scenario | Periodepaar, maatstaf, rekenbasis, invoerwijzigingen en bronversies. Tijdelijk in geheugen, alleen op verzoek apart bewaren. Nooit een betalings- of begrotingsrecord |
@@ -31,7 +31,7 @@ Houd drie kolommen gescheiden. Berekend volgt de afspraak en het belastingpakket
 
 **Rekenvoorbeeld.** Eigen netto 3.000, partner 2.000, ieder 40% inleg geeft 1.200 en 800 en een eigen standaarddeel van 60% voor p1. Eigen privélast 300, gezamenlijke rekening 1.500 en persoonlijk voorgeschoten gezamenlijke post 100 zonder afwijkende split. Begrotingslast bij inleg = 1.200 + 300 + 60 = 1.560. Vrij 1.440 en lastendruk 52%. Rekeningoverschot 500 apart tonen. Zonder inleg en met dezelfde verdeling is de last 300 + 900 + 60 = 1.260. Verrekening verandert de eerdere verdeelsleutel niet.
 
-**Tijdsbasis.** Vaste maandlast gebruikt monthly voor actieve posten met frequentiedeler, zonder eenmalige posten. Werkelijke maandweergave gebruikt displayedMonth, prijzen op datum, betalingsafwijkingen en gesloten rijen. Toon kasruimte na feitelijke uitgaven apart van begrotingsruimte. Een persoonlijke betaling is kasuitstroom voor de betaler, het aandeel is economische last. Overboeking naar de gezamenlijke rekening nooit nog eens naast volledige rekeninglasten aftrekken. Wat als leest dezelfde begrotingskeuze en berekent mods en add in een kopie. Toon verschil door loon en verschil door lasten afzonderlijk en vervolgens gecombineerd.
+**Tijdsbasis.** Vaste maandlast gebruikt monthly voor actieve posten met frequentiedeler, zonder eenmalige posten. De bestaande maandlijst gebruikt displayedMonth, prijzen op datum, betalingsafwijkingen en gesloten rijen. Toon kasruimte na feitelijke uitgaven apart van begrotingsruimte. Een persoonlijke betaling is kasuitstroom voor de betaler, het aandeel is economische last. Overboeking naar de gezamenlijke rekening nooit nog eens naast volledige rekeninglasten aftrekken. Wat als leest dezelfde begrotingskeuze en berekent mods en add in een kopie. Toon verschil door loon en verschil door lasten afzonderlijk en vervolgens gecombineerd.
 
 ## Schermen en bediening
 
@@ -84,3 +84,76 @@ Op telefoon één kolom, invoer schermvullend met terug en bevestiging boven de 
 - Koopkracht in euro’s van 2019 = nominaal maandbedrag × gemiddelde CPI 2019 / maand-CPI uit dezelfde gekoppelde reeks. Jaarbedrag uit maandresultaten. Alleen vergelijkbare reeksen met gedocumenteerde basisovergang. Persoonlijke loonkoopkracht is geen CBS-huishoudkoopkracht. Laat wijziging in uren apart zien.
 - Simulator start met bevroren basis. Verhoging in euro of procent, uren bij gelijk uurloon of gelijk maandbedrag, pensioen vast of volgens bewezen regeling, reisvergoeding en dagen afzonderlijk. Vergelijk twee pakketten op jaarbasis inclusief afzonderlijk gemarkeerde hypothetische extra’s. Toon verlof of andere niet gewaardeerde voorwaarden apart. Geen voorspelling als ontvangst boeken.
 - Voor gewenst netto kies tijdvak, aannames en brutozoekband. Gebruik dezelfde voorwaartse berekening. Splits bij officiële grenzen, zoek alleen binnen aantoonbaar monotone intervallen en controleer kandidaat en aangrenzende centen. Bij plateaus laagste passende bruto tonen met bereik. Bij sprong toon beide buren, bij onbekende monotoniciteit geen gegarandeerd minimum. Voor koopkrachtbehoud eerst gewenst netto bepalen als basisnetto × doel-CPI / basis-CPI. Onbekende toekomstige CPI alleen als zichtbaar scenario. Toon benodigde verhoging ten opzichte van basisbruto. Zonder geldig pakket geen netto-uitkomst.
+
+## Periodecontract voor begroting, kalender, kas en verrekening
+
+Elke uitkomst krijgt als invoer eigenaar, geselecteerde periode met exclusieve eindgrens, peildatum, kalender- en rekenversie, gegevensrevisie, toestand per scope, scenario en keuze voor plan of realisatie. Alleen de schermstandaard mag vandaag gebruiken. Herhaling met dezelfde invoer moet op iedere systeemdatum hetzelfde resultaat geven. Gebruik voor historische reconstructie uitsluitend toen geldende feiten. Leg vast of het gaat om de destijds bekende stand of een expliciet gecorrigeerde reeks. Bevroren resultaten blijven apart.
+
+| Huidig gedrag in js/app.js op de basis | Ontwerpeis |
+|---|---|
+| monthly, curAmount, isEnded (380–398) gebruiken de huidige datum | Kies prijs via amountAt voor het gekozen jaar en de maand. Neem de laatste geldende prijs. Zonder aantoonbare prijs ontbreekt het bedrag. Toets startYm en endedBy aan de gekozen maand, inclusief eindmaand bij stop. Periodiek gemiddelde deelt door 1, 3, 6 of 12. Eenmalig alleen in de betreffende maandlijst |
+| amountFor en displayedMonth (397,512–523) | Vervaldag volgens frequentie, begrensd door maandlengte. p=true met a inclusief nul geeft het ingevoerde bedrag. Zonder a blijft het geplande bedrag op de lijst met label ‘afgevinkt, bedrag volgens planning’. Geen bewezen kasbedrag afleiden uit een vinkje. Eén gesloten top gebruikt alleen diens rows, null heropent. Bij meerdere toppen geen compleet totaal |
+| effSplit, myPct en myContrib (437–463) | Selecteer per maand de toen geldende invoer en methode. Expliciete split geldt voor p1, p2 krijgt het complement, privé altijd 100%. Bij bekende vaste historische inleg geen actuele loonwijziging doorrekenen. Geen terugvulling met de huidige partnerbijdrage |
+| setPaid (471–480) | Bij gezamenlijke persoonlijke betaling legt de app by, sh en amt vast. amt kan op de planning berusten. Bewaar dus ook bewijssoort, originele a, status en bron. Uitvinken wist die velden in het huidige model. Bewaar bij nieuwe correcties de oude gebeurtenis |
+| settleState (482–497) leest ook betalingen van verdwenen posten | Positief saldo betekent dat p2 aan p1 moet betalen. Bij p1 als betaler tel amt × (100 − sh)/100 bij, bij p2 trek amt × sh/100 af. Verrekening vanaf p2 trekt af, vanaf p1 telt op. Behoud oorspronkelijke afronding op het eindsaldo. Markeer historische terugval op 50% of nul als onzeker. Geen kasbewijs of tweede last van maken |
+| payPeriod en untilPay (603–625) | Bereken geplande loondagen met toen geldend profiel en feestdagenkalender rond de peildatum. Interval vanaf vorige geplande datum tot de volgende exclusief. Alleen eigen rekening en door eigenaar voorgeschoten gezamenlijke posten. Een betaling op de grens hoort bij het volgende interval. Zonder loondag geen voorspelling |
+| scenCalc (3166–3179) gebruikt actuele bedragen en sluit toekomstige start niet expliciet uit | Filter bij elke scenariomaand op ingangsdatum, einde en frequentie vóór toepassing van wijzigingen. Verdeel alleen geldige periodieke bedragen. Nieuwe posten hebben een expliciet bereik. Maak het verschil met oude scenario-uitkomsten zichtbaar in de migratiepreview |
+
+**Bewijsniveaus.** Een geplande uitgave, een betaalstatus, een overeengekomen aandeel en een werkelijke bankmutatie zijn vier afzonderlijke feiten. Bereken werkelijk kasoverschot uitsluitend uit gedateerde ontvangsten en bewezen uitgaande en inkomende rekeningmutaties met teken, inclusief werkelijk verrichte inleg en verrekening. Een gezamenlijke rekeningbetaling is geen tweede persoonlijke uitstroom. De economische verdeling gebruikt het aandeel, onafhankelijk van de betaler. Bij onbekende bedragen of ontbrekende transactiedatum alleen bekende deelsom en dekking. Voor de oude maandlijst blijft de vorige weergaveregel controleerbaar.
+
+Bij verplaatsing tussen scopes behoudt de oorspronkelijke betaling de historische betaler, verdeelsleutel en saldo-impact, ook als het doel slechts p en u bevat. Verwijderen verandert eerder verrekende bedragen en afgesloten rijen niet. Zonder betrouwbare datum van een verrekening is het totale oude saldo mogelijk wel aantoonbaar maar een historische periodeverdeling niet. Houd oude en nieuwe saldoreconstructie naast elkaar. Een verschil vereist een besluit vóór activatie.
+
+**Nul en onbekend.** De bestaande opslag income:a||null (1225) kan nul en leeg niet onderscheiden. Bewaar oorspronkelijke null als onbekend met reden en vraag bevestiging per geldigheidsinterval. Een nieuw expliciet nulinkomen telt als bekend, met eventueel negatieve vrije ruimte. Geen deling door nul. Een ontbrekende historische keuze blijft onbekend. Een herziening van de open scope mag de gesloten scope niet opnieuw waarderen. Blokkeer huishoudbrede overname als één betrokken scope gesloten is.
+
+### Ontvangsten en specificaties
+
+Werkelijk ontvangen in een periode = som van de ondertekende nettobedragen van unieke, geboekte ontvangsten met ontvangstdatum in die periode. Gebruik een stabiele transactie-id met rekeningcontext of een bij handmatige invoer toegekend id. Gelijke datum en bedrag zijn slechts een controlesignaal. Een specificatie of loonstrook levert nooit zelfstandig kasinkomen.
+
+Een toewijzingsregel verbindt één ontvangst met één component van één strook of een losse post en bevat een bedrag, valuta, id en revisie. Eén strook van 2.000 kan zijn voldaan met 1.200 en 800 in verschillende maanden. Eén ontvangst van 2.300 kan twee stroken van 2.000 en 300 afdekken. Geen extra ouderbedrag naast de onderverdeling. Voorkom dubbele toewijzings-id’s en overschrijding van ontvangst of openstaand componentbedrag. Het nog niet verdeelde deel blijft expliciet open. Alleen bij volledige aansluiting mag een exclusieve selectie worden overgenomen. Het volledige kasbedrag blijft bij onvolledige specificatie wel zichtbaar.
+
+Een echte terugboeking is een aparte negatieve ontvangst op de werkelijke datum met verwijzing naar het origineel. Beperk gekoppelde terugboekingen tot het nog niet teruggeboekte bedrag. Een administratieve fout leidt tot een vervangende versie van dezelfde gebeurtenis zonder fictieve tweede kasmutatie. Alleen één geldige versie telt per gekozen revisie. Een afgesloten keuze krijgt hoogstens een correctievoorstel.
+
+**Deelmaand.** Snijd een maand op alle ingangs- en einddagen van dienstverband, afspraken en fiscale wijzigingen. Bij ingang op 16 maart loopt het eerste segment tot 16 maart exclusief. Toon per segment uren, grondslag en de bron van de verdeling. Bewaar bestaande tussentijdse grenzen, ook bij ‘Alleen maart’. Splits een historisch interval uitsluitend binnen het gekozen bereik. Een al aanwezige latere afspraak behoudt voorrang vanaf haar exacte dag. Zonder bewezen loonverdeling geen fictieve dagbreuk of tweemaal een maandkorting. Bereken de heffing per toepasselijk fiscaal tijdvak. Werkelijk ontvangen bedragen blijven beschikbaar.
+
+## Simulator en bediening bij uitzonderingen
+
+Zoek over de expliciete toegestane bruto-eurocenten. Toon contract, jaarpakket, band, stap en aannames bij de uitkomst. Maak de keuze vóór berekening zichtbaar.
+
+- **Exact** geeft alleen bruto’s met precies het gewenste afgeronde netto. Toon alle gevonden intervallen inclusief plateaus. Bij een overgeslagen cent geen exacte oplossing.
+- **Minimaal** geeft de kleinste bruto binnen het volledige bereik die ten minste het doel haalt. Toon overschot. Bij meerdere gescheiden oplossingen toon ook de andere bereiken.
+- **Dichtstbij** minimaliseert de absolute nettoafwijking. Bij gelijke afstand beide alternatieven tonen, laagste bruto eerst, steeds met richting en verschil.
+
+Test beide zijden van sprongen. Beoordeel elk bewezen monotoon segment afzonderlijk. Doorzoek niet-monotone restgebieden volledig op centniveau binnen een verantwoord begrensde band of geef ‘volledigheid niet vastgesteld’. Geen gegarandeerd optimum bij onvolledige dekking. Herbereken elke voorgestelde grens en aangrenzende cent voorwaarts buiten de zoekroutine met dezelfde vastgelegde invoer. Toets referentiegevallen apart aan een tweede, onafhankelijk bepaalde tabeluitkomst. Een afwijking blokkeert de uitkomst.
+
+**Zwart** is een voorgestelde nieuwe modus naast automatisch, licht en donker. Pas na afzonderlijke kwalificatie van de gedeelde Core-tokens en bediening invoeren. Geen veronderstelde beschikbaarheid of lokale schilfork. Controleer focus, fouten, grafieksymbolen en contrast ook op een zwart vlak. Behoud Overzicht, Maand, Lasten, Inzicht en Instellingen. Loonontwikkeling blijft onder Inzicht. Migratie en herstel starten vanuit de kluiskeuze of Instellingen.
+
+| Stroom | Invoer → controle → uitkomst |
+|---|---|
+| Correctie | Kies afspraak en datumbereik → bekijk oorspronkelijke en vervangende segmenten en gesloten maanden → bevestig alleen toegestane wijzigingen of annuleer |
+| Ontvangst verdelen | Kies bankbedrag → selecteer stroken en componenten → toon toegewezen en restant → sla open verdeling op of rond sluitend af |
+| Blokkade | Toon getroffen maand en oorzaak → open conflictdetail of broncontrole → herlees revisie vóór opnieuw bevestigen. Annuleren bewaart feiten |
+| Migratieverschil | Filter op scope en categorie → vergelijk oude regel, doelregel en saldoverschil → kies herkomst met motivering of laat open. Activering blijft uit bij open posten |
+| Herstel | Kies archiefpaar → controle in lege ruimte → toon identiteiten en verschillen → na heropening en bewijs apart activeren. Bij fout terug naar bestandskeuze zonder overschrijven |
+| Bron ontbreekt | Toon jaar, ontbrekende editie en gevolg → open lokale bronstatus → toon alleen feiten en behoud invoer. Geen stil gebruik van aangrenzend jaar |
+
+Telefoon toont de stappen na elkaar met behoud van selectie. Tablet toont selectie en detail naast elkaar. Windows toont ook een vaste vergelijking en toetsenbordbereikbare acties. Na annuleren focus terug naar de gekozen regel. Bij gewijzigde bron geen oude bevestiging hergebruiken.
+
+## Financiële ontwerpproeven
+
+| ID | Invoer | Verwacht |
+|---|---|---|
+| L01 | Zelfde peilmaand bij twee systeemjaren en prijswijziging | Dezelfde historische prijs en totalen |
+| L02 | p2, expliciet p1 35%, gezamenlijke 100 | Eigen aandeel 65 ongeacht standaard |
+| L03 | p1 betaalt 90 bij sh 60 en plan 100, p2 verrekent 10 | Saldo +26, p2-aandeel 36, geen tweede last |
+| L04 | Afgevinkt zonder a tegenover a=0 | Plan als terugval tegenover expliciet nul, geen verzonnen bankdatum |
+| L05 | Verwijderd of verplaatst met statuskopie | Eén historische betaling, ongewijzigd saldo |
+| L06 | Oud null, bevestigd nul en ontbrekende partnerinleg | Onbekend, bekend nul, onvolledig afzonderlijk, geen nuldeling |
+| L07 | Privé gesloten, samen open, gewijzigde inkomens | Gesloten rijen gelijk, huishoudbrede overname geblokkeerd |
+| L08 | Nieuwe verdeling vanaf juli en toekomstige scenariolast | Juni ongewijzigd, nieuwe last pas vanaf ingang |
+| L09 | Geplande loondag 25, ontvangst 27, uitgave op grens | Planning behoudt eigen interval, kas op 27 |
+| L10 | 2.600 inclusief 200 bonus met strook | 2.600 ontvangen, exclusief 2.400 |
+| L11 | Eén strook, 1.200 in mei en 800 in juni | Per ontvangstdatum, samen 2.000 |
+| L12 | Twee stroken bij één ontvangst van 2.300, dubbel id | Eenmaal 2.300, dubbele koppeling geweigerd |
+| L13 | 300 ontvangen, volgende maand 50 terug, omschrijving gecorrigeerd | +300 en −50, correctie zonder extra kaspost |
+| L14 | Wijzigingen op 16 en 24 maart, correctie tot 24 maart | Beide grenzen blijven, zonder verdelingsbewijs geen berekend maandnetto |
+| L15 | Netto met plateau, sprong en daling in tweede interval | Drie zoekdoelen afzonderlijk voorwaarts gecontroleerd, geen echte registratie gewijzigd |

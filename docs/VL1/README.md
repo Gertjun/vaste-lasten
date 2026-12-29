@@ -1,6 +1,6 @@
 # VL1 · Eén persoonlijke kluis en loonontwikkeling
 
-Ontwerpkandidaat van 29 december 2026. Uitsluitend synthetische voorbeelden. Alle nieuwe contracten zijn voorstellen. De bestaande regels blijven gelden tot afzonderlijke aanvaarding. Geen uitvoeringsopdracht voor VL2–10.
+Correctiekandidaat VL1-R1 van 29 december 2026. Uitsluitend synthetische voorbeelden. Alle nieuwe contracten zijn voorstellen. De bestaande regels blijven gelden tot afzonderlijke aanvaarding. Geen uitvoeringsopdracht voor VL2–10.
 
 ## Controlebasis
 
@@ -8,7 +8,7 @@ Ontwerpkandidaat van 29 december 2026. Uitsluitend synthetische voorbeelden. All
 
 [Regie](https://github.com/Gertjun/PWA-Core/tree/b1636a6dca44657603d532986f37c3ee10630d61/docs/governance) · HANDOVER, DEVELOPMENT-REGISTER, PARALLEL-DEVELOPMENT, CORE-INTEGRATION-PLAN en project-instructions/Vaste-Lasten. Geen actieve VL-reservering gevonden. [Reservering #54](https://github.com/Gertjun/vaste-lasten/issues/54) geldt lokaal voor ChatGPT VL1-20261229-6ceef08a. Geen centrale registratie geclaimd.
 
-[Norm 9 december](https://github.com/Gertjun/PWA-Core/tree/6deafef6ffb1c30d7128018c91231f1fd9d675b1/docs/governance) tree e088a617d583dc9827bd6c9fabbfe6715a0f07a3 volgens PROGRAMMA-STATUS, met D43/D44 en overdracht D47. INDEX, WORKFLOW, EXCEPTIONS en sources voor UX/HTML samen toepassen met strengere lokale AGENTS, CLAUDE en besluiten. Historische kandidaatkoppen geven geen vrijstelling. IR08 externe kopieën blijven open.
+[Norm 9 december](https://github.com/Gertjun/PWA-Core/tree/6deafef6ffb1c30d7128018c91231f1fd9d675b1/docs/governance) tree e088a617d583dc9827bd6c9fabbfe6715a0f07a3 volgens PROGRAMMA-STATUS, met D43/D44 en overdracht D47. INDEX, WORKFLOW, EXCEPTIONS en sources voor UX/HTML samen toepassen met strengere lokale AGENTS, CLAUDE en besluiten. Historische kandidaatkoppen geven geen vrijstelling. IR08 is afgehandeld voor externe documentatiekopieën. De HTML- en UX-eisen blijven gelden, zie AGENTS.md slot en [COORDINATION-VALIDATION](https://github.com/Gertjun/PWA-Core/blob/b1636a6dca44657603d532986f37c3ee10630d61/docs/governance-program/COORDINATION-VALIDATION.md#L116).
 
 ## Huidige grenzen en te vervangen afhankelijkheden
 
@@ -16,7 +16,7 @@ Ontwerpkandidaat van 29 december 2026. Uitsluitend synthetische voorbeelden. All
 |---|---|---|
 | js/multi-vault-adapter.js, vastelasten-core.js | Default pwa-core-v1/samen.json en eigen-p1.json of eigen-p2.json, benoemde workspace met eigen paden en prefixes. Drie mogelijke domeinen, twee actief. Schema 1–4, startYm vanaf 3, monthClosures vanaf 4 | Alleen geselecteerde combinatie lezen. Controleer workspace, eigenaar en domein afzonderlijk. Tests multi-vault-adapter, empty-core-setup/runtime, vastelasten-core behouden als bronproeven |
 | js/app.js, index.html | Kluiskeuze, gebruiker, twee wachtwoorden, oude synchronisatie en lokale voorbeelden. shareMyIncome kopieert prof.income naar samen.inc bij start/sync | Nieuwe start zonder partnerlogin, gedeelde inkomenswrite, oude instellingen of legacy-import. Ook geen indirecte write bij pagehide, herstel of automatisch opslaan |
-| bundle-biometric.js, device-pairing.js | Persoonsbundel, twee v3-codes, workspacecontrole en v2-route | Eén nieuwe apparaatregistratie en één code. Oude codes uitsluitend in oude context. device-pairing en password-change uitbreiden |
+| bundle-biometric.js, vastelasten-core.js, core/pair.js en oudere adapter device-pairing.js | Persoonsbundel, twee v3-codes, workspacecontrole en v2-route | Eén nieuwe apparaatregistratie en één code per koppeling. Oude codes uitsluitend in oude context. device-pairing en password-change uitbreiden |
 | backup-restore.js, conflict-review.js, month-close.js | Herstel per actief paar, reviewtaken en besluiten, onveranderlijke afsluitingen per domein | Eén hersteltransactie, twee financiële scopes. Behoud reviewgeschiedenis en alle ouders. backup-restore, conflict-review-merge, core-review-sync.integration, deletion-acceptance |
 | js/app.js, ARCHITECTUUR, docs/SYNC-CONCURRENCY-ACCEPTANCE.md | Per store opslaan, wijzigingen, wachtrij, tabbladen, geschiedenis, verdeelsleutel, scenario en export | Eén revisie, consistente leesversie voor alle schermen. sync-store, core-sync-scheduling, equal-timestamp-merge-probe en UI voor bijdragen en tabbladen |
 | sw.js, manifest.webmanifest, docs/PWA-PILOT-FASE-4.md | Offline shell, versies, update en cache-isolatie | Alleen statische assets cachen. cache-isolation, test_verse_precache en upgrade_pilot met echte oude baseline en synthetische inhoud |
@@ -30,9 +30,9 @@ Eén actieve administratie per installatie. Bij meerdere administraties eerst ex
                                    weergave en berekening     één privébestand
     Bronpaar → alleen-lezen momentopnamen → gecontroleerde import → nieuwe kluis
 
-Kies voor gevoelige nieuwe gegevens een afzonderlijke vertrouwde HTTPS-origin en PWA-identiteit, met eigen scope, manifest-id, opslagprefix, serviceworker en passkey-context. Een pad op dezelfde origin beschermt niet tegen oude scripts. Ontwerp kost een nieuwe installatie en overdracht via versleutelde bestanden. Hosting vereist apart besluit. Geen oude origin toegang via berichten, URL-parameters of gedeelde scripts. Geen gevoelige gegevens in logs, cache, titel, meldingen, telemetrie of standaard XLSX/CSV. Verberg scherm bij vergrendeling en maak afgeleide gegevens in geheugen vrij.
+Voorstel na afzonderlijke afwijking van het huidige hostingbesluit D18. Kies voor gevoelige nieuwe gegevens een afzonderlijke vertrouwde HTTPS-origin en PWA-identiteit, met eigen scope, manifest-id, opslagprefix, serviceworker en passkey-context. Een pad op dezelfde origin beschermt niet tegen oude scripts. Dit vraagt een nieuwe installatie en overdracht via versleutelde bestanden. Hosting vereist apart besluit. Geen oude origin toegang via berichten, URL-parameters of gedeelde scripts. Geen gevoelige gegevens in logs, cache, titel, meldingen, telemetrie of standaard XLSX/CSV. Verberg scherm bij vergrendeling en maak afgeleide gegevens in geheugen vrij.
 
-Nieuwe willekeurige vaultId en sleutel via officiële Core, nieuw uniek wachtwoord, apparaat-id per installatie, generatie per herstart van de administratie na herstel. Bind app, vaultId, generatie, domein en ondersteund schema aan gevalideerde inhoud. Eén nieuw privédoel met eigen minimale rechten en één bestand per actieve kluis, bijvoorbeeld personal/<vaultId>/vault.json. Weiger bestaande onbekende inhoud, oude accounts met gedeelde toegang en oude tokens. Geen dubbele synchronisatie. Nieuwe koppeling uitsluitend vanaf ontgrendeld eigen apparaat met verse Core v3-code, zichtbare bestemmingscontrole, eenmalig gebruik, verloop en bevestiging op leeg doel. Code geeft volledige toegang. Weiger afwijkende identiteit, replay en bezette bestemming. Handmatig koppelen met nieuw wachtwoord blijft mogelijk. Passkey na succesvolle opening per apparaat inschrijven, wachtwoord en herstelkopie blijven nodig.
+Nieuwe willekeurige vaultId en sleutel via officiële Core, nieuw uniek wachtwoord, apparaat-id per installatie, generatie per herstart van de administratie na herstel. Bind app, vaultId, generatie, domein en ondersteund schema aan gevalideerde inhoud. Eén nieuw privédoel met eigen minimale rechten en één bestand per actieve kluis, bijvoorbeeld `personal/<vaultId>/vault.json`. Weiger bestaande onbekende inhoud, oude accounts met gedeelde toegang en oude tokens. Geen dubbele synchronisatie. Nieuwe koppeling uitsluitend vanaf ontgrendeld eigen apparaat met verse Core v3-code, zichtbare bestemmingscontrole, lokale controle op eerder gebruik per ontvangend apparaat, verloop en bevestiging op leeg doel. Code geeft volledige toegang. Weiger afwijkende identiteit, lokaal herkende herhaling en bezette bestemming. Handmatig koppelen met nieuw wachtwoord blijft mogelijk. Passkey na succesvolle opening per apparaat inschrijven, wachtwoord en herstelkopie blijven nodig.
 
 Oude apparaten kunnen oude gedeelde gegevens blijven lezen of wijzigen, ook na ontkoppeling. Een verlopen code of nieuw wachtwoord wist geen kopieën. Controleer toegangsrechten van de nieuwe opslag vóór upload. Bij twijfel uitsluitend lokaal blijven. Bij verlies toegang tot nieuw doel intrekken, synchronisatie pauzeren en na herstelcontrole naar verse sleutels en bestemming overgaan. Geen loon naar oude kluizen, ook niet bij terugval.
 
@@ -40,13 +40,13 @@ Oude apparaten kunnen oude gedeelde gegevens blijven lezen of wijzigen, ook na o
 
 [Pin v1.6.1](https://github.com/Gertjun/PWA-Core/tree/2ad6c6db9eb578568f93f2795d79b3550a94b18a) met manifest SHA-256 efc99990a697783019d5c60b3f95ccdb4c6195bd44aa7a7b0b4c663336aa5d22 blijft basis voor bronlezing en regressie volgens CONTRACTS, DECISIONS, PLATFORM-ACCEPTANCE en RELEASING. De huidige localStorage-route beperkt grotere historie en atomair omschakelen. D23 betrof de wachtwoordreparatie.
 
-Voorkeur voor afzonderlijk te kwalificeren [v1.13.0](https://github.com/Gertjun/PWA-Core/tree/f43e8dd2a3f9df7f39903bddf8de02995612f4ff) met officiële IndexedDB-shell. v1.12.0 introduceert de opt-in, v1.12.2 corrigeert planning, v1.12.3 is vergelijkingsbasis voor v1.13.0 met minder herhaalde validatie. Validator moet zuiver en deterministisch zijn, zonder klok, netwerk of UI. Syncplan één keer gebruiken. Geen automatische terugval naar localStorage. Meet opslagpiek met twee kopieën, herstel en groei. Zonder ruimte of aantoonbaar correcte transacties geen overstap.
+D34 punt 4 en D35 blokkeren ingebruikname en wijziging van de VL-schil, login, synchronisatie en opslag. Onderzoeksvoorkeur voor afzonderlijk te kwalificeren [v1.13.0](https://github.com/Gertjun/PWA-Core/tree/f43e8dd2a3f9df7f39903bddf8de02995612f4ff) met officiële IndexedDB-shell. v1.12.0 introduceert de opt-in, v1.12.2 corrigeert planning, v1.12.3 is vergelijkingsbasis voor v1.13.0 met minder herhaalde validatie. Validator moet zuiver en deterministisch zijn, zonder klok, netwerk of UI. Syncplan één keer gebruiken. Geen automatische terugval naar localStorage. Meet opslagpiek met twee kopieën, herstel en groei. Zonder ruimte of aantoonbaar correcte transacties geen overstap.
 
 [Regievraag #55](https://github.com/Gertjun/vaste-lasten/issues/55) vóór VL2. D48 heeft geen fysiek bewijs voor deze app. Herhaal Core ROADMAP #39–42 rond mislukte wachtwoordwijziging, reset tijdens opslaan, afmelden vóór eerste sync en afwijkende externe wachtwoordgegevens. Eis ongewijzigde oude toegang bij mislukking, geen herleving, geen verloren laatste apparaat en geen stil vervangen van toegang. Bij afwijking officiële oplossing afwachten. Geen lokale Core-fork of afgeleide toestemming voor pinwijziging.
 
 ### Schrijven, samenvoegen en herstellen
 
-Elk commando draagt basisrevisie, unieke operatie-id en generatie. Controleer die binnen de lokale transactie met de actieve sessie. Schrijf versleutelde inhoud en wachtstatus duurzaam vóór succesmelding. Verouderd tabblad herleest en beoordeelt opnieuw. Offline blijft lokaal bevestigd zichtbaar als wachtend. Remote eerst lezen, identiteit en minimumversie toetsen, alleen conditioneel met actuele SHA schrijven. Bij conflict opnieuw lezen en drieweg vergelijken. Bevestig alleen de verzonden revisie na teruglezen. Nieuwere edits blijven wachten. Blokkeer onbekende generatie of teruglopende historie tot herstelbeoordeling.
+Elk commando draagt basisrevisie, unieke operatie-id en generatie. Controleer die binnen de lokale transactie met de actieve sessie. Bevestig lokaal pas na duurzame opslag van inhoud en wachtstatus. Bij afzonderlijke bevestigingen blijft de bewerking wachtend tot beide bewijzen na herstart overeenkomen. Zie [hervatting bij migratie](MIGRATIE.md). Verouderd tabblad herleest en beoordeelt opnieuw. Offline blijft lokaal bevestigd zichtbaar als wachtend. Remote eerst lezen, identiteit en minimumversie toetsen, bij vervanging alleen conditioneel met actuele SHA schrijven. Bij conflict opnieuw lezen en drieweg vergelijken. Bevestig alleen de verzonden revisie na teruglezen. Nieuwere edits blijven wachten. Blokkeer onbekende generatie of teruglopende historie tot herstelbeoordeling.
 
 Identieke operaties eenmaal toepassen, onafhankelijke objecten combineren. Afwijkende versies van dezelfde registratie, delete tegen edit, overlappende loonintervallen of twee beslissingen worden expliciete review met beide varianten en ouders. Geen definitief totaal bij open conflict. Bewaar verwijdermarkeringen inclusief historie zonder tijdgestuurde pruning totdat alle relevante apparaten aantoonbaar voorbij die revisie zijn en een apart bewaarbeleid is goedgekeurd. De oude 180-dagenregel kan reeds verdwenen markeringen niet terughalen.
 
@@ -57,9 +57,84 @@ Herstel in afzonderlijke ruimte met wachtwoord, preview, huidige veiligheidskopi
 | Opdracht | Bewijs in deze kandidaat |
 |---|---|
 | §§1–5 | Deze inventarisatie, technische keuze en toegangsgrenzen |
-| §6 | [Overgang, controleoverzicht en M01–16](MIGRATIE.md) |
+| §6 | [Overgang, controleoverzicht en M01–30 en S08–17](MIGRATIE.md) |
 | §§7, 9–11 | [Loonmodel, schermen, simulator en financiële integratie](LOON.md) |
 | §8 | [Jaarmatrix en referentieproeven](FISCAAL.md) · geverifieerde publicaties en open bronvragen per jaar |
 | §§12–15 | [Programma, vervangingsteksten, besluiten en reviewopdracht](BESLUIT.md) en [actuele overdracht met exacte refs](https://github.com/Gertjun/vaste-lasten/pull/56) |
 
 Geen gereedmelding voor uitvoering. Vereist zijn onder meer afronding van de primaire broncontrole, onafhankelijke beoordeling, antwoord op de Core-vragen en afzonderlijke besluitvorming. Alle toekomstige testmatrices beschrijven acceptatie-eisen, geen behaalde uitkomsten.
+
+## Contracttoets VL1-R1
+
+De twee kolommen beschrijven wat op de exacte ref aanwezig is. **C** betekent gedocumenteerd Core-contract, **I** een waargenomen implementatiedetail zonder zelfstandige contractgarantie en **—** geen aangetoonde voorziening voor dit doel. **A** is appwerk, **G** is een vraag aan Regie om een generiek contract of uitbreiding, **?** vergt bewijs. Geen van deze aanduidingen is toestemming tot integratie.
+
+| Officiële ref | Commit | SHA-256 van core-manifest.json, lokaal nagerekend op Git-object |
+|---|---|---|
+| [v1.6.1](https://github.com/Gertjun/PWA-Core/tree/2ad6c6db9eb578568f93f2795d79b3550a94b18a/js/core) | 2ad6c6db9eb578568f93f2795d79b3550a94b18a | efc99990a697783019d5c60b3f95ccdb4c6195bd44aa7a7b0b4c663336aa5d22 |
+| [v1.13.0](https://github.com/Gertjun/PWA-Core/tree/f43e8dd2a3f9df7f39903bddf8de02995612f4ff/js/core) | f43e8dd2a3f9df7f39903bddf8de02995612f4ff | 3544ff6b9286156756e6db704b7e2b1f4be56fb9ce6696256be90acb4c61fa46 |
+
+| Functie | 1.6.1 | 1.13.0 | Nog vereist |
+|---|---|---|---|
+| Shell, navigatie, stijlen | C gedeelde componenten | C ook IndexedDB-keuze | A #7 toetsen na centrale toestemming, ? zwart thema |
+| Lokale kluis en offline opslag | C Storage, VL gebruikt twee | C optionele IndexedDB per kluis | A eigen identiteit, ? quota, herstart en update |
+| Wachtwoord, passkey, terugval | C per kluis, VL-bundel lokaal | C per kluis | A nieuwe inschrijving, ? #39–42 en platformproeven |
+| Koppeling v2/v3 | C één v3-sleutel per code | C idem, I IndexedDB-invoer | A #11/12, G bestemming vóór eerste verbinding, ? intrekking |
+| Wijzigingscontrole | C lokale revisie en flush | C bewaakte mutaties, I duurzame revisie in sessie | A herlezen bij conflict, ? bewijs over tabbladen, geen grens tussen origins |
+| Remote synchronisatie | C ophalen, merge, voorwaardelijke PUT | C idem met gevalideerd plan | A basis en inhoudscontrole, G haak voor teruglezen vóór definitieve appmelding |
+| Persoonlijk bestemmingsbeleid | — | — openbare keuze mogelijk | G uniforme blokkade op alle routes, ? privé en exclusiviteit |
+| Gemeenschappelijke voorouder | — tweezijdige merge | — plan levert geen bewezen derde invoer | A versiegeschiedenis, ? herstel van ontbrekende basis |
+| Verwijderingen | C Core-register | C Core-register | A eigen del-vertaling en behoud, G waar contract tekortschiet |
+| Back-up en herstel | C herstel per kluis | C optionele reconciliatie, historie en preview | A archieven en controle, ? volledige reconstructie van beide bronnen |
+| Staging, hervatten en activatie | — voor twee bronnen | I één bron of verse snapshot | A gescheiden activering, G ondersteunde hervatting vóór vrijgave |
+| Instellingen en verzoeken | C kluisinstellingen | C optionele appmutator en lifecycle | A intrekken acties bij sessiewissel, G beleid mag niet te omzeilen zijn |
+| Update en verlies van database | I VL-serviceworker | I IndexedDB-host en herstelstatus | A versiematrix, ? controllerwissel en verlies zonder herinitialisatie |
+| Meerdelig transport | — | — | Eén bestand aanhouden, bij overschrijding blokkeren. G #46 apart |
+
+**Bronnen bij de tabel.** Vergelijk docs/CONTRACTS.md op beide refs. In js/core van v1.13.0 toont indexeddb-shell-host.js:1159–1216 bewerkbare eigenaar, repository, branch, pad en publicOkay. indexeddb-vault-session.js:154–182 bereidt één snapshot voor en activeert die binnen dezelfde procedure. indexeddb-vault-storage.js:215–248 vergelijkt bron en revisie en leest staging terug. indexeddb-app-context.js:36–100 begrenst mutaties en callbacks. Een schermcallback is geen opslagbevestiging. sync-factory.js:77–105 gebruikt putFile en markSynced. vault-factory.js:837–850,890 e.v. beheert syncmetadata en plannen. deletions.js:4–13,71–94 vergelijkt pad, id en tijd. pair.js:254–315 bewaart de gebruikte codes in de lokale context. Ook op 1.6.1 gebruikt sync-factory.js:82 putFile, kent vault-factory.js markSynced en planValidatedSync, werkt deletions.js:4–13 met deleted en updatedAt en schrijft pair.js:285–314 lokaal. Die overeenkomsten bewijzen geen uitwisselbaarheid van de schillen. Zie [MIGRATIE](MIGRATIE.md) voor de appvertaling.
+
+### Persoonlijke bestemming als harde voorwaarde
+
+Een privérepository kan medegebruikers hebben. Bind na gecontroleerde inrichting de geverifieerde persoonlijke account-id, unieke repository-id, canonieke eigenaar, vaste branch en exact genormaliseerd pad aan app-id, vaultId en generatie. Controleer onafhankelijk beheerrechten, privéstatus en uitsluitend goedgekeurde toegang, inclusief medewerkers, teams, gekoppelde apps en gedeelde machtigingen. Alleen de eigenaar mag lezen en schrijven. Gebruik minimaal noodzakelijke, nieuw verleende rechten. Een onbekende rechtenlijst, organisatie met niet te beoordelen toegang of ontoereikende inzage geeft geen positief bewijs.
+
+Eén verplichte controle in de verbindingslaag vóór iedere gegevensaanvraag en opnieuw vóór elke write. Alleen strikt noodzakelijke bestemmingsmetadata mag vooraf worden opgevraagd. Pas toe op instellen, wijzigen, handmatig ophalen, eerste upload, v2/v3-import en uitgifte, wachtwoordwijziging, achtergrondwerk, retries, hervatting, herstel uit bestand of historie, reset en herverbinding. Controleer ook reeds bewaarde instellingen. Code of back-up mag geen bestemming autoriseren. Weiger publieke keuze ook met aanvinkvak, omleiding, andere id, afwijkende branch, padalias, oude gedeelde bestemming en onvolledig bewijs. Geen door de gebruiker te omzeilen waarschuwing.
+
+Bind een controle aan sessie, configuratierevisie en operatie. Bij wijziging lopend werk intrekken, wachtrij isoleren en zekerheid opnieuw opbouwen. Bij netwerkuitval alleen lokaal doorwerken als opslag gezond is. Toon reden en laatste bevestiging. Een providerwijziging tussen controle en PUT is niet atomair uit te sluiten met losse API-aanroepen. Eis aantoonbare beperking aan providerzijde of expliciet nieuw risicobesluit vóór externe ingebruikname. Anders uitsluitend lokaal. Bij vermoeden van blootstelling geen verdere writes, bewaar herstelkopieën en herbeoordeel sleutels, apparaten en bestemming.
+
+Controle van uitsluitend het instellingenformulier laat andere routes open. In indexeddb-vault-session.js:129–165 kan extern herstel zelf een client maken en autoSync instellen. Regels 214–235 verwerken de bestemming uit een koppelcode en halen zelf het bestand op. De controle moet ook vóór deze aanroepen zitten. De appcontext alleen is hiervoor niet aantoonbaar voldoende.
+
+**Koppeling.** Een v3-code bevat toegang tot de volledige kluis. Lokale replayregistratie beschermt niet tegen gebruik op een ander apparaat of na verlies van lokale historie. Toon vóór uitgifte die waarschuwing, controleer de ontvanger, maak per apparaat een nieuwe code, ruim fragment en weergave op en registreer lokaal pas na volledig geslaagde koppeling. Verloop beëindigt de acceptatieperiode, niet reeds verkregen toegang. Bij twijfel geen nieuwe uitgifte en de verliesprocedure volgen.
+
+### Gemeenschappelijke basis en externe zekerheid
+
+Bewaar versleuteld de laatst inhoudelijk geverifieerde gedeelde toestand met domeinrevisie, ouder-id’s, inhoudshash, vaultId, generatie, schema en externe bestands-SHA. Elke lokale wijziging verwijst naar haar basis. Onderhoud een versiegeschiedenis met voldoende inhoud of herleidbare verschillen om de laatste unieke gemeenschappelijke voorouder van beide takken te reconstrueren. Controleer herkomst en integriteit. De laatste download of SHA alleen volstaat niet. Bij ontbrekende, meervoudige of onverenigbare basis geen automatische merge of upload. Toon beide takken en herstel de basis uit gecontroleerde historie of vraag een expliciete keuze met archief van beide versies.
+
+Vergelijk lokaal en extern elk met die basis. Ongewijzigd aan één kant neemt de andere kant over, gelijke mutaties eenmaal, conflicten zoals hierboven. Bewaar beide ouders van een samenvoeging. Houd de basis vast bij uitval. Vervang die pas na bevestigde herlezing. Geen opruiming zolang een ondersteund apparaat die basis nodig heeft.
+
+Maak alleen aan bij bewezen afwezigheid en gebruik geen vervangende PUT na een onduidelijke fout. Een nieuwe SHA bevestigt de providerrespons. Lees daarna onafhankelijk via een verse GET op de goedgekeurde bestemming zonder cache, vergelijk SHA en verwachte envelophash, open de ontvangen envelop lokaal en controleer identiteit, generatie, schema en revisie tegen de verzonden momentopname. Bij verschil of verloren antwoord blijft de appstatus ‘Controle nodig’. Herlees vóór retry en behandel een nieuwere externe versie als aparte tak. Bewaar een eigen duurzaam controlebewijs wanneer Core al markSynced uitvoert. Bij ontbrekende ondersteunde toegang tot dit bewijs blokkeert onlinegebruik.
+
+### Opslagbegroting en open Core-punten
+
+Meet per apparaat de bytes van lokale bronkopieën, archief, tijdelijke conversie, doel, controleherstel, voorouderhistorie, journaal en nog niet bevestigde versie. Bereken per opslaglocatie de maximale gelijktijdige som over alle fasen inclusief indexen, tijdelijke transactiekopieën en versleuteling. Meet werkgeheugen apart voor decoderen en netwerkcodering. Tel externe bestanden alleen op hun eigen medium. Houd ruimte voor minimaal één volledige extra doeltransactie en meet werkelijke quotafouten. Een quota-inschatting is geen reservering. Test lege, typische en grootste synthetische administratie met vijf jaar extra groei uit maandelijkse mutaties, historie, verwijderingen en bijlagen. Toon ruimte per fase vóór start en opnieuw vóór activatie.
+
+Hanteer als ontwerpvoorstel waarschuwing vanaf 80% van de kleinste **bewezen** transport- of apparaatgrens. ROADMAP #46 noemt 100 MB voor de GitHub-route. Test ook lagere lees-, schrijf- en responsgrenzen, base64-overhead en providerlimieten. Meet de exacte verzonden omvang en de verwachte groei. Bij onbekende veilige grens of onvoldoende ruimte geen migratie naar de getroffen route. Bij groei van een bestaande kluis export en herstel bereikbaar houden, verdere groei begrenzen, geen stille opschoning of opsplitsing. Beheer toont omvang, groei, oudste wachtende revisie en herstelstatus.
+
+| Regiepunt | Vereist bewijs op de gekozen release |
+|---|---|
+| #7, #11, #12 uit Core ROADMAP | Gezamenlijke schil en createNav, officiële pairing-ui met padvalidatie, synthetische browserketen en echte QR/tekstproeven op alle drie platforms. Behoud juiste en beschadigde lokale kluizen, gedeeltelijke foutafhandeling bij twee broncodes, foute sleutel, QR-fragmentopruiming, v2 en handmatige route. Test camera, Safari en geïnstalleerde PWA, nieuwe en bestaande passkey, terugval, herinstallatie en offline gebruik. Geen vrijstelling via één kluis |
+| #39, #40 | Na mislukte wachtwoordwijziging ook bij volgende save oude toegang intact. Reset en parallelle write mogen geen kluis laten herleven |
+| #41, #42 | Geen laatste apparaat afmelden met onbevestigde verwijdering. Afwijkende wachtwoordgegevens apart beoordelen vóór overname |
+| #43 | Meet onnodige volledige uploads bij afwisselende apparaten, dataverbruik en historiegroei. Geen ongecontroleerde herhaallus |
+| #44, #45 | Vaste veilige foutmeldingen per oorzaak. Na netwerkfout alleen terug naar bewezen gezonde lokale toestand. Bij onzekerheid afschermen en herstel tonen |
+| #46 | Grensproeven onder, op en boven ondersteunde omvang. Multipart valt buiten dit ontwerp |
+| [Issue #96](https://github.com/Gertjun/PWA-Core/issues/96) | Open bij controle. v1.12.2 bevat een planningscorrectie. Hertest na geweigerde edit, instellingenwijziging en tabwissel dat eerder gepland werk behouden blijft, zonder spontane of verkeerde upload |
+
+### Aanvulling voor #55 · concept, niet geplaatst
+
+Vraag Regie per punt om de exacte ondersteunde API, tag, grenzen, negatieve proeven en eigenaar van een eventueel hiaat.
+
+1. Welk expliciet opvolgbesluit op D34.4, D35 en D18 is nodig voor VL, inclusief de overgang van de eigen schil naar #7 en #11? Hoe blijft #12 van kracht?
+2. Waar kan Core verplicht en zonder override alle bestemmingstoegangen binden, inclusief geïmporteerde configuraties, automatische retries en wijziging tijdens een aanvraag? Welke providergarantie blijft nodig?
+3. Hoe kan de bronlezer twee oorspronkelijke enveloppen en staging zonder registratie, save of sync exporteren? Hoe bewijst hij de schrijfstop en bewaart hij oude verwijderhistorie zonder oude autorisaties te activeren?
+4. Kan een voorbereid doel offline en onbruikbaar voor normale bediening blijven tot de expliciete vrijgave, ook na een crash? Welke herstelactie geldt tussen databasecommit en marker?
+5. Welke ondersteunde route levert versieouders, een onafhankelijke GET na PUT, vergelijking met de verzonden revisie en veilig herstel bij verloren bevestiging?
+6. Welke garanties bestaan voor lokale replay, apparaatverlies en heruitgifte? Welke regressies en capaciteitstests dekken #39–46 en #96? Geef open punten afzonderlijk terug. Geen verzoek tot implementatie.

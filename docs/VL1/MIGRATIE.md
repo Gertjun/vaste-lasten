@@ -4,13 +4,15 @@ Toekomstig protocol voor VL3. Geen bestaande importknop veronderstellen. De huid
 
 ## Overstap op één leidend apparaat
 
-1. **Voorbereiden.** Toon alle lokale administraties zonder inhoud. Laat de gebruiker de administratie en eigen rol kiezen en beide bronnen afzonderlijk ontgrendelen. Controleer default versus benoemde workspace, bijbehorende shared en personal-p1 óf personal-p2, versie, integriteit en toegangsrecht. Open nooit de andere persoonlijke kluis. Ontbrekend is iets anders dan aantoonbaar leeg.
-2. **Tot rust brengen.** Noteer per apparaat de laatste bevestigde lokale en externe revisie, open reviews, wachtrij en laatste wijziging. Eerst via de bestaande route alle wijzigingen afhandelen. Daarna schrijvers sluiten en bronpaar bevriezen. Inventariseer ook offline en gedeelde apparaten. Voor externe bronnen is een afdwingbare schrijfstop of een door de eigenaar aantoonbaar afgesloten bron nodig. Alleen een lokale tabvergrendeling volstaat niet. Onbereikbare schrijver met mogelijk unieke wijzigingen blokkeert definitieve overgang. Bij uitsluitend lokale bronnen bevestigen dat er geen andere kopieën met wijzigingen zijn.
+1. **Vóór normaal starten, ontgrendelen of synchroniseren.** Inventariseer buiten de oude app alle eigen en nog schrijfgerechtigde apparaten, tabbladen, administraties, versies en bereikbaarheid. Houd automatische verbindingen stil. Gebruik alleen een vooraf beoordeelde leesroute die de oude app niet opstart. Kopieer per beschikbaar apparaat de beide geautoriseerde versleutelde bronstanden, hun revisies, status van nog niet verzonden bewerkingen, eventuele lokale legacy-staging en conflicthistorie vóór normalisatie. Bewaar ook de afzonderlijk gelezen externe beginstand. Nooit de andere persoonlijke kluis openen. Laat een andere schrijver uitsluitend zijn bevoegde gezamenlijke stand veiligstellen. Onversleutelde staging uitsluitend direct in een versleuteld archief opnemen. Geen sleutels, tokens of toegangsinstellingen meenemen. Controleer de bestanden buiten de browser, lees terug en voer eerst een geïsoleerde herstelproef uit. Bij niet veilig te vangen open wijzigingen, ontbrekende veilige export of onbekende bronstatus niets starten. Een offline apparaat is geen lege bron.
+2. **Inventariseren, vergelijken, convergeren en afsluiten.** Kies expliciet de administratie en eigenaar. Ontgrendel de kopieën in een geïsoleerde lezer zonder callbacks, registratie, normalisatie, opschoning of writes naar de bron. Toets standaard of benoemde workspace, shared en exact personal-p1 of personal-p2. Leg per apparaat en bron de lokale en externe revisie, open reviews, wachtrij en inhoudsverschillen vast. Een vergelijking van alleen tijden volstaat niet. Houd alle oorspronkelijke kopieën vast. Bereken in een aparte ruimte een samenvoegvoorstel met herkomst per mutatie en expliciete keuzes bij twijfel. Geen blind starten van de bestaande sync. Alleen na afzonderlijk geautoriseerde convergentie mogen bevoegde schrijvers de goedgekeurde verschillen op de oude route verwerken. Controleer vóór elke schrijfronde dat alle actuele voorstanden herstelbaar zijn. Bij onverwachte mutatie terug naar inventarisatie. Waar de bronnen gelijk zijn volstaat lezen.
+
+   Sluit daarna alle schrijvers af. Eis voor online bronnen aantoonbaar geblokkeerde schrijftoegang voor alle oude accounts, apparaten en automatische routes, inclusief de migrator. Verifieer de effectieve afsluiting per bestemming via providerbewijs en een tweede onafhankelijke revisiemeting. Voer geen proefwrite op echte gegevens uit. Voor lokale bronnen zijn exclusieve toegang, afgesloten processen en aantoonbaar stilgelegde oude installaties vereist. Een marker, minApp, handmatige belofte of twee gelijke metingen alleen voorkomen geen latere write. Een onbereikbaar apparaat met mogelijk unieke wijzigingen, onbevestigde blokkade of ontbrekende bevoegdheid stopt activatie. Bij niet-afdwingbare afsluiting blijft alleen een inspectie van archieven mogelijk.
 3. **Veiligstellen.** Lees beide snapshots op een stabiele grens, controleer beide revisies nogmaals na lezen. Maak twee afzonderlijk versleutelde verliesvrije back-ups buiten de browser, elk met bron-id, versie, volledige inhoud, bijbehorende geschiedenis en controlemanifest. Geen token, passkey of actieve synchronisatieconfiguratie exporteren. Houd oorspronkelijke opslag en versiegeschiedenis intact. Externe historische revisies die geen deel uitmaken van de huidige inhoud blijven in het bronarchief met verwijzingslijst en herstelprocedure. Ontbrekende vereiste historie blokkeert acceptatie.
 4. **Herstelproef.** Laat beide opgeslagen bestanden opnieuw kiezen. Open elk met het bijbehorende wachtwoord in lege geïsoleerde tijdelijke opslag zonder netwerk. Herlees na afsluiten en vergelijk alle records, onbekende velden, relaties, inhoudshashes, historie en financiële controletotalen met het onafhankelijke bronmanifest. Controleer ook een oude revisie. Bij enig verschil stop. Bewaar alleen versleuteld bewijs, nooit wachtwoorden. Pas nu een nieuwe kluis voorbereiden.
 5. **Omzetten.** Maak een nieuw lokaal doel in voorbereiding, met eigen herstelwachtwoord. Verwerk automatisch volgens onderstaande tabel. Laat twijfelgevallen naast elkaar zien. Toon effect van elk besluit en bewaar beide originelen. Herstel of herhaal met dezelfde bronset en keuzes. Nog geen actieve koppeling of invoer van loon.
 6. **Vergelijken.** Heropen het voorbereide doel en voer onafhankelijk de controle hieronder uit. Maak en herstel ook een versleutelde doelkopie. Toon de gebruiker bronnen, doel, toegang, alle afwijkingen en terugvalroute. Bij geldige gelijkheid en nul open vragen wordt ‘Overstap controleren’ actief. Daarna afzonderlijk ‘Deze persoonlijke kluis gebruiken’. Annuleren bewaart het bronpaar.
-7. **Activeren.** Hercontroleer bronbewijzen onder schrijfstop, doelrevisie, eigendom en vrije ruimte. Bij overdracht tussen origins via versleuteld, vers gecontroleerd eindmanifest uit de bronlezer. Geen betrouwbaar eindbewijs betekent geen activatie. Commit lokaal actieve verwijzing, migratiebewijs en generatie atomair. Heropen en valideer. Pas daarna optioneel synchroniseren met een leeg privédoel en de eerste versie teruglezen. Toon ‘Alleen op dit apparaat’ tot die stap lukt. Geen fictieve transactie over browser en netwerk.
+7. **Activeren.** Hercontroleer bronbewijzen onder schrijfstop, doelrevisie, eigendom en vrije ruimte. Bij overdracht tussen origins via versleuteld, vers gecontroleerd eindmanifest uit de bronlezer. Geen betrouwbaar eindbewijs betekent geen activatie. Volg het hervatprotocol hieronder voor verwijzing, bewijs en generatie. Heropen en valideer. Pas daarna optioneel synchroniseren met een leeg privédoel en de eerste versie teruglezen. Toon ‘Alleen op dit apparaat’ tot die stap lukt. Geen fictieve transactie over browser en netwerk.
 8. **Overige apparaten.** Controleer eerst op achtergebleven bronwijzigingen. Vervolgens nieuwe installatie, één verse koppeling per eigen apparaat, inhoud en afsluitingen vergelijken, offline herstart, passkey apart testen. Oude installaties blijven archief. De gebruiker bevestigt per apparaat de status. Geen automatische verwijdering, ook na succesvolle overstap.
 
 ## Toewijzing en historie
@@ -21,7 +23,7 @@ Toekomstig protocol voor VL3. Geen bestaande importknop veronderstellen. De huid
 | items in beide stores | Sleutel uit bronidentiteit, soort en stabiel id. Financiële scope privé of samen uit store. Behoud prijzen, startYm, eenmalige en periodieke instellingen, betaaldata, contracteinde, opzegtermijn, notities en betaler |
 | paid[maand][id] | Herschrijf verwijzingen met dezelfde sleutelkaart. Behoud p, u, a inclusief nul, by, sh, amt en ontbrekende waarden. Herbereken historische aandelen nooit uit actuele gegevens |
 | cats, settle, scen | Behoud categorie-id, kleur, volgorde en standaardverwijzingen, richting en bedrag van verrekeningen, scenario-id, mods, add en volgorde. Dubbelzinnig scenario-id eerst laten aanwijzen |
-| meta, inc, prof | Bewaar oorspronkelijke waarden afgeschermd voor bewijs. Actief alleen eigen budget, loondag, verdeelbeleid, partnernetto en bijdrage met datum en bron. Historische namen alleen waar nodig voor archief. Conflicterende eigen bedragen of geschatte versus feitelijke bijdrage naast elkaar tonen. Geen verzonnen salarisperioden |
+| meta, inc, prof | Bewaar oorspronkelijke waarden afgeschermd voor bewijs, zonder daarvan een actief partnerprofiel te maken. Actief alleen eigen budget, loondag, verdeelbeleid, partnernetto en bijdrage met datum en bron. Historische namen alleen waar nodig voor archief. Conflicterende eigen bedragen of geschatte versus feitelijke bijdrage naast elkaar tonen. Geen verzonnen salarisperioden |
 | monthClosures | Per scope en maand de volledige gebeurtenisgraaf bewaren met id, ouders, tijd en exacte rows of null voor heropening. Originele rijvorm ongewijzigd, koppeling buiten de rij. Meerdere toppen vereisen review. Geen afsluiting van de andere scope afleiden |
 | del, inline del, conflicten, besluiten | Bewaar tijd, oorspronkelijke varianten, verwijzingen en beslisketen. Gelijke verwijdertijd blokkeert herleving. Latere hercreatie alleen met aantoonbare herkomst. Reeds opgeschoonde geschiedenis als beperking vermelden |
 | ref, url, note en bestanden | Geen zelfstandige bijlagenverzameling gevonden in het onderzochte model. Behoud tekst en verwijzingen zonder ze te openen. Inventariseer eventuele ingesloten bestanden op type, lengte, hash en eigenaar. Behoud bytes versleuteld, controleer na teruglezen. Losse externe bestanden blijven extern. Ontbrekende vereiste bytes of te groot voor één bestand blokkeren, geen stille afsplitsing |
@@ -50,7 +52,7 @@ Vóór activatie blijven bronnen leidend. Na activatie eerst alle nieuwe wijzigi
 
 ## Testmatrix voor VL3 en VL10
 
-Herhaal M01–M16 met p1 en p2, default en benoemd, lokaal en gesimuleerd online. Onderbreek vóór en na elke duurzame stap door afsluiten, stroomverlies en herstart. Bewijs telkens ongewijzigde bronhashes, geen ongeautoriseerde netwerkactie, nul dubbelingen, juiste fase en herstelbaarheid. Op iPhone, iPad en Windows ook achtergrond, opslagdruk en offline herstart testen.
+Herhaal M01–M30 en waar toepasselijk S08–S17 met p1 en p2, default en benoemd, lokaal en gesimuleerd online. Onderbreek vóór en na elke duurzame stap door afsluiten, stroomverlies en herstart. Bewijs telkens ongewijzigde bronhashes, geen ongeautoriseerde netwerkactie, nul dubbelingen, juiste fase en herstelbaarheid. Op iPhone, iPad en Windows ook achtergrond, opslagdruk en offline herstart testen.
 
 | ID | Invoer of fout | Vereist resultaat |
 |---|---|---|
@@ -70,3 +72,72 @@ Herhaal M01–M16 met p1 en p2, default en benoemd, lokaal en gesimuleerd online
 | M14 | Oude code, gedeeld apparaat, verkeerde origin, oude client of cache | Geen doeltoegang, salaris of write op oude bestemming |
 | M15 | Tweede apparaat, verlopen code, installatie met bestaande data, passkey faalt | Alleen leeg eigen doel koppelen, wachtwoordroute werkt |
 | M16 | Rollback na loonmutatie, nieuwe bronedit, herstel oude back-up | Doelkopie herstelbaar, geen loon in bron, geen overschrijving |
+
+## Waarom een aparte bronlezer nodig is
+
+| Huidige route op 829ac326 | Gevolg voor het ontwerp |
+|---|---|
+| js/app.js:191,261–335 | Start en merge kunnen opschonen. Voorbeelden en bijbehorende reviewgegevens worden gefilterd. Gelijke conflicterende tijden leveren een voorlopige keuze en review. Neem de ruwe stand eerder op |
+| js/app.js:2352–2371,2405–2424,3339 | Ontgrendeling kan verbinden, bij default legacy-inhoud samenvoegen, opslaan en het inkomen kopiëren. Ook pagehide kan sync starten. Offline openen van de normale app is onvoldoende |
+| js/app.js:2791–2798,2835–2838 en tests/ui/test_core_perioden.py:185–194 | JSON via bestand of klembord verliest schema, domain, __pwaSync en monthClosures. De test verwacht dit. Sluit deze route uit als migratiebewijs |
+| js/app.js:2940–2963 en js/backup-restore.js:6–44 | Herstel wijzigt u en example, betrekt bestaande betalingen en afsluitingen, verwijdert del voor teruggezette posten en kan opnieuw sync plannen. Een proef op het bronapparaat kan ontbrekende inhoud maskeren |
+| js/vastelasten-core.js:228–249, js/multi-vault-adapter.js:38–134 | Seriële flush per actieve kluis, Core beheert eigen metadata. Schema, domein en workspace blijven per bron te toetsen. Geen atomair paarbewijs |
+| js/month-close.js:1–55, js/conflict-review.js:49–110 | Valideer exacte rijvelden, ouders, tijdvolgorde en alle toppen. Behoud pending, records, beslissingen en conflicterende keuzes als versies, zonder automatische beslechting |
+
+### Archief en hervatting
+
+Neem per archief een geauthenticeerd, versleuteld manifest op met formaatversie, bronrol, workspace, apparaatpseudoniem, capture-id, bestandslengtes, bronrevisies, integriteitswaarden van originele enveloppen en gekoppelde onderdelen. Bewaar ook een getypeerde inventaris van onbekende velden, gebeurtenissen en verwijzingen. Een ontbrekend onderdeel is een fout. Houd niet-vertrouwde velden als afgeschermde archiefbytes buiten actieve Core-verwerking. Laat in een leeg tijdelijk profiel zonder verbinding de feitelijke bestanden opnieuw selecteren en met bronwachtwoord openen. Verifieer de bytes en daarna de betekenis met een onafhankelijke lezer die geen merge, pruning, registratie of tijdstempelupdate uitvoert. Sluit en heropen ook de geïsoleerde herstelruimte. Een bron met uitsluitend passkeytoegang en zonder bewezen zelfstandig herstel blijft geblokkeerd.
+
+**Herstelbaar meerstappenprotocol, te kwalificeren bij Regie.** Eén apparaat is coördinator. Gebruik een versleuteld journaal met oplopende revisie en conditionele lokale schrijfcontrole. Een tweede coördinator mag niet tegelijk dezelfde bestemming claimen. Iedere fase schrijft eerst het resultaat onder een nieuwe identiteit en bevestigt daarna pas de fase na teruglezen. Bij een crash blijft een product zonder bijbehorend bewijs in quarantaine. De normale app, koppeling en automatische sync weigeren toegang zolang het vrijgavebewijs ontbreekt. Een door Core technisch geopende kluis is nog geen vrijgegeven administratie.
+
+| Duurzame fase | Bewijs voor overgang | Herstart na onderbreking |
+|---|---|---|
+| Beginstanden veilig | Bestandslijst en herstel per apparaat | Ontbrekende standen alsnog verzamelen. Geen sync |
+| Bronpaar vast | Besluiten, schrijfstop, twee definitieve herstelde archieven en grensrevisies | Bij verlopen stop of andere hash terug naar vergelijking |
+| Doel voorbereid | Nieuwe identiteit, mapping, nul open verschillen, herstelde doelkopie | Controleer bestaande voorbereiding vóór herhaling. Geen nieuw doel aanmaken bij twijfel |
+| Keuze vastgelegd | Gebruikersbevestiging gebonden aan bronhashes, doelhash, generatie en mappingversie | Bij veranderde invoer keuze intrekken en preview herhalen |
+| Vrijgave voorbereid | Doel duurzaam heropend, verwijzing en bewijs hebben dezelfde operatie-id | Zonder overeenstemming geen gewone login. Reconstrueer verwijzing alleen uit geverifieerde keuze en exacte doelkopie |
+| Lokaal actief | Eén conditioneel bijgewerkt vrijgaverecord voor exact deze doelversie. Alle toegangspaden eisen dat record | Controleer record en inhoud opnieuw. Bij verloren record geen lege herstart of impliciete herimport |
+| Extern bevestigd | Bestemmingsbewijs, voorwaardelijke creatie, SHA én inhoudelijke GET volgens README | Bij twijfel uitsluitend lokaal actief met ‘Controle nodig’. Herlees vóór herhaling, blokkeer andere apparaten tot verificatie |
+
+Bij twee opslagmedia kan geen gezamenlijk commitmoment worden beloofd. De lokale vrijgave is het enige omslagpunt. Een mislukte externe stap draait de lokale keuze niet terug. Bij onondersteunde scheiding tussen technische voorbereiding en vrijgave, ontbrekende exclusiviteit of niet te blokkeren auto-sync geen overgang. Een late bronwijziging na vrijgave wordt een aparte terugval- of verschilprocedure.
+
+### Identiteit, verwijderen en verplaatsen
+
+1. Bewaar een omkeerbare sleutelkaart van (bronkluis, workspace, domein, collectie, oorspronkelijk id) naar een uniek doel-id. Gebruik een ondubbelzinnige codering met lengtes, geen samenplakking met scheidingstekens. Een betaalgebeurtenis krijgt daarbij maand en versie. Bewaar bronidentiteit los van de veranderlijke financiële scope. Maak bij bewezen verplaatsing één logische keten met twee bronverwijzingen. Een hergebruikte id zonder bewijs blijft apart.
+2. De app bewaart del[id] voor items en inline del met u voor cats, settle en scen. Verzamel ook verwijderingen zonder actief object. Core zoekt deleted=true met id en updatedAt, bouwt sleutels uit collectiepad en id en houdt __pwaSync.deletions bij. Een inline objectkaart wordt niet vanzelf een door Core gefilterde lijst. Inventariseer beide geschiedenissen vóór merge. Onbekend pad of ontbrekende tijd niet raden. Houd het doel tegen tot beoordeling.
+3. Bewaar de ruwe registers en bevestigingen als geïsoleerd bewijs. Vertaal per bewezen identiteit alle verwijdergebeurtenissen naar een blijvende apphistorie. Voor een door Core ondersteunde doellijst projecteert de adapter id, deleted en updatedAt in het juiste doelpad via het officiële contract. Geen directe wijziging van Core-metadata of import van oude apparaatbevestigingen. Waar die projectie ontbreekt moet de app dezelfde blokkade afdwingen bij lezen, herstel, import en merge. Onbewezen dekking blokkeert activatie.
+4. Binnen vergelijkbare tijden geldt de hoogste verwijdergrens. Oudere, gelijke of ontbrekende bewerkingstijd geeft geen herleving. Gelijkheid met afwijkende inhoud opent review. Alleen bewezen latere expliciete hercreatie met ouderrelatie mag opnieuw actief worden, bij voorkeur met nieuwe generatie van het object. Een recente importtijd telt niet. Verlies van al opgeschoonde markeringen blijft zichtbaar. Een onbetrouwbare historie vereist een autoritatieve herstart vanaf gecontroleerd archief met uitsluiting van oude writers.
+5. Bij verwijderen (app.js:3082–3088) kan paid blijven bestaan. Bij verplaatsen (3129–3132) blijft de bronbetaling staan en ontstaat aan de doelkant een kopie met alleen p en u. De bron kan a, by, sh en amt bevatten. Bewaar beide records, markeer bij bewezen verband de statuskopie als verwijzing zonder tweede kas- of verrekenpost. Een gelijke id en tijd alleen zijn onvoldoende. Bij een afwijkend bedrag of onduidelijke herkomst geen automatische keuze. Oude afgesloten rijen blijven in hun oorspronkelijke scope. De oude verrekening blijft bij de oorspronkelijke betaling. Elke latere zelfstandige betaling vergt eigen bewijs.
+
+## Aanvullende ontwerpproeven
+
+| ID | Synthetische ingreep | Verwachte controle |
+|---|---|---|
+| M17 | Default-workspace met oude staging en nog niet gedeeld inkomen | Capture vóór normale login, identieke beginbytes, nul writes |
+| M18 | Twee apparaten met verschillende offline edits, één afwezig | Beide voorstanden verplicht, geen convergentie bij ontbrekende stand |
+| M19 | Gelijke revisiemetingen maar schrijver nog bevoegd | Geen geldige schrijfstop |
+| M20 | Import van normale JSON met ontbrekende afsluiting | Afwijzen vóór staging, geen aanvulling vanuit actieve installatie |
+| M21 | Sluiting op 80, actuele prijs 95, herstel op leeg apparaat | Beide bedragen, ouders en tijden exact terug |
+| M22 | Crash tussen twee bronflushes of opschoning na 181 dagen | Terug naar onafhankelijke beginarchieven, controle per bron |
+| M23 | del en inline del naast Core-register met ander pad | Beide vertalen of blokkeren, geen verdwenen marker |
+| M24 | Gelijktijdige edit en verwijdering, latere importtijd | Geen herleving, beide kandidaten in review |
+| M25 | Id met scheidingsteken in twee domeinen en scenario | Unieke omkeerbare mapping, dubbelzinnige verwijzing blokkeert |
+| M26 | Verwijderde p1-last met betaalbewijs en verrekening | Historisch saldo gelijk, geen actieve last |
+| M27 | Verplaatsing met afwijkende a en statuskopie | Twee bronrecords, één bewezen betaling en één saldo-effect |
+| M28 | Doelkopie beschadigd na groene preview | Geen vrijgave, doel opnieuw onafhankelijk herstellen |
+| M29 | Crash tussen keuze, verwijzing en vrijgave, tweede tab | Geen tussentijdse toegang, precies één bevestigde activering |
+| M30 | Externe respons kwijt, daarna rollback met nieuwe ontvangst | Geen dubbele PUT, doel apart herstelbaar, loon blijft uit bron |
+
+| ID | Toegangsroute | Vereiste uitkomst |
+|---|---|---|
+| S08 | Publieke repository met akkoordvakje | Alle gegevensverzoeken geblokkeerd |
+| S09 | Privérepository met andere lezer of onbekende rechten | Alleen lokaal |
+| S10 | Andere eigenaar, branch, padalias of omleiding | Afwijzen vóór payloadverkeer |
+| S11 | Oude v2/v3-configuratie of back-up wijst naar gedeeld doel | Geen automatische overname |
+| S12 | Dezelfde code op hetzelfde en op een ander apparaat | Lokale herhaling geweigerd, tweede apparaat toont grens van lokale bescherming, geen claim van wereldwijde blokkade |
+| S13 | Verlopen code, verkeerd domein of verkeerde generatie | Geen import of lokale activatie |
+| S14 | Bestemming verandert bij geplande achtergrondretry | Oude operatie ongeldig, geen upload naar vervangend doel |
+| S15 | Rechten vervallen tijdens herstel of wachtwoordwijziging | Verzoek stoppen, lokale gegevens behouden, externe toestand controleren |
+| S16 | Nieuwe SHA maar GET wijkt af of ontbreekt | Geen groen synchronisatiebewijs of herkoppeling |
+| S17 | Oude tab, serviceworker of ontbrekende vrijgavemarker | Geen doeltoegang of auto-sync, herstel beschikbaar |
