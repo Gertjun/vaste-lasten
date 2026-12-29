@@ -59,7 +59,7 @@ Herstel in afzonderlijke ruimte met wachtwoord, preview, huidige veiligheidskopi
 | §§1–5 | Deze inventarisatie, technische keuze en toegangsgrenzen |
 | §6 | [Overgang, controleoverzicht en M01–16](MIGRATIE.md) |
 | §§7, 9–11 | [Loonmodel, schermen, simulator en financiële integratie](LOON.md) |
-| §8 | [Jaarmatrix en referentieproeven](FISCAAL.md) · officiële jaarbronnen nog niet verifieerbaar |
+| §8 | [Jaarmatrix en referentieproeven](FISCAAL.md) · geverifieerde publicaties en open bronvragen per jaar |
 | §§12–15 | [Programma, vervangingsteksten, besluiten en reviewopdracht](BESLUIT.md) en [actuele overdracht met exacte refs](https://github.com/Gertjun/vaste-lasten/pull/56) |
 
-Geen gereedmelding voor uitvoering. Vereist zijn onder meer primaire broncontrole, onafhankelijke beoordeling, antwoord op de Core-vragen en afzonderlijke besluitvorming. Alle toekomstige testmatrices beschrijven acceptatie-eisen, geen behaalde uitkomsten.
+Geen gereedmelding voor uitvoering. Vereist zijn onder meer afronding van de primaire broncontrole, onafhankelijke beoordeling, antwoord op de Core-vragen en afzonderlijke besluitvorming. Alle toekomstige testmatrices beschrijven acceptatie-eisen, geen behaalde uitkomsten.
