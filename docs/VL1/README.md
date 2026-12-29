@@ -51,3 +51,15 @@ Elk commando draagt basisrevisie, unieke operatie-id en generatie. Controleer di
 Identieke operaties eenmaal toepassen, onafhankelijke objecten combineren. Afwijkende versies van dezelfde registratie, delete tegen edit, overlappende loonintervallen of twee beslissingen worden expliciete review met beide varianten en ouders. Geen definitief totaal bij open conflict. Bewaar verwijdermarkeringen inclusief historie zonder tijdgestuurde pruning totdat alle relevante apparaten aantoonbaar voorbij die revisie zijn en een apart bewaarbeleid is goedgekeurd. De oude 180-dagenregel kan reeds verdwenen markeringen niet terughalen.
 
 Herstel in afzonderlijke ruimte met wachtwoord, preview, huidige veiligheidskopie en revisiecontrole. Herstel als nieuwe versie met herkomst. Bij volledige vervanging nieuwe generatie en herkoppeling. Geen oude pending writes overnemen. Update uitsluitend na bevestigde opslag en kluissluiting, bij controllerwissel writes stoppen en opnieuw valideren. IMP-D4 behouden, nooit cache of kluis wissen. Nieuw domein met expliciet hoger schema en minApp op eerste geschikte release, ook vóór lokale write, import en sync controleren. DATA_NEEDS 3.1.0 alleen als historische grens interpreteren.
+
+## Leesroute en afbakening
+
+| Opdracht | Bewijs in deze kandidaat |
+|---|---|
+| §§1–5 | Deze inventarisatie, technische keuze en toegangsgrenzen |
+| §6 | [Overgang, controleoverzicht en M01–16](MIGRATIE.md) |
+| §§7, 9–11 | [Loonmodel, schermen, simulator en financiële integratie](LOON.md) |
+| §8 | [Jaarmatrix en referentieproeven](FISCAAL.md) · officiële jaarbronnen nog niet verifieerbaar |
+| §§12–15 | [Programma, vervangingsteksten, besluiten en reviewopdracht](BESLUIT.md) en [actuele overdracht met exacte refs](https://github.com/Gertjun/vaste-lasten/pull/56) |
+
+Geen gereedmelding voor uitvoering. Vereist zijn onder meer primaire broncontrole, onafhankelijke beoordeling, antwoord op de Core-vragen en afzonderlijke besluitvorming. Alle toekomstige testmatrices beschrijven acceptatie-eisen, geen behaalde uitkomsten.
