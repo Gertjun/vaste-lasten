@@ -188,7 +188,7 @@ REG-01 geldt ook bij uitval vóór en na activateFresh en bij reset vóór stage
 
 Valideer per revisie de volledige samenhang van de gegevens vóór normale lezing als feit, vrijgave, lokaal bevestigen, herstel, samenvoegen en PUT. Bouw vanuit de gemeenschappelijke basis beide takken op. Controleer ook bij verschillende id’s de gecombineerde toestand tegen rekeningcontract 1 in LOON. Vereis unieke ankers en bronregels, niet-overlappende afspraken en aandelen, geldige referenties en verwijdergrenzen, sluitende tegenboekingen of expliciete transit, centbehoud, toewijzingslimieten per ontvangst, verplichting en beschikbaar saldo, en intacte afsluitingen. Een latere bewezen saldodaling geeft een zichtbaar tekort en blokkeert nieuwe allocatie. Twee tegelijk toegevoegde allocaties boven de grens vormen daarentegen een conflict.
 
-Publiceer een samengestelde groep uitsluitend als geheel bij ongewijzigde basisrevisie. Bij een gewijzigde basis opnieuw valideren. Bij strijd beide takken en basis versleuteld isoleren, laatste geldige stand herkenbaar houden, betrokken totalen en verzending blokkeren. Toon de afzonderlijke varianten en gevolgen. Herhaal alle controles na expliciete keuze, herstart en herstel. Geen laatste-schrijver-wint. X06 en X07 gelden ook na onderbreking en tussen twee tabbladen.
+Publiceer een samengestelde groep uitsluitend als geheel bij ongewijzigde basisrevisie. Bij een gewijzigde basis opnieuw valideren. Bij strijd beide takken en basis versleuteld isoleren, laatste geldige stand herkenbaar houden, definitieve betrokken totalen en gewone verzending van de ongeldige groep blokkeren. Toon de afzonderlijke varianten en gevolgen. Herhaal alle controles na expliciete keuze, herstart en herstel. Geen laatste-schrijver-wint. X06 en X07 gelden ook na onderbreking en tussen twee tabbladen.
 
 Geert en Regie moeten vóór VL2 de hosting, de providerwaarborg tegen rechtenwijziging tijdens een aanvraag en de onafhankelijk vertrouwde beheerder van actuele generatie en intrekking aanwijzen. Leg vast wie intrekt, wie actualiteit bevestigt en hoe verlies van die bron wordt afgehandeld. Zonder bewijs geen externe payload, nieuwe installatie via koppeling of heractivatie. Bestaande lokale toegang blijft offline mogelijk. Een lokale preview verleent geen nieuwe rechten.
 
@@ -209,9 +209,29 @@ Toets per release een complete inventaris met versie en integriteit van HTML, CS
 | Inzicht, trends, vergelijking | 1/5/6 kies reeks, tabel en index | U01, F6/17, gaten en gelijke cijfers |
 | Wat als en oude scenario’s | 7 importeer bewezen variant in kopie, vergelijk en herstel | L10, F16, X12, onbegrepen variant alleen in archief |
 | Planning, saldi en doelen | 8 inspecteer verloop, eigendom en tekort | K2–7, X06/10/11 |
-| Export en lokale back-up | Instellingen kies bereik, XLSX of versleutelde kopie, heropen offline | U03/08, M04/30 |
+| Export en lokale back-up | Instellingen kies bereik, CSV, XLSX of versleutelde kopie, heropen offline | U03/08, M04/30 |
 | Werkruimte, koppeling, wachtwoord, passkey en apparaten | Kluiskeuze en Instellingen, bron en doel gescheiden | W6/48/49, S08–17, V01–06 |
 | Sync, geschiedenis, herstel en update | Instellingen, toon wachtrij, preview en opnieuw proberen | S01–07, M13/26, U05–07 |
 | Thema, navigatie en weergave | Instellingen, wissel thema en schermbreedte | U01/02, contrast en focus |
 
 Herhaal per rij leeg, gevuld, gesloten, conflict en offline waar toepasselijk. Leg uitzonderingen vast. Geen bewerking achter een blokkade. Controleer ook terugknop, selectie, schermlezer, toetsenbord, foutfocus en gelijke toegankelijke tabellen volgens het schermcontract.
+
+## T01 · bewijs bij conflicten
+
+Houd drie versies gescheiden. Bewaar de laatste geldige financiële stand met revisie. Sla de ongeldige kandidaat duurzaam in lokale versleutelde quarantaine op. Maak voor beoordeling een apart beveiligd object met conflict-ID, gemeenschappelijke basis, beide takken, ouderrevisies, bronbewijzen en later de keuze met revisie. Alleen een aantoonbaar ondersteund Core-contract mag dit object na actuele bestemmings-, generatie- en bevoegdheidscontrole via de privéroute uitwisselen. Geen gewone PUT van een ongeldige groep. Ontbreekt het contract of de bevestiging, toon blijvend ‘conflict lokaal bewaard, synchronisatie geblokkeerd’ en bied geïsoleerd herstel uit de beveiligde kopie en opnieuw controleren aan. Houd de laatste geldige stand herkenbaar. Geen succesmelding of opruiming vóór onafhankelijke herlezing en overeenstemming op beide apparaten.
+
+Bij onzekere uitkomst eerst teruglezen op operatie-ID. Bewaar latere lokale wijzigingen als eigen revisie. Herbereken bij gewijzigde ouders de preview en vraag opnieuw akkoord. Bewijs blijft behouden ongeacht de gekozen tak (FIN-X16). Een verouderde client mag geen revisie overschrijven. De app valideert feiten en verdelingen, Core moet atomaire opslag, revisiecontrole en veilig transport ondersteunen.
+
+Herhaal bij X06–07, S03–07, S14, M26, CR03/04/08/09 en U05 twee reserveringen van 600 uit 1.000, twee claims van 800 op 1.200, twee ankers op dezelfde grens, gelijktijdige wijzigingen aan verschillende tegenregels van transfer of terugboeking en onafhankelijke wijzigingen aan dezelfde afsluiting of eigendomshistorie. Toets beide volgordes, onderbreking, herstart, oude client, nieuwe lokale invoer tijdens onzekere uitkomst en expliciete keuze. Vereis beide varianten na herstel, correcte blokkade en na oplossing gelijke geldige uitkomst zonder dubbele feiten.
+
+## T04 · aanvullende acties en regressies
+
+App en UX toetsen onderstaande routes offline, klein en breed, met toetsenbord en schermlezer, ook na herstart en bij vergrendeling. Behoud de bestaande acht schermen en navigatie.
+
+| Route | Actie en verwacht bewijs | Moment |
+|---|---|---|
+| Lasten → Nieuwe last | Primaire actie bereikbaar op 320 px en bij 200% zoom. Maak eenmalige en terugkerende last, beëindig en controleer historie | VL7/10/13 U01 |
+| Overzicht → contracten en lasten | Open aandacht vereisend contract. Controleer datum voorbij, nog te betalen en betaald op grensdatum, filter en terugkeer zonder dubbele of verdwenen post | VL7/10/13 U01 |
+| Instellingen → Gegevens → CSV export | Kies bereik, controleer autorisatie, waarschuw voor leesbaar bestand. Test tekst met formuleprefix, aanhalingstekens, scheidingstekens, regels en centen. Controleer veilige celweergave en uitsluitend gekozen gegevens offline | VL7/10/13 U03/08 |
+| Instellingen → Gegevens → import en herstel | Test oude ondersteunde formaten en XLSX afzonderlijk met synthetische bestanden, preview, annuleren en fout zonder overschrijven. Gewone JSON bewijst geen verliesvrije migratie. Vervanging vereist veilig overgangsbesluit | VL3/7/13 M04/30 |
+| Instellingen → uiterlijk en navigatie | Wijzig accent op één apparaat, ander ongewijzigd. Controleer actieve sectie, focus, terugkeer, instellingenstatus en contrast in officiële schil | VL2/7/13 U01/08 |
