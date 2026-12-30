@@ -114,30 +114,88 @@ Bij twee opslagmedia kan geen gezamenlijk commitmoment worden beloofd. De lokale
 
 | ID | Synthetische ingreep | Verwachte controle |
 |---|---|---|
-| M17 | Default-workspace met oude staging en nog niet gedeeld inkomen | Capture vóór normale login, identieke beginbytes, nul writes |
-| M18 | Twee apparaten met verschillende offline edits, één afwezig | Beide voorstanden verplicht, geen convergentie bij ontbrekende stand |
-| M19 | Gelijke revisiemetingen maar schrijver nog bevoegd | Geen geldige schrijfstop |
-| M20 | Import van normale JSON met ontbrekende afsluiting | Afwijzen vóór staging, geen aanvulling vanuit actieve installatie |
-| M21 | Sluiting op 80, actuele prijs 95, herstel op leeg apparaat | Beide bedragen, ouders en tijden exact terug |
-| M22 | Crash tussen twee bronflushes of opschoning na 181 dagen | Terug naar onafhankelijke beginarchieven, controle per bron |
-| M23 | del en inline del naast Core-register met ander pad | Beide vertalen of blokkeren, geen verdwenen marker |
-| M24 | Gelijktijdige edit en verwijdering, latere importtijd | Geen herleving, beide kandidaten in review |
-| M25 | Id met scheidingsteken in twee domeinen en scenario | Unieke omkeerbare mapping, dubbelzinnige verwijzing blokkeert |
-| M26 | Verwijderde p1-last met betaalbewijs en verrekening | Historisch saldo gelijk, geen actieve last |
-| M27 | Verplaatsing met afwijkende a en statuskopie | Twee bronrecords, één bewezen betaling en één saldo-effect |
-| M28 | Doelkopie beschadigd na groene preview | Geen vrijgave, doel opnieuw onafhankelijk herstellen |
-| M29 | Crash tussen keuze, verwijzing en vrijgave, tweede tab | Geen tussentijdse toegang, precies één bevestigde activering |
-| M30 | Externe respons kwijt, daarna rollback met nieuwe ontvangst | Geen dubbele PUT, doel apart herstelbaar, loon blijft uit bron |
+| M17 | Twee apparaten met verschillende wijzigingen vóór eerste sync | Beide oorspronkelijke standen beschikbaar |
+| M18 | Last verplaatst van samen naar privé | Geen dubbele betaling, verrekening behouden |
+| M19 | Last verplaatst van privé naar samen | Historische betekenis behouden |
+| M20 | Verwijderde last met bestaande betaalhistorie | Financiële historie blijft zichtbaar |
+| M21 | Twee afzonderlijke `default`-administraties met gelijke rol | Geen automatische verkeerde combinatie |
+| M22 | Werkelijke appverwijdering zonder generieke tombstone | Geen herleving na migratie |
+| M23 | Archiefobject met generieke `deleted`-velden | Originele archiefinhoud blijft intact |
+| M24 | Bron verandert tussen eindmanifest en activatie | Activatie geweigerd |
+| M25 | Journaal ontbreekt na reeds geslaagde activatie | Geen tweede doelkluis |
+| M26 | Verloren externe bevestiging met opvolgende lokale wijziging | Beide revisies verantwoord |
+| M27 | Gedeeltelijke lokale opslag op twee bronkluizen | Geen schijnbaar compleet bronpaar |
+| M28 | Ontbrekende eerdere externe historie | Expliciete blokkade of afzonderlijk besluit |
+| M29 | Eén teruggezette kluis uit verkeerde administratie | Geen combinatie |
+| M30 | Opslagdruk tijdens herstel van doelback-up | Geen beschadiging van actieve gegevens |
 
 | ID | Toegangsroute | Vereiste uitkomst |
 |---|---|---|
-| S08 | Publieke repository met akkoordvakje | Alle gegevensverzoeken geblokkeerd |
-| S09 | Privérepository met andere lezer of onbekende rechten | Alleen lokaal |
-| S10 | Andere eigenaar, branch, padalias of omleiding | Afwijzen vóór payloadverkeer |
-| S11 | Oude v2/v3-configuratie of back-up wijst naar gedeeld doel | Geen automatische overname |
-| S12 | Dezelfde code op hetzelfde en op een ander apparaat | Lokale herhaling geweigerd, tweede apparaat toont grens van lokale bescherming, geen claim van wereldwijde blokkade |
-| S13 | Verlopen code, verkeerd domein of verkeerde generatie | Geen import of lokale activatie |
-| S14 | Bestemming verandert bij geplande achtergrondretry | Oude operatie ongeldig, geen upload naar vervangend doel |
-| S15 | Rechten vervallen tijdens herstel of wachtwoordwijziging | Verzoek stoppen, lokale gegevens behouden, externe toestand controleren |
-| S16 | Nieuwe SHA maar GET wijkt af of ontbreekt | Geen groen synchronisatiebewijs of herkoppeling |
-| S17 | Oude tab, serviceworker of ontbrekende vrijgavemarker | Geen doeltoegang of auto-sync, herstel beschikbaar |
+| S08 | Publieke synchronisatiebestemming | Geweigerd |
+| S09 | Oude gedeelde bestemming met nieuw bestandspad | Geweigerd |
+| S10 | Bestemming wijzigen na succesvolle installatie | Alleen opnieuw gevalideerde persoonlijke opslag |
+| S11 | Eén geldige code op twee lege apparaten | Werkelijke replaygrens aantoonbaar |
+| S12 | Nieuw apparaat na herstel met nieuwe generatie | Oude generatie geweigerd |
+| S13 | Afmelden vóór eerste synchronisatie | Verwijderhistorie blijft behouden |
+| S14 | Instellingen openen terwijl autosync gepland is | Geen onzichtbare onbevestigde wijziging |
+| S15 | Serviceworker wisselt tijdens opslag | Geen verlies of ongecontroleerde hervatting |
+| S16 | Bestandsomvang overschrijdt toegestane grens | Tijdige blokkade vóór upload |
+| S17 | Verkeerde externe wachtwoordgegevens | Lokale toegang blijft beschermd |
+
+### Schrijfstop en bewijs bij hervatting
+
+Na goedgekeurde convergentie en vóór het eindmanifest begint de stop. De eigenaar tekent per bron de identiteit, bevoegde schrijvers, begin, geldigheidsgrens, ingetrokken rechten, gemeten revisies en controles af. De onafhankelijke herstelbeoordelaar controleert opnieuw vóór vrijgave. Verleng vóór afloop zonder onderbreking of begin opnieuw bij de verschillencontrole. Houd oude bronnen na activatie alleen-lezen tot een apart terugval- of opruimbesluit.
+
+| Bron | Verantwoordelijke en vereiste waarborg |
+|---|---|
+| Eigen lokale kluis en staging | Eigenaar sluit alle processen en blokkeert herstart en achtergrondtaken op elk apparaat. Bewijs met apparaatbeheer en onveranderlijke opname per installatie. Een tabslot is onvoldoende |
+| Gezamenlijke lokale kluis | Iedere bevoegde schrijver levert hetzelfde bewijs voor zijn gezamenlijke stand. Geen inzage in diens privékluis. Ontbrekend apparaat of oncontroleerbare herstart blokkeert |
+| Externe persoonlijke en gezamenlijke historie | Beheerder per repository levert bewijs van afgedwongen alleen-lezen toegang voor alle routes inclusief beheerders en automatisering. Controleer bestand, branch en historie tegen vastgelegde revisies. Zonder garantie gedurende de gehele vrijgave geen activatie |
+| Offline archief | Eigenaar houdt originelen op schrijfbeveiligd medium. Onafhankelijke lezer vergelijkt manifest, onderdelen en revisies zonder terugschrijven |
+
+Voor M21 en M29 geldt de volgende controle. Een naam als default of een gelijke rol verbindt geen bronnen. Eis een aantoonbare gemeenschappelijke administratieherkomst, bijvoorbeeld een eerdere geverifieerde koppeling van beide bronidentiteiten aan dezelfde administratie. Ontbreekt dit bij een herstelde of gedeeltelijke installatie, houd de opnamen apart. Vul een ontbrekende helft nooit uit een andere installatie aan op basis van naam. Inventariseer ook ingesloten bytes en verwachte oudere revisies. Bij gaten geen automatische voortgang. Alleen een apart besluit over aantoonbaar ontbrekende historie kan de vereiste dekking herzien.
+
+Bij verloren journaal eerst het unieke vrijgaverecord en de ondertekende of geauthenticeerde bewijsset controleren. Herbouw alleen de administratieve voortgang voor diezelfde operatie. Zonder sluitend bewijs uitsluitend geïsoleerd herstel, nooit een tweede doel. Verandert een bron vóór vrijgave, trek keuze en eindmanifest in. Bewaar eerdere en latere standen afzonderlijk. M17 moet bijvoorbeeld €100 én €120 opleveren vóór keuze.
+
+### Verwijdering per collectie
+
+| Bronvorm | Sleutel en doelgedrag |
+|---|---|
+| items en del[id] | Koppel ook verweesde del aan de sleutel van items, gebruik de tijd uit del als verwijdergrens. Vergelijk met u van iedere variant |
+| cats, settle en scen | Per collectie eigen sleutelruimte. Inline del met u wordt een verwijdergebeurtenis binnen die collectie. Verwijderde categorie laat historische labels intact, verwijderde verrekening blijft reconstrueerbaar en verwijderd scenario blijft buiten actieve berekeningen |
+| paid | Behoud maand, post, versie en status ook bij verdwenen post. Uitvinken is een statuswijziging. Geen automatische verwijdering op basis van del van items |
+| monthClosures en conflicten | Behoud alle ouders, rijverwijzingen en keuzes. Heropening is een opvolgende gebeurtenis. Geen fysieke verwijdering bij een lege actuele top |
+| __pwaSync.deletions | Valideer pad en id tegen de sleutelkaart. Breng alleen aantoonbaar bijpassende gebeurtenissen in de doelhistorie. Archiefbytes met deleted blijven ongewijzigd buiten actieve collecties |
+
+
+## Aanvullende varianten buiten de auditnummering
+
+| ID | Situatie | Verwacht resultaat |
+|---|---|---|
+| EXTRA-M17 | Default-workspace met oude staging en nog niet gedeeld inkomen | Capture vóór normale login, identieke beginbytes, nul writes |
+| EXTRA-M18 | Twee apparaten met verschillende offline edits, één afwezig | Beide voorstanden verplicht, geen convergentie bij ontbrekende stand |
+| EXTRA-M19 | Gelijke revisiemetingen maar schrijver nog bevoegd | Geen geldige schrijfstop |
+| EXTRA-M20 | Import van normale JSON met ontbrekende afsluiting | Afwijzen vóór staging, geen aanvulling vanuit actieve installatie |
+| EXTRA-M21 | Sluiting op 80, actuele prijs 95, herstel op leeg apparaat | Beide bedragen, ouders en tijden exact terug |
+| EXTRA-M22 | Crash tussen twee bronflushes of opschoning na 181 dagen | Terug naar onafhankelijke beginarchieven, controle per bron |
+| EXTRA-M23 | del en inline del naast Core-register met ander pad | Beide vertalen of blokkeren, geen verdwenen marker |
+| EXTRA-M24 | Gelijktijdige edit en verwijdering, latere importtijd | Geen herleving, beide kandidaten in review |
+| EXTRA-M25 | Id met scheidingsteken in twee domeinen en scenario | Unieke omkeerbare mapping, dubbelzinnige verwijzing blokkeert |
+| EXTRA-M26 | Verwijderde p1-last met betaalbewijs en verrekening | Historisch saldo gelijk, geen actieve last |
+| EXTRA-M27 | Verplaatsing met afwijkende a en statuskopie | Twee bronrecords, één bewezen betaling en één saldo-effect |
+| EXTRA-M28 | Doelkopie beschadigd na groene preview | Geen vrijgave, doel opnieuw onafhankelijk herstellen |
+| EXTRA-M29 | Crash tussen keuze, verwijzing en vrijgave, tweede tab | Geen tussentijdse toegang, precies één bevestigde activering |
+| EXTRA-M30 | Externe respons kwijt, daarna rollback met nieuwe ontvangst | Geen dubbele PUT, doel apart herstelbaar, loon blijft uit bron |
+
+| ID | Toegangsroute | Vereiste uitkomst |
+|---|---|---|
+| EXTRA-S08 | Publieke repository met akkoordvakje | Alle gegevensverzoeken geblokkeerd |
+| EXTRA-S09 | Privérepository met andere lezer of onbekende rechten | Alleen lokaal |
+| EXTRA-S10 | Andere eigenaar, branch, padalias of omleiding | Afwijzen vóór payloadverkeer |
+| EXTRA-S11 | Oude v2/v3-configuratie of back-up wijst naar gedeeld doel | Geen automatische overname |
+| EXTRA-S12 | Dezelfde code op hetzelfde en op een ander apparaat | Lokale herhaling geweigerd, tweede apparaat toont grens van lokale bescherming, geen claim van wereldwijde blokkade |
+| EXTRA-S13 | Verlopen code, verkeerd domein of verkeerde generatie | Geen import of lokale activatie |
+| EXTRA-S14 | Bestemming verandert bij geplande achtergrondretry | Oude operatie ongeldig, geen upload naar vervangend doel |
+| EXTRA-S15 | Rechten vervallen tijdens herstel of wachtwoordwijziging | Verzoek stoppen, lokale gegevens behouden, externe toestand controleren |
+| EXTRA-S16 | Nieuwe SHA maar GET wijkt af of ontbreekt | Geen groen synchronisatiebewijs of herkoppeling |
+| EXTRA-S17 | Oude tab, serviceworker of ontbrekende vrijgavemarker | Geen doeltoegang of auto-sync, herstel beschikbaar |

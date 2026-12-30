@@ -1,12 +1,12 @@
 # VL1 · Eén persoonlijke kluis en loonontwikkeling
 
-Correctiekandidaat VL1-R1 van 29 december 2026. Uitsluitend synthetische voorbeelden. Alle nieuwe contracten zijn voorstellen. De bestaande regels blijven gelden tot afzonderlijke aanvaarding. Geen uitvoeringsopdracht voor VL2–10.
+Correctiekandidaat VL1-R1a op basis van de audit van 29 december 2026. Uitsluitend synthetische voorbeelden. Alle nieuwe contracten zijn voorstellen. De bestaande regels blijven gelden tot afzonderlijke aanvaarding. Geen uitvoeringsopdracht voor VL2–10.
 
 ## Controlebasis
 
 [App](https://github.com/Gertjun/vaste-lasten/tree/829ac326cbcd52391bd1ef22a2e4d41cef4db2d0) tree a8c59912e0852d609e7b4359e83a7074f460c862, 3.10.3. Main gelijk aan opdracht. Open PR #51 alleen setup-node, geen overige open issues vóór reservering, governance/wp5-apps op 11f12d59 en Dependabot op 14cdf5ba. Geen app-release via Releases aangetroffen. Twee groene runs op basis, waaronder [52391612931](https://github.com/Gertjun/vaste-lasten/actions/runs/52391612931). README Stand liep achter op het register. Geen uitspraak over installatie op apparaten.
 
-[Regie](https://github.com/Gertjun/PWA-Core/tree/b1636a6dca44657603d532986f37c3ee10630d61/docs/governance) · HANDOVER, DEVELOPMENT-REGISTER, PARALLEL-DEVELOPMENT, CORE-INTEGRATION-PLAN en project-instructions/Vaste-Lasten. Geen actieve VL-reservering gevonden. [Reservering #54](https://github.com/Gertjun/vaste-lasten/issues/54) geldt lokaal voor ChatGPT VL1-20261229-6ceef08a. Geen centrale registratie geclaimd.
+[Regie](https://github.com/Gertjun/PWA-Core/tree/b1636a6dca44657603d532986f37c3ee10630d61/docs/governance) · HANDOVER, DEVELOPMENT-REGISTER, PARALLEL-DEVELOPMENT, CORE-INTEGRATION-PLAN en project-instructions/Vaste-Lasten. Geen actieve VL-reservering gevonden. [Reservering #54](https://github.com/Gertjun/vaste-lasten/issues/54) geldt lokaal voor ChatGPT VL1-20261229-6ceef08a. Geen centrale registratie geclaimd. R1a vervolgt dezelfde reservering zonder schrijverswissel op concept-PR #56 vanaf 9c44a6a264038119c5cbf25c12b1619d01542615, tree 9c4cb4b51e27b01714eb769023a20aa2a250ca8e. #55 blijft open. App-main en Core-main zijn ongewijzigd.
 
 [Norm 9 december](https://github.com/Gertjun/PWA-Core/tree/6deafef6ffb1c30d7128018c91231f1fd9d675b1/docs/governance) tree e088a617d583dc9827bd6c9fabbfe6715a0f07a3 volgens PROGRAMMA-STATUS, met D43/D44 en overdracht D47. INDEX, WORKFLOW, EXCEPTIONS en sources voor UX/HTML samen toepassen met strengere lokale AGENTS, CLAUDE en besluiten. Historische kandidaatkoppen geven geen vrijstelling. IR08 is afgehandeld voor externe documentatiekopieën. De HTML- en UX-eisen blijven gelden, zie AGENTS.md slot en [COORDINATION-VALIDATION](https://github.com/Gertjun/PWA-Core/blob/b1636a6dca44657603d532986f37c3ee10630d61/docs/governance-program/COORDINATION-VALIDATION.md#L116).
 
@@ -14,12 +14,12 @@ Correctiekandidaat VL1-R1 van 29 december 2026. Uitsluitend synthetische voorbee
 
 | Vindplaats op basis | Gedrag nu | Ontwerp en regressiebewijs |
 |---|---|---|
-| js/multi-vault-adapter.js, vastelasten-core.js | Default pwa-core-v1/samen.json en eigen-p1.json of eigen-p2.json, benoemde workspace met eigen paden en prefixes. Drie mogelijke domeinen, twee actief. Schema 1–4, startYm vanaf 3, monthClosures vanaf 4 | Alleen geselecteerde combinatie lezen. Controleer workspace, eigenaar en domein afzonderlijk. Tests multi-vault-adapter, empty-core-setup/runtime, vastelasten-core behouden als bronproeven |
+| js/multi-vault-adapter.js, js/vastelasten-core.js | Default pwa-core-v1/samen.json en eigen-p1.json of eigen-p2.json, benoemde workspace met eigen paden en prefixes. Drie mogelijke domeinen, twee actief. Schema 1–4, startYm vanaf 3, monthClosures vanaf 4 | Alleen geselecteerde combinatie lezen. Controleer workspace, eigenaar en domein afzonderlijk. Behoud tests/multi-vault-adapter.test.mjs, tests/empty-core-setup.test.mjs, tests/empty-core-runtime.test.mjs, tests/vastelasten-core.test.mjs als bronproeven |
 | js/app.js, index.html | Kluiskeuze, gebruiker, twee wachtwoorden, oude synchronisatie en lokale voorbeelden. shareMyIncome kopieert prof.income naar samen.inc bij start/sync | Nieuwe start zonder partnerlogin, gedeelde inkomenswrite, oude instellingen of legacy-import. Ook geen indirecte write bij pagehide, herstel of automatisch opslaan |
-| bundle-biometric.js, vastelasten-core.js, core/pair.js en oudere adapter device-pairing.js | Persoonsbundel, twee v3-codes, workspacecontrole en v2-route | Eén nieuwe apparaatregistratie en één code per koppeling. Oude codes uitsluitend in oude context. device-pairing en password-change uitbreiden |
-| backup-restore.js, conflict-review.js, month-close.js | Herstel per actief paar, reviewtaken en besluiten, onveranderlijke afsluitingen per domein | Eén hersteltransactie, twee financiële scopes. Behoud reviewgeschiedenis en alle ouders. backup-restore, conflict-review-merge, core-review-sync.integration, deletion-acceptance |
-| js/app.js, ARCHITECTUUR, docs/SYNC-CONCURRENCY-ACCEPTANCE.md | Per store opslaan, wijzigingen, wachtrij, tabbladen, geschiedenis, verdeelsleutel, scenario en export | Eén revisie, consistente leesversie voor alle schermen. sync-store, core-sync-scheduling, equal-timestamp-merge-probe en UI voor bijdragen en tabbladen |
-| sw.js, manifest.webmanifest, docs/PWA-PILOT-FASE-4.md | Offline shell, versies, update en cache-isolatie | Alleen statische assets cachen. cache-isolation, test_verse_precache en upgrade_pilot met echte oude baseline en synthetische inhoud |
+| js/bundle-biometric.js, js/vastelasten-core.js, js/core/pair.js en oudere adapter js/device-pairing.js | Persoonsbundel, twee v3-codes, workspacecontrole en v2-route | Eén nieuwe apparaatregistratie en één code per koppeling. Oude codes uitsluitend in oude context. tests/device-pairing.test.mjs, tests/password-change.test.mjs uitbreiden |
+| js/backup-restore.js, js/conflict-review.js, js/month-close.js | Herstel per actief paar, reviewtaken en besluiten, onveranderlijke afsluitingen per domein | Eén hersteltransactie, twee financiële scopes. Behoud reviewgeschiedenis en alle ouders. tests/backup-restore.test.mjs, tests/conflict-review-merge.test.mjs, tests/core-review-sync.integration.test.mjs, tests/deletion-acceptance.test.mjs |
+| js/app.js, ARCHITECTUUR.md, docs/SYNC-CONCURRENCY-ACCEPTANCE.md | Per store opslaan, wijzigingen, wachtrij, tabbladen, geschiedenis, verdeelsleutel, scenario en export | Eén revisie, consistente leesversie voor alle schermen. tests/sync-store.test.mjs, tests/core-sync-scheduling.test.mjs, tests/equal-timestamp-merge-probe.test.mjs en tests/ui/test_bijdrage.py en tests/ui/test_tabbladen.py |
+| sw.js, manifest.webmanifest, docs/PWA-PILOT-FASE-4.md | Offline shell, versies, update en cache-isolatie | Alleen statische assets cachen. tests/cache-isolation.test.mjs, tests/ui/test_verse_precache.py en tests/ui/upgrade_pilot.py met echte oude baseline en synthetische inhoud |
 
 ## Doelarchitectuur
 
@@ -64,7 +64,7 @@ Herstel in afzonderlijke ruimte met wachtwoord, preview, huidige veiligheidskopi
 
 Geen gereedmelding voor uitvoering. Vereist zijn onder meer afronding van de primaire broncontrole, onafhankelijke beoordeling, antwoord op de Core-vragen en afzonderlijke besluitvorming. Alle toekomstige testmatrices beschrijven acceptatie-eisen, geen behaalde uitkomsten.
 
-## Contracttoets VL1-R1
+## Contracttoets VL1-R1a
 
 De twee kolommen beschrijven wat op de exacte ref aanwezig is. **C** betekent gedocumenteerd Core-contract, **I** een waargenomen implementatiedetail zonder zelfstandige contractgarantie en **—** geen aangetoonde voorziening voor dit doel. **A** is appwerk, **G** is een vraag aan Regie om een generiek contract of uitbreiding, **?** vergt bewijs. Geen van deze aanduidingen is toestemming tot integratie.
 
@@ -104,6 +104,13 @@ Controle van uitsluitend het instellingenformulier laat andere routes open. In i
 
 **Koppeling.** Een v3-code bevat toegang tot de volledige kluis. Lokale replayregistratie beschermt niet tegen gebruik op een ander apparaat of na verlies van lokale historie. Toon vóór uitgifte die waarschuwing, controleer de ontvanger, maak per apparaat een nieuwe code, ruim fragment en weergave op en registreer lokaal pas na volledig geslaagde koppeling. Verloop beëindigt de acceptatieperiode, niet reeds verkregen toegang. Bij twijfel geen nieuwe uitgifte en de verliesprocedure volgen.
 
+### Generatie, verlies en intrekking
+
+1. Bind de eerste vrijgave aan één actieve generatie en een register van toegelaten apparaten. Gebruik de v3-code gedurende de drie minuten als volledige toegang. S11 moet het lokale karakter van replaycontrole aantonen. Eén ontvanger per uitgifte is een gebruiksregel. Bij een eis van wereldwijde eenmaligheid koppeling blokkeren tot er een ondersteund contract is.
+2. Bij vervanging eerst wijzigingen inclusief verwijderhistorie veiligstellen en teruglezen. Schrijf het vervangende apparaat opnieuw in. Sluit de oude toegang af. Bij verlies of vermoedelijke kopie alle externe routes pauzeren, machtigingen intrekken en een gecontroleerde kopie herstellen met nieuwe sleutels, generatie, bestemming en apparaatinschrijvingen.
+3. Een herstelpreview blijft geïsoleerd. Promoveer alleen na controle van herkomst, verschillen en herstelkopie. Verifieer de actuele generatie onafhankelijk van het te openen bestand. Weiger oude configuraties, codes, wachtrijen, teruggezette snapshots en offline terugkerende apparaten op de nieuwe route. Zonder actuele bevestiging geen heraansluiting. Een oude offline kopie blijft mogelijk leesbaar. Intrekking wist haar niet.
+4. Ontbreekt een ondersteunde betrouwbare generatiecontrole bij introductie van een nieuw apparaat, dan blijven koppeling en herstel naar de actieve route geblokkeerd. S12 test ook terugzetten van het lokale register. S13 vereist duurzaam behoud van onbevestigde verwijderingen vóór afmelding.
+
 ### Gemeenschappelijke basis en externe zekerheid
 
 Bewaar versleuteld de laatst inhoudelijk geverifieerde gedeelde toestand met domeinrevisie, ouder-id’s, inhoudshash, vaultId, generatie, schema en externe bestands-SHA. Elke lokale wijziging verwijst naar haar basis. Onderhoud een versiegeschiedenis met voldoende inhoud of herleidbare verschillen om de laatste unieke gemeenschappelijke voorouder van beide takken te reconstrueren. Controleer herkomst en integriteit. De laatste download of SHA alleen volstaat niet. Bij ontbrekende, meervoudige of onverenigbare basis geen automatische merge of upload. Toon beide takken en herstel de basis uit gecontroleerde historie of vraag een expliciete keuze met archief van beide versies.
@@ -111,6 +118,8 @@ Bewaar versleuteld de laatst inhoudelijk geverifieerde gedeelde toestand met dom
 Vergelijk lokaal en extern elk met die basis. Ongewijzigd aan één kant neemt de andere kant over, gelijke mutaties eenmaal, conflicten zoals hierboven. Bewaar beide ouders van een samenvoeging. Houd de basis vast bij uitval. Vervang die pas na bevestigde herlezing. Geen opruiming zolang een ondersteund apparaat die basis nodig heeft.
 
 Maak alleen aan bij bewezen afwezigheid en gebruik geen vervangende PUT na een onduidelijke fout. Een nieuwe SHA bevestigt de providerrespons. Lees daarna onafhankelijk via een verse GET op de goedgekeurde bestemming zonder cache, vergelijk SHA en verwachte envelophash, open de ontvangen envelop lokaal en controleer identiteit, generatie, schema en revisie tegen de verzonden momentopname. Bij verschil of verloren antwoord blijft de appstatus ‘Controle nodig’. Herlees vóór retry en behandel een nieuwere externe versie als aparte tak. Bewaar een eigen duurzaam controlebewijs wanneer Core al markSynced uitvoert. Bij ontbrekende ondersteunde toegang tot dit bewijs blokkeert onlinegebruik.
+
+Leg vóór verzending de exacte uitgaande revisie vast. Bij M26 blijft een latere lokale wijziging een afzonderlijk kind. Een passende GET bevestigt uitsluitend de verzonden ouder. De latere revisie blijft in de wachtrij. Bij een afwijkende GET eerst afstamming controleren en beide takken behouden.
 
 ### Opslagbegroting en open Core-punten
 
@@ -138,3 +147,6 @@ Vraag Regie per punt om de exacte ondersteunde API, tag, grenzen, negatieve proe
 4. Kan een voorbereid doel offline en onbruikbaar voor normale bediening blijven tot de expliciete vrijgave, ook na een crash? Welke herstelactie geldt tussen databasecommit en marker?
 5. Welke ondersteunde route levert versieouders, een onafhankelijke GET na PUT, vergelijking met de verzonden revisie en veilig herstel bij verloren bevestiging?
 6. Welke garanties bestaan voor lokale replay, apparaatverlies en heruitgifte? Welke regressies en capaciteitstests dekken #39–46 en #96? Geef open punten afzonderlijk terug. Geen verzoek tot implementatie.
+
+7. Kan de officiële host een vooraf gecontroleerde generatie afdwingen bij herstel op een leeg apparaat, oude sessies uitsluiten en een herstelpreview zonder overschrijven of registratie openen? Hoe blijft bij S14 het geplande werk zichtbaar en bij S17 de lokale sleutel intact?
+8. Welke combinatie van page-sjabloon, validatePayload, GET_VERSION, minimale appversie en volledige precache is ondersteund? Eis bij controllerwissel tijdens opslag een voltooide of aantoonbaar teruggedraaide transactie, daarna hercontrole van app-, schema- en opslagversie vóór hervatting. Geen automatische nieuwe initialisatie bij incompatibiliteit.

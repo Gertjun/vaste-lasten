@@ -31,7 +31,7 @@ Houd drie kolommen gescheiden. Berekend volgt de afspraak en het belastingpakket
 
 **Rekenvoorbeeld.** Eigen netto 3.000, partner 2.000, ieder 40% inleg geeft 1.200 en 800 en een eigen standaarddeel van 60% voor p1. Eigen privélast 300, gezamenlijke rekening 1.500 en persoonlijk voorgeschoten gezamenlijke post 100 zonder afwijkende split. Begrotingslast bij inleg = 1.200 + 300 + 60 = 1.560. Vrij 1.440 en lastendruk 52%. Rekeningoverschot 500 apart tonen. Zonder inleg en met dezelfde verdeling is de last 300 + 900 + 60 = 1.260. Verrekening verandert de eerdere verdeelsleutel niet.
 
-**Tijdsbasis.** Vaste maandlast gebruikt monthly voor actieve posten met frequentiedeler, zonder eenmalige posten. De bestaande maandlijst gebruikt displayedMonth, prijzen op datum, betalingsafwijkingen en gesloten rijen. Toon kasruimte na feitelijke uitgaven apart van begrotingsruimte. Een persoonlijke betaling is kasuitstroom voor de betaler, het aandeel is economische last. Overboeking naar de gezamenlijke rekening nooit nog eens naast volledige rekeninglasten aftrekken. Wat als leest dezelfde begrotingskeuze en berekent mods en add in een kopie. Toon verschil door loon en verschil door lasten afzonderlijk en vervolgens gecombineerd.
+**Tijdsbasis.** De bestaande vaste maandlast gebruikt monthly voor actieve posten met frequentiedeler, zonder eenmalige posten. De bestaande maandlijst gebruikt displayedMonth, prijzen op datum, betalingsafwijkingen en gesloten rijen. Toon kasruimte na feitelijke uitgaven apart van begrotingsruimte. Een persoonlijke betaling is kasuitstroom voor de betaler, het aandeel is economische last. Overboeking naar de gezamenlijke rekening nooit nog eens naast volledige rekeninglasten aftrekken. Het nieuwe periodecontract hieronder vervangt datumafhankelijke aanroepen. Wat als leest dezelfde begrotingskeuze en berekent mods en add in een kopie. Toon verschil door loon en verschil door lasten afzonderlijk en vervolgens gecombineerd.
 
 ## Schermen en bediening
 
@@ -83,7 +83,7 @@ Op telefoon één kolom, invoer schermvullend met terug en bevestiging boven de 
 - Bruto en netto per contractuur op maandbasis met uren/week × 52 / 12 als zichtbaar gemarkeerde normalisatie. Werkelijk per uur alleen met geregistreerde uren, dezelfde periode en expliciete keuze voor vergoedingen. Toon loonheffing gedeeld door positief fiscaal loon als effectieve inhoudingsdruk. Definitieve druk alleen met definitieve aanslag en passende grondslag. Vaste lasten delen door positief gekozen netto. Bij nul of onbekend geen ratio.
 - Koopkracht in euro’s van 2019 = nominaal maandbedrag × gemiddelde CPI 2019 / maand-CPI uit dezelfde gekoppelde reeks. Jaarbedrag uit maandresultaten. Alleen vergelijkbare reeksen met gedocumenteerde basisovergang. Persoonlijke loonkoopkracht is geen CBS-huishoudkoopkracht. Laat wijziging in uren apart zien.
 - Simulator start met bevroren basis. Verhoging in euro of procent, uren bij gelijk uurloon of gelijk maandbedrag, pensioen vast of volgens bewezen regeling, reisvergoeding en dagen afzonderlijk. Vergelijk twee pakketten op jaarbasis inclusief afzonderlijk gemarkeerde hypothetische extra’s. Toon verlof of andere niet gewaardeerde voorwaarden apart. Geen voorspelling als ontvangst boeken.
-- Voor gewenst netto kies tijdvak, aannames en brutozoekband. Gebruik dezelfde voorwaartse berekening. Splits bij officiële grenzen, zoek alleen binnen aantoonbaar monotone intervallen en controleer kandidaat en aangrenzende centen. Bij plateaus laagste passende bruto tonen met bereik. Bij sprong toon beide buren, bij onbekende monotoniciteit geen gegarandeerd minimum. Voor koopkrachtbehoud eerst gewenst netto bepalen als basisnetto × doel-CPI / basis-CPI. Onbekende toekomstige CPI alleen als zichtbaar scenario. Toon benodigde verhoging ten opzichte van basisbruto. Zonder geldig pakket geen netto-uitkomst.
+- Voor gewenst netto kies tijdvak, aannames en brutozoekband. Gebruik dezelfde voorwaartse berekening. Splits bij officiële grenzen, gebruik verkort zoeken alleen binnen aantoonbaar monotone intervallen en controleer kandidaat en aangrenzende centen. Bij plateaus laagste passende bruto tonen met bereik. Bij sprong toon beide buren, bij onbekende monotoniciteit geen gegarandeerd minimum. Voor koopkrachtbehoud eerst gewenst netto bepalen als basisnetto × doel-CPI / basis-CPI. Onbekende toekomstige CPI alleen als zichtbaar scenario. Toon benodigde verhoging ten opzichte van basisbruto. Zonder geldig pakket geen netto-uitkomst.
 
 ## Periodecontract voor begroting, kalender, kas en verrekening
 
@@ -107,7 +107,7 @@ Bij verplaatsing tussen scopes behoudt de oorspronkelijke betaling de historisch
 
 ### Ontvangsten en specificaties
 
-Werkelijk ontvangen in een periode = som van de ondertekende nettobedragen van unieke, geboekte ontvangsten met ontvangstdatum in die periode. Gebruik een stabiele transactie-id met rekeningcontext of een bij handmatige invoer toegekend id. Gelijke datum en bedrag zijn slechts een controlesignaal. Een specificatie of loonstrook levert nooit zelfstandig kasinkomen.
+Werkelijk ontvangen in een periode = som van de nettobedragen met positief of negatief teken van unieke, geboekte ontvangsten met ontvangstdatum in die periode. Gebruik een stabiele transactie-id met rekeningcontext of een bij handmatige invoer toegekend id. Gelijke datum en bedrag zijn slechts een controlesignaal. Een specificatie of loonstrook levert nooit zelfstandig kasinkomen.
 
 Een toewijzingsregel verbindt één ontvangst met één component van één strook of een losse post en bevat een bedrag, valuta, id en revisie. Eén strook van 2.000 kan zijn voldaan met 1.200 en 800 in verschillende maanden. Eén ontvangst van 2.300 kan twee stroken van 2.000 en 300 afdekken. Geen extra ouderbedrag naast de onderverdeling. Voorkom dubbele toewijzings-id’s en overschrijding van ontvangst of openstaand componentbedrag. Het nog niet verdeelde deel blijft expliciet open. Alleen bij volledige aansluiting mag een exclusieve selectie worden overgenomen. Het volledige kasbedrag blijft bij onvolledige specificatie wel zichtbaar.
 
@@ -142,18 +142,61 @@ Telefoon toont de stappen na elkaar met behoud van selectie. Tablet toont select
 
 | ID | Invoer | Verwacht |
 |---|---|---|
-| L01 | Zelfde peilmaand bij twee systeemjaren en prijswijziging | Dezelfde historische prijs en totalen |
-| L02 | p2, expliciet p1 35%, gezamenlijke 100 | Eigen aandeel 65 ongeacht standaard |
-| L03 | p1 betaalt 90 bij sh 60 en plan 100, p2 verrekent 10 | Saldo +26, p2-aandeel 36, geen tweede last |
-| L04 | Afgevinkt zonder a tegenover a=0 | Plan als terugval tegenover expliciet nul, geen verzonnen bankdatum |
-| L05 | Verwijderd of verplaatst met statuskopie | Eén historische betaling, ongewijzigd saldo |
-| L06 | Oud null, bevestigd nul en ontbrekende partnerinleg | Onbekend, bekend nul, onvolledig afzonderlijk, geen nuldeling |
-| L07 | Privé gesloten, samen open, gewijzigde inkomens | Gesloten rijen gelijk, huishoudbrede overname geblokkeerd |
-| L08 | Nieuwe verdeling vanaf juli en toekomstige scenariolast | Juni ongewijzigd, nieuwe last pas vanaf ingang |
-| L09 | Geplande loondag 25, ontvangst 27, uitgave op grens | Planning behoudt eigen interval, kas op 27 |
-| L10 | 2.600 inclusief 200 bonus met strook | 2.600 ontvangen, exclusief 2.400 |
-| L11 | Eén strook, 1.200 in mei en 800 in juni | Per ontvangstdatum, samen 2.000 |
-| L12 | Twee stroken bij één ontvangst van 2.300, dubbel id | Eenmaal 2.300, dubbele koppeling geweigerd |
-| L13 | 300 ontvangen, volgende maand 50 terug, omschrijving gecorrigeerd | +300 en −50, correctie zonder extra kaspost |
-| L14 | Wijzigingen op 16 en 24 maart, correctie tot 24 maart | Beide grenzen blijven, zonder verdelingsbewijs geen berekend maandnetto |
-| L15 | Netto met plateau, sprong en daling in tweede interval | Drie zoekdoelen afzonderlijk voorwaarts gecontroleerd, geen echte registratie gewijzigd |
+| L01 | Eén betaling inclusief bonus | Geen dubbeltelling |
+| L02 | Twee loonstroken in één betaling | Exacte toewijzing |
+| L03 | Eén loonstrook in drie betalingen | Restant zichtbaar |
+| L04 | Terugboeking een maand later | Oorspronkelijke ontvangst behouden |
+| L05 | Wijziging op 15 maart en correctie alleen maart | April herstelt juiste afspraak |
+| L06 | Historische wijziging naast afgesloten maand | Geen stille wijziging |
+| L07 | Expliciet nulinkomen | Onderscheid met onbekend |
+| L08 | Partnerbijdrage nul met bekend inkomen | Geen ongewenste fallback |
+| L09 | Prijswijziging na betaling | Historische zekerheid correct getoond |
+| L10 | Toekomstige last in Wat als | Zelfde ingangslogica als begroting |
+| L11 | p2 met individuele verdeling en verrekening | Juiste richting en aandeel |
+| L12 | Nabetaling over december ontvangen in januari | Kas- en fiscale perioden afzonderlijk |
+| L13 | Werkelijke loondag verschilt van planning | Geen dubbele salarisperiode |
+| L14 | Onbekend netto aandeel bonus | Geen verzonnen structureel netto |
+| L15 | Twee transacties met dezelfde datum en bedrag | Waarschuwing met behoud van echte dubbelen |
+
+### Beslismatrix per maand en financiële scope
+
+Pas de tabel symmetrisch toe op privé en samen. Een wijziging raakt ook de andere scope zodra een gedeelde inkomenskeuze, verdeling of saldo verandert. Lees per scope de eigen afsluitrevisie. Een onafhankelijke open scope blijft bewerkbaar.
+
+| Toestand | Historische weergave | Wijziging en gezamenlijke overname |
+|---|---|---|
+| Open | Bereken op gekozen revisie | Preview en bevestiging voor alle geraakte open scopes |
+| Gesloten | Alleen bevroren rijen en toenmalig bewijs | Geen overname in deze scope. Bij gemengde stand alleen een onafhankelijk deel wijzigen |
+| Heropend | Nieuwe tak met verwijzing naar oude afsluiting | Expliciet bereik en nieuwe bevestiging. Sluit opnieuw met behoud van beide versies |
+| Conflict | Toon alle toppen, geen sluitend gecombineerd totaal | Blokkeer alle afhankelijke keuzes tot expliciete oplossing met alle ouders |
+
+Controleer alle zestien combinaties. Gezamenlijk schrijven vereist voor beide scopes open of bewust heropend, dezelfde invoerrevisies als de preview en één ondeelbare keuze. Toon bij één gesloten scope een gemarkeerd samengesteld leestotaal alleen als beide delen bewezen zijn. Ontbrekend historisch inkomen blijft onbekend.
+
+### Rekenvoorbeelden en grenzen uit de audit
+
+- **L01–L04, L14–L15.** €2.600 inclusief €200 netto bonus en twee losse ontvangsten van €2.400 en €200 geven beide €2.600. Zonder bekende netto-uitsplitsing is structureel netto onbekend. Markeer gelijke datum en bedrag voor review. Houd beide identiteiten vast, tel een onzekere dubbeling niet als bevestigd totaal en tel twee bewezen transacties wel. Bij €2.000 op één strook en €800, €700 en €500 ontvangen is het restant achtereenvolgens €1.200, €500 en €0.
+- **L05.** Bij €3.000 per 1 januari, €3.100 per 15 maart en €3.300 per 1 juli snijdt ‘alleen maart’ de oorspronkelijke grenzen op 1 maart, 15 maart en 1 april. Toon beide maartsegmenten afzonderlijk en laat de gebruiker het te corrigeren bereik bevestigen. Op 1 april geldt weer €3.100 tot 1 juli exclusief. Geen impliciete dagverdeling.
+- **L07–L08.** Bewaar voor nieuwe partnerinleg bedrag, expliciet percentage of onbekend als afzonderlijke keuze. Een bevestigd bedrag van €0 blijft €0, ook bij bekend partnerinkomen. Bereken hiervoor geen vervangend bedrag uit inkomen of schatting. De verdeelsleutel voor economische lasten blijft een aparte keuze. Een vaste eigen inleg van 0% geeft €0 via de rekening, een ontbrekend percentage bij €1.000 en 60% geeft €600. Behoud historisch appgedrag apart bij conversie.
+- **L09–L11.** Een prijswijziging bewijst geen betaald bedrag. Een toekomstige €120 telt pas vanaf de startmaand. Bij p1 €2.000 en p2 €3.000 met 40% inleg is het aandeel van eigenaar p2 in €1.000 gelijk aan €600. Bij p1 die €100 voorschiet met individuele p1-split 25% heeft p2 €75 schuld en p1 €75 te vorderen. Na verrekening door p2 van €75 is het saldo nul.
+- **L12–L13.** Koppel de ontvangst aan de bedoelde geplande cyclus met een stabiele verwijzing. ‘Tot je loon’ toont de volgende plandatum en afzonderlijk de laatst bewezen ontvangst. Vervang de bijbehorende prognose alleen voor het toegewezen deel. Houd het restant open. Een verschoven of gedeelde betaling opent geen tweede plancyclus. Kas telt iedere deelbetaling op haar bankdatum. Bij ontbrekende koppeling geen automatische jaarlijkse of maandelijkse verschuiving.
+- **VL9.** Bij gelijk uurloon wordt €3.000 voor 40 uur bij 32 uur €2.400, bij gelijk maandloon blijft het €3.000. Gebruik voor contractueel bruto-uurloon maandloon × 12 / (52 × positieve weekuren) uitsluitend bij gekozen 52-wekenbasis. Toon die basis en rond alleen de weergave af. Zonder geldige uren of bij ongedocumenteerde deelmaand geen afgeleid uurloon.
+
+
+## Aanvullende varianten buiten de auditnummering
+
+| ID | Situatie | Verwacht resultaat |
+|---|---|---|
+| EXTRA-L01 | Zelfde peilmaand bij twee systeemjaren en prijswijziging | Dezelfde historische prijs en totalen |
+| EXTRA-L02 | p2, expliciet p1 35%, gezamenlijke 100 | Eigen aandeel 65 ongeacht standaard |
+| EXTRA-L03 | p1 betaalt 90 bij sh 60 en plan 100, p2 verrekent 10 | Saldo +26, p2-aandeel 36, geen tweede last |
+| EXTRA-L04 | Afgevinkt zonder a tegenover a=0 | Plan als terugval tegenover expliciet nul, geen verzonnen bankdatum |
+| EXTRA-L05 | Verwijderd of verplaatst met statuskopie | Eén historische betaling, ongewijzigd saldo |
+| EXTRA-L06 | Oud null, bevestigd nul en ontbrekende partnerinleg | Onbekend, bekend nul, onvolledig afzonderlijk, geen nuldeling |
+| EXTRA-L07 | Privé gesloten, samen open, gewijzigde inkomens | Gesloten rijen gelijk, huishoudbrede overname geblokkeerd |
+| EXTRA-L08 | Nieuwe verdeling vanaf juli en toekomstige scenariolast | Juni ongewijzigd, nieuwe last pas vanaf ingang |
+| EXTRA-L09 | Geplande loondag 25, ontvangst 27, uitgave op grens | Planning behoudt eigen interval, kas op 27 |
+| EXTRA-L10 | 2.600 inclusief 200 bonus met strook | 2.600 ontvangen, exclusief 2.400 |
+| EXTRA-L11 | Eén strook, 1.200 in mei en 800 in juni | Per ontvangstdatum, samen 2.000 |
+| EXTRA-L12 | Twee stroken bij één ontvangst van 2.300, dubbel id | Eenmaal 2.300, dubbele koppeling geweigerd |
+| EXTRA-L13 | 300 ontvangen, volgende maand 50 terug, omschrijving gecorrigeerd | +300 en −50, correctie zonder extra kaspost |
+| EXTRA-L14 | Wijzigingen op 16 en 24 maart, correctie tot 24 maart | Beide grenzen blijven, zonder verdelingsbewijs geen berekend maandnetto |
+| EXTRA-L15 | Netto met plateau, sprong en daling in tweede interval | Drie zoekdoelen afzonderlijk voorwaarts gecontroleerd, geen echte registratie gewijzigd |

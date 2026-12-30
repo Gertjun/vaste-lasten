@@ -61,9 +61,27 @@ Voor de drie aanvullend geopende publicaties zijn de SHA-256-waarden van de ontv
 
 Houd per bron zes afzonderlijke bewijsvelden bij. **Beschikbaar** vereist leesbare bytes. **Broncontrole** registreert uitgever, inhoudsjaar, versie, geldigheid en hiaten. **Extractie** vraagt per parameter een herleidbare waarde met eenheid en vindplaats. **Onafhankelijke verificatie** vraagt tweede lezing en verschilcontrole. **Rekenvalidatie** vereist geslaagde referentieproeven. **Formele vrijgave** vereist een expliciet besluit voor het exacte pakket en toepassingsgebied. In VL1 zijn alleen de eerste twee onderzocht, met beperkingen hierboven. Geen enkel jaar is als rekenpakket vrijgegeven. De januari-editie voor 2024 blijft geblokkeerd.
 
+### Hercontrole R1a van §9
+
+De jaarmatrix en onderstaande vindplaatsen vormen samen het bronregister. De vijf eerder gemelde 404-antwoorden en drie proxyweigeringen zijn bij R1a herhaald. Bewaar de afwijkende auditwaarneming ook als het document nu onbereikbaar is.
+
+| Jaar | Auditvindplaats en tweede lezing | Grens aan gebruik |
+|---|---|---|
+| 2019 | Volgens R1 voorschriften februari, bijlage 2 vanaf p. 31 en handboek 17 oktober. Bijstellingsregeling Stcrt. 2018, 69665. Alleen de twee witte tabellen opnieuw bereikbaar | Controleer ingangsdatum vanaf januari en latere wijzigingen afzonderlijk. Interne parameters onbevestigd |
+| 2020 | Volgens R1 voorschriften inclusief parameters, handboek 1 januari en nieuwsbrief §22. W opnieuw gelezen, SHA-256 23139c8d2912b751f88e1c422ecd283965dfefbb8b2e18fdcad16826f1057bb1 | Pagina en editie interne parameters, handboek en nieuwsbrief open |
+| 2021 | R en nieuwsbrief opnieuw bereikbaar, vindplaatsen hierboven. R1 koppelt Stcrt. 2021, 50389 aan tijdelijke coronaregels | F10 vereist officiële voorwaarden, periode en toepasselijkheid van vaste vergoeding. Geen extrapolatie |
+| 2024 | R opnieuw met dezelfde afwijkende hash | Volledige algoritmische route geblokkeerd |
+| 2026 | R versie 2 en T nr. 4 bereikbaar. Volgens R1 besluit 2026-8260 in Stcrt. 2026, 18302 | Controleer publicatiedatum, terugwerkende werking, doelgroep en correctieprocedure afzonderlijk |
+
+W p. 1, tabelloon €180, jonger dan AOW zonder loonheffingskorting geeft bij directe aflezing €65,92 in 2019 en €67,17 in 2020, verschil €1,25. Dit zijn controlepunten voor de tabelkolom. Voor F9 is bij 1.000 toepasselijke kilometers het verschil tussen €0,23 en €0,25 gelijk aan €20 fiscale ruimte. Alleen een bijschrijving wijzigt ontvangen loon. Laat de fiscalist de steekproef van R1 §9 voor 2026 per schijf en korting vergelijken met de geldige tariefbijlage en voorschriften inclusief arbeidskorting, premies en afronding. Geen losse steekproef als parameterpakket gebruiken.
+
 ### Vijf tijdsaanduidingen
 
 Leg loontijdvak (verdiend over), betaaldatum volgens werkgever, feitelijke ontvangstdatum, fiscale verwerkingsperiode volgens toepasselijk genietingsmoment en eventuele correctieperiode van de oorspronkelijke aangifte los vast. Bewaar daarnaast publicatie- en kennisdatum van de versie. Een decemberpost betaald op 31 december en bijgeschreven op 2 januari telt voor de kas in januari. De fiscale periode vergt eigen onderbouwing. Een correctie in februari verwijst naar de oorspronkelijke periode zonder de kasdatum te wijzigen. Een onbekend genietingsmoment blokkeert een definitieve pakketkeuze.
+
+Bewaar per verwerking werkgever-id, dienstverband, strook- en component-id, oorspronkelijke verwerking, correctietype (nabetaling, vervanging, terugname of aangiftecorrectie), reden, bewijs van genietingsmoment, fiscale editie en pakketversie. Splits bedragen per werkgever en oorspronkelijke periode. Een vervanging maakt een nieuwe revisie met verschil tegenover de vorige. Een nabetaling krijgt een eigen gebeurtenis. Boek een kasverschil alleen via de gekoppelde unieke ontvangst. Bij een onbekend type, ontbrekende bron of strijdige tijdvakken alleen registratie en review.
+
+Voor F11 leg per grondslag vast welke inhoudingen al verwerkt zijn. Trek het werknemersdeel nooit nogmaals af van een reeds verminderd fiscaal loon. Sluit de afzonderlijke geldstroom precies één keer aan op de strook. Voor F12–F13 vereis bij indiensttreding in een deeljaar de toepasselijke regel met vindplaats, diensttijd en bewijs voor het relevante jaarloon. Geen standaardvermenigvuldiging of percentage bij ontbrekend bewijs.
 
 ## Offline bronpakket en berekening
 
@@ -89,15 +107,34 @@ Een tweede beoordelaar leest officiële tabelrijen rechtstreeks af en registreer
 | F4 | Pensioen vóór/na, vrijgestelde en bovenmatige reisvergoeding, bijtelling | Belastbaar loon en geldbedrag apart |
 | F5 | December/januari, correctie, ontbrekende versie, offline herstart | Oude uitkomst onveranderd, onvoldoende bewijs blokkeert |
 | F6 | 2019-basispunt, CPI-herziening, ontbrekende maand en reeksbreuk | Gelijke basis geeft gelijke waarde, geen interpolatie |
-| F7 | W en B 2019, zelfde synthetische werknemer | Juiste maand- en jaarloonkolom, geen onderlinge verwisseling |
-| F8 | R 2019/2020 ontbreekt of geeft HTML | Geen extractie of rekenvrijgave voor die bron |
-| F9 | Interne bijlage 2 tegenover bijlage 3 van R 2021 | Standaard Nederland en herleiding apart getoetst aan onafhankelijke aflezing |
-| F10 | Nieuwsbrief 2021 §19 tegenover R en witte tabel | Schijven en korting per doelgroep aansluiten of blokkeren |
-| F11 | R 2024 bevat titeljaar 2025, P 2024 klopt | Verkeerde R in quarantaine, geen vervanging door P |
-| F12 | Twee edities met ander Lmax | Uitkomst per versie herhaalbaar, verschillen verklaard |
-| F13 | Reiskosten vóór en na 1 januari 2026, later besluit | Periode en correctierecht aantonen, geen stille kasmutatie |
-| F14 | Uitbetaling december, bijschrijving januari, correctie februari | Vijf tijdsaanduidingen onafhankelijk bewaard |
-| F15 | Tabelstap en afronding net onder, op en boven grens | Ook tussenstappen exact volgens bron, afwijking blokkeert |
-| F16 | Deelmaand en twee loondelen met één korting | Geen dubbele korting, geen verzonnen proratering |
-| F17 | Pakketupdate onderbroken of afwijkende hash | Geen vermenging, oude uitkomst offline reproduceerbaar |
-| F18 | Voorlopige CPI, definitieve revisie en toekomstig 2027-pakket | Status zichtbaar, oude versie bewaard, geen vrijgave via publicatie alleen |
+| F7 | Rekenvoorschrift en parameterbijlage hebben verschillende edities | Geen ongemerkte combinatie van onverenigbare edities |
+| F8 | Correctie met terugwerkende kracht zonder wijziging van eerder opgeslagen resultaat | Oude uitkomst reproduceerbaar, nieuwe berekening afzonderlijk beschikbaar |
+| F9 | Reiskosten vóór en na de fiscale correctie van 2026 | Correcte toepassingsperiode en onderscheid tussen betaalde vergoeding en fiscale ruimte |
+| F10 | Historische coronaregeling vaste reiskosten | Uitsluitend toepassing binnen de officieel vastgestelde voorwaarden |
+| F11 | Fiscaal loon bevat pensioeninhouding al | Geen dubbele pensioeninhouding |
+| F12 | Jaarloon bijzondere beloning ontbreekt | Geen verzonnen percentage of betrouwbaar netto zonder onderbouwd jaarloon |
+| F13 | Werknemer begint halverwege het jaar | Juiste behandeling van deeljaar en relevant jaarloon |
+| F14 | Tabelbedrag direct onder, op en boven een stap | Exact overeenkomstige officiële tabelstap en afronding |
+| F15 | Jaar zonder compleet fiscaal pakket | Feitelijke registratie mogelijk, ongekwalificeerde berekening geblokkeerd |
+| F16 | Niet-monotone netto-uitkomst rond een grens | Geen onbewezen garantie van een minimale bruto-oplossing |
+| F17 | Voorlopige CPI wordt later definitief | Oorspronkelijke CPI-versie behouden en nieuwe versie afzonderlijk herkenbaar |
+| F18 | Offline historische berekening na installatie nieuw jaarpakket | Identieke historische uitkomst met oorspronkelijke gegevens- en rekenversie |
+
+De situaties F7–F18 komen uit R1. De verwachte resultaten in die rijen zijn de **latere verduidelijkingen** uit de overdrachtseditie van §15. F1–F6 behouden hun oorspronkelijke dossierbetekenis.
+
+## Aanvullende varianten buiten de auditnummering
+
+| ID | Situatie | Verwacht resultaat |
+|---|---|---|
+| EXTRA-F7 | W en B 2019, zelfde synthetische werknemer | Juiste maand- en jaarloonkolom, geen onderlinge verwisseling |
+| EXTRA-F8 | R 2019/2020 ontbreekt of geeft HTML | Geen extractie of rekenvrijgave voor die bron |
+| EXTRA-F9 | Interne bijlage 2 tegenover bijlage 3 van R 2021 | Standaard Nederland en herleiding apart getoetst aan onafhankelijke aflezing |
+| EXTRA-F10 | Nieuwsbrief 2021 §19 tegenover R en witte tabel | Schijven en korting per doelgroep aansluiten of blokkeren |
+| EXTRA-F11 | R 2024 bevat titeljaar 2025, P 2024 klopt | Verkeerde R in quarantaine, geen vervanging door P |
+| EXTRA-F12 | Twee edities met ander Lmax | Uitkomst per versie herhaalbaar, verschillen verklaard |
+| EXTRA-F13 | Reiskosten vóór en na 1 januari 2026, later besluit | Periode en correctierecht aantonen, geen stille kasmutatie |
+| EXTRA-F14 | Uitbetaling december, bijschrijving januari, correctie februari | Vijf tijdsaanduidingen onafhankelijk bewaard |
+| EXTRA-F15 | Tabelstap en afronding net onder, op en boven grens | Ook tussenstappen exact volgens bron, afwijking blokkeert |
+| EXTRA-F16 | Deelmaand en twee loondelen met één korting | Geen dubbele korting, geen verzonnen proratering |
+| EXTRA-F17 | Pakketupdate onderbroken of afwijkende hash | Geen vermenging, oude uitkomst offline reproduceerbaar |
+| EXTRA-F18 | Voorlopige CPI, definitieve revisie en toekomstig 2027-pakket | Status zichtbaar, oude versie bewaard, geen vrijgave via publicatie alleen |
