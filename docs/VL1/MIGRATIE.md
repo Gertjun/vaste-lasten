@@ -58,7 +58,7 @@ Herhaal M01–M30 en waar toepasselijk S08–S17 met p1 en p2, default en benoem
 |---|---|---|
 | M01 | Leeg paar, ontbrekende bron, verwisselde eigenaar of workspace | Alleen aantoonbaar correct paar door |
 | M02 | Schema 1–4, onbekend hoger schema, legacy en voorbeelden | Ondersteunde combinatie behoudt betekenis, andere route stopt |
-| M03 | Offline schrijver, wachtende save, twee tabs, externe wijziging tijdens export | Eerst convergeren, bewijs vervalt bij wijziging |
+| M03 | Offline schrijver, wachtende save, twee tabs, externe wijziging tijdens export | Eerst M17 en geïsoleerd archiefherstel, pas daarna gecontroleerd convergeren. Bewijs vervalt bij wijziging |
 | M04 | Verkeerd wachtwoord, beschadiging, afgekapt bestand, één kopie kwijt | Geen staging zonder twee herstelde bronnen |
 | M05 | Identieke herhaling, botsende ids, zelfde last in twee scopes | Idempotent, beide scopes intact, twijfel zichtbaar |
 | M06 | Verwijderd op gelijke tijd, hercreatie, 181 dagen offline, ontbrekende historie | Geen stil herstel of pruning, beperkingen expliciet |
@@ -205,3 +205,9 @@ Bij verloren journaal eerst het unieke vrijgaverecord en de ondertekende of geau
 Voeg aan de vergelijking in VL3 vóór activering de controles K1–K4 uit LOON toe voor zover brongegevens aanwezig zijn. Controleer per bronrekening en periode anker, dekking, telling, eigendomsbewijs en elke mutatie. Een oud verdeelpercentage, betaalvinkje, voorschot, verrekeningssaldo of begrote inleg bewijst geen rekeningstand of eigendom. Ontbrekende nieuwe velden blijven expliciet onbekend. Blokkeer bij een onverklaard verschil, een onduidelijke bestaande relatie of onbegrepen verplichte semantiek. Nieuwe typen zonder bron pas na vrijgave afzonderlijk inrichten. Herhaal met het volledige doelmodel in VL13 inclusief waarderingen, leningdelen, toewijzingen en scenario’s. Behoud de ruwe archieven ook bij latere schemawijziging.
 
 Plan de eerste terugvalevaluatie zodra na de laatste gecontroleerde apparaatovergang zowel 90 dagen verstreken zijn als twee gecontroleerde maandafsluitingen voltooid zijn. De termijn is geen verwijdermachtiging. Behoud alle oude bronnen alleen-lezen tot apart akkoord. Houd bij terugval alle nieuwe wijzigingen, ook vermogen en bijdragen, in een onafhankelijk herstelde doelkopie. Geen nieuwe gegevens naar de oude kluizen.
+
+## Vrijgave per operatie · R02/R08/R13
+
+M17 en herstel van alle beschikbare beginarchieven gaan ook bij hervatting vóór iedere M03-convergentie. Geen gewone synchronisatie als eerste stap. VL3 vertaalt uitsluitend bewezen bronvelden. Gebruik fictieve contractvoorbeelden voor ontbrekende doeltypen. Test de integrale doelgegevens opnieuw in VL13. Houd één operatie-id met onveranderlijk bewijs per fase en revisie, inclusief bronrechten, hashes, mapping, generatie en keuze. Controleer deze set en het rekeningcontract bij iedere herstart. Een veranderde bron, ontbrekende marker of ongeldige samengestelde groep houdt het doel geïsoleerd. Geen automatische sync na crash. Een offline herstelpreview mag nooit zelf activeren.
+
+Bestaande lokale ontgrendeling blijft offline mogelijk. Eerste inrichting, activering na herstel en opnieuw verbinden wachten bij ontbrekend bewijs van actuele autoriteit. Blokkeer echte bronlezing en overgang tot VL2 formeel is aanvaard, de verliesvrije leesroute, schrijfstop, teruglezing, staging en onafhankelijke herstelproeven aantoonbaar voldoen en Geert de betreffende stap afzonderlijk toestaat.

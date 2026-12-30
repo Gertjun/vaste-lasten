@@ -183,3 +183,35 @@ Graag de centrale peiling voor Vaste Lasten in overeenstemming brengen met #54�
 Regierapport §5 blijft integraal van kracht. (1) Centrale toestemming vóór VL2, #7/#11/#12 open. (2) Controleer identiteit, exclusieve rechten, privéstatus en vaste bestemming op alle routes inclusief herstel, codes en retries. Geen publieke of vroegere gedeelde bestemming. Bij onzekerheid geen externe toegang. (3) Vóór gewoon openen alle beschikbare oorspronkelijke apparaatstanden versleuteld archiveren, verschillen vergelijken, alleen gecontroleerd convergeren, alle schrijvers aantoonbaar stoppen, definitieve bronnen apart herstellen. (4) Eén coördinator, identiteit en omkeerbare mapping, quarantaine, doelherstel, nul onverklaarde verschillen, keuze en conditionele lokale vrijgave. Daarna pas gecontroleerde externe publicatie en overige apparaten. (5) Bewijs gemeenschappelijke voorouder en revisieouders, inhoudelijke GET na PUT, behoud latere mutaties en verwijderhistorie. (6) REG-01 corrigeert A105 voor kwalificatie. Lokale code kan al vóór activateFresh of stageAfterReset gereserveerd zijn. Test S11 met uitval aan beide zijden, herstart, dezelfde staging en nieuw geautoriseerd herstelmiddel. Reservering nooit wissen. V3 geeft volledige toegang, replay alleen lokaal. Behoud roadmap #39–46 en issue #96. (7) Onafhankelijke generatie, verlies, intrekking en herstel zonder overschrijven. (8) Officieel page-sjabloon, validatePayload, GET_VERSION, precache, minimumversie en onderbrekingsveilige workerwissel. Pas concept C en E later aan. Behoud broncontracten D14–15, beide D16 en D21, D22 en eerdere veiligheidsvoorwaarden.
 
 REG-01 geldt ook bij uitval vóór en na activateFresh en bij reset vóór stageAfterReset. Registreer een geslaagde installatie pas na aantoonbare vrijgave. Verbruik van een gereserveerde code kan eerder plaatsvinden. Vereis een centraal ondersteunde definitie en hervatting van exact dezelfde staging of een nieuw geautoriseerd middel. De huidige onderzoekskandidaat levert nog geen bewijs voor deze eindtoestand.
+
+## Gezamenlijke validatie en offline bewijs · R02/R12/R13/R15
+
+Valideer per revisie de volledige samenhang van de gegevens vóór normale lezing als feit, vrijgave, lokaal bevestigen, herstel, samenvoegen en PUT. Bouw vanuit de gemeenschappelijke basis beide takken op. Controleer ook bij verschillende id’s de gecombineerde toestand tegen rekeningcontract 1 in LOON. Vereis unieke ankers en bronregels, niet-overlappende afspraken en aandelen, geldige referenties en verwijdergrenzen, sluitende tegenboekingen of expliciete transit, centbehoud, toewijzingslimieten per ontvangst, verplichting en beschikbaar saldo, en intacte afsluitingen. Een latere bewezen saldodaling geeft een zichtbaar tekort en blokkeert nieuwe allocatie. Twee tegelijk toegevoegde allocaties boven de grens vormen daarentegen een conflict.
+
+Publiceer een samengestelde groep uitsluitend als geheel bij ongewijzigde basisrevisie. Bij een gewijzigde basis opnieuw valideren. Bij strijd beide takken en basis versleuteld isoleren, laatste geldige stand herkenbaar houden, betrokken totalen en verzending blokkeren. Toon de afzonderlijke varianten en gevolgen. Herhaal alle controles na expliciete keuze, herstart en herstel. Geen laatste-schrijver-wint. X06 en X07 gelden ook na onderbreking en tussen twee tabbladen.
+
+Geert en Regie moeten vóór VL2 de hosting, de providerwaarborg tegen rechtenwijziging tijdens een aanvraag en de onafhankelijk vertrouwde beheerder van actuele generatie en intrekking aanwijzen. Leg vast wie intrekt, wie actualiteit bevestigt en hoe verlies van die bron wordt afgehandeld. Zonder bewijs geen externe payload, nieuwe installatie via koppeling of heractivatie. Bestaande lokale toegang blijft offline mogelijk. Een lokale preview verleent geen nieuwe rechten.
+
+Toets per release een complete inventaris met versie en integriteit van HTML, CSS, scripts, worker, manifest, iconen, lettertypen, grafieken, exportbibliotheek en lokale regels, indexen en engines. Test geforceerde offline herstart, verlopen sessie, verwijderde cache, onvolledige installatie, quota en controllerwissel vóór, tijdens en na opslag. Houd de vorige complete set beschikbaar tot heropeningsbewijs. Bij onverenigbare of ontbrekende essentiële componenten geen lege administratie of stille netwerkafhankelijkheid. Toon herstelroute, bewaar versleutelde gegevens en blokkeer vrijgave bij falende offlineproef.
+
+## Functie naar scherm en regressie · R16
+
+| Bestaande functie | Doel en actie | Te herhalen bewijs |
+|---|---|---|
+| Overzicht, periode, filter, Tot je loon | 1 kies rekening en perspectief, open bronregel | L10–13, terug met periode en focus |
+| Maand en Lasten | 2 privé of 4 samen, lijst, zoeken, sorteren en bewerken | M07–09 en U01 |
+| Prijs, categorie, begin, einde, frequentie en opzegtermijn | 2/4 wijzig vanaf datum, bekijk historie en eerstvolgende opzegdag | M07, X09, maandgrens en schrikkeldag |
+| Betaalvinkje en afwijkend bedrag | 2/4 bevestig, corrigeer of trek terug | L09, M08, nul en onbekend apart |
+| Verplaatsen en verwijderen | 2/4 open historie en voorkom dubbele betaling | M18–23, S04 |
+| Inleg, individuele verdeling, voorschot en verrekening | 4 kies betaler, doelmaand en tegenboeking | L08/11, X03–05, X14 |
+| Maandafsluiting en conflictreview | 2/4 vergelijk toppen, heropen of kies versie | M09, CR01–09, X15 |
+| Inkomensprofiel en loondag | 3 kies afspraak, ontvangsten en plan | L01–08, L12–15, X13 |
+| Inzicht, trends, vergelijking | 1/5/6 kies reeks, tabel en index | U01, F6/17, gaten en gelijke cijfers |
+| Wat als en oude scenario’s | 7 importeer bewezen variant in kopie, vergelijk en herstel | L10, F16, X12, onbegrepen variant alleen in archief |
+| Planning, saldi en doelen | 8 inspecteer verloop, eigendom en tekort | K2–7, X06/10/11 |
+| Export en lokale back-up | Instellingen kies bereik, XLSX of versleutelde kopie, heropen offline | U03/08, M04/30 |
+| Werkruimte, koppeling, wachtwoord, passkey en apparaten | Kluiskeuze en Instellingen, bron en doel gescheiden | W6/48/49, S08–17, V01–06 |
+| Sync, geschiedenis, herstel en update | Instellingen, toon wachtrij, preview en opnieuw proberen | S01–07, M13/26, U05–07 |
+| Thema, navigatie en weergave | Instellingen, wissel thema en schermbreedte | U01/02, contrast en focus |
+
+Herhaal per rij leeg, gevuld, gesloten, conflict en offline waar toepasselijk. Leg uitzonderingen vast. Geen bewerking achter een blokkade. Controleer ook terugknop, selectie, schermlezer, toetsenbord, foutfocus en gelijke toegankelijke tabellen volgens het schermcontract.

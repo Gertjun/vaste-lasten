@@ -96,7 +96,7 @@ Oordeel op 3468f02de42fec60ced9b37d501553139c20e87e, tree 534a7d8e264af16be04a3f
 
 De overdrachtseditie van het rapport is leidend. SHA-256 van de uitgepakte Markdown is e70121f0fa2c6f042cd204ddd5750f570d7a9b1f9caa4db209a9b306d95ca745. De eerdere thematische nummering en de bijbehorende telling vervallen. De eerste zes kolommen hieronder zijn letterlijk §5, inclusief historische vindplaatsen op de beoordeelde versie. De laatste twee kolommen beschrijven de historische reactie en regels op 3164802. De uitbreiding heeft een eigen matrix hieronder. Opgelost geldt uitsluitend voor de documentatie. Gedeeltelijk opgelost duidt op ontbrekend bewijs. Geblokkeerd verbiedt de betrokken uitvoering tot het vereiste contract of bewijs er is. Een open besluit vereist expliciete toestemming.
 
-De 51 rijen uit §15 staan naast de oorspronkelijke 22 gevallen M01–M16 en F1–F6. Daarnaast blijven [S01–S07](../SYNC-CONCURRENCY-ACCEPTANCE.md) regels 35–45 gelden voor de bestaande kluizen. EXTRA- behoudt de 51 eerdere varianten uit 9c44a6a zonder ze als auditgevallen te tellen. De proeven zijn in deze correctie **NIET GETOETST**. Bij M03 valt convergentie altijd ná de originele apparaatkopieën van M17.
+De 51 rijen uit §15 staan naast de oorspronkelijke 22 gevallen M01–M16 en F1–F6. Daarnaast blijven [S01–S07](../SYNC-CONCURRENCY-ACCEPTANCE.md) regels 35–45 gelden voor de bestaande kluizen. EXTRA- behoudt de 51 eerdere varianten uit 9c44a6a zonder ze als auditgevallen te tellen. De proeven zijn in deze correctie **NIET GETOETST**. M03 vereist eerst M17 én geïsoleerd archiefherstel.
 
 | ID | Ernst | Bron, constatering en gevolg | Minimale correctie en herbeoordeling | Eigenaar | VL1 / vervolg | Status | Bewijs R1a en resterende grens |
 |---|---|---|---|---|---|---|---|
@@ -178,7 +178,7 @@ De fysieke proeven in de eerste tabel blijven verplicht. Onderstaande voorwaarde
 | Volledige keten, herstel en terugval op drie platforms | Technische apparaatproeven blijven verplicht waar voorgeschreven | U01–08 in één persoonlijk verslag, inclusief terugval |
 | Onafhankelijke eindacceptatie en besluiten | Technische en onafhankelijke reviews per pakket | Eindrapport en aparte besluiten techniek, echte gegevens, merge, release en publicatie |
 
-De totale testinventaris omvat 131 bestaande rijen en acht U-gevallen. Alle oorspronkelijke voorwaarden blijven gelden, inclusief 51 EXTRA-varianten, S01–07 en veiligstelling vóór convergentie bij M03. Historische V- en CR-routes blijven onder hun eigen contract buiten die telling. Behoud ROADMAP W43, W48, W49, W47, WP5-AF01/02, IR04/05, toepasselijke IR08-inhoud en VL-REL-01 inclusief release.py-blokkade. Een oude open praktijkpoort wordt nooit automatisch afgevinkt. Technische testers voeren tussentijds hardwareproeven uit. Als een eerdere norm Geert zelf vereist, vraag vóór die poort een expliciet vervangend besluit van de bevoegde eigenaar. Anders blijft de fase geblokkeerd.
+De totale testinventaris omvat 131 bestaande rijen en acht U-gevallen. Alle oorspronkelijke voorwaarden blijven gelden, inclusief 51 EXTRA-varianten, S01–07 en M17 en geïsoleerd archiefherstel vóór M03-convergentie. Historische V- en CR-routes blijven onder hun eigen contract buiten die telling. Behoud ROADMAP W43, W48, W49, W47, WP5-AF01/02, IR04/05, toepasselijke IR08-inhoud en VL-REL-01 inclusief release.py-blokkade. Een oude open praktijkpoort wordt nooit automatisch afgevinkt. Technische testers voeren tussentijds hardwareproeven uit. Als een eerdere norm Geert zelf vereist, vraag vóór die poort een expliciet vervangend besluit van de bevoegde eigenaar. Anders blijft de fase geblokkeerd.
 
 **Eén dossier voor Geert.** Na technische controles en onafhankelijke voorbeoordeling één kandidaat met fictieve gegevens. U01–08 volgens de onderstaande tabel. Noteer per stap commit/tree, app-, pakket- en OS-versie, apparaat/browser, verwacht, werkelijk, bewijs zonder gegevens, geslaagd/mislukt/niet uitgevoerd en vervolgactie. Hertest na defect in hetzelfde dossier, herhaal alle geraakte stappen en technische checks op definitieve head. Alleen vrijgeven na volledige dekking en onafhankelijke afsluiting. Geen echte migratie als onderdeel van UAT.
 
@@ -191,7 +191,7 @@ De totale testinventaris omvat 131 bestaande rijen en acht U-gevallen. Alle oors
 | U01 | Test op iPhone en iPad in Safari en geïnstalleerd, Windows Chrome en Edge. Open alle acht schermen. | Zelfde cijfers en functies, geen overlap of afgekapte bedragen. Controleer beide iPad-standen, mobiel toetsenbord en Windows 100/125/150%. |
 | U02 | Zet netwerk uit, sluit af, heropen, ontgrendel en wijzig loon en lasten. Sluit opnieuw af. | Wijzigingen blijven aanwezig, lokale status klopt. |
 | U03 | Open offline historie, koopkracht, simulator en prognose. Exporteer back-up. | Aanwezige regels werken, ontbrekende bronnen herkenbaar, feiten ongewijzigd. |
-| U04 | Voer de rekenvoorbeelden uit en wijzig een percentage vanaf een nieuwe maand. | Uitkomsten kloppen en historie blijft intact. |
+| U04 | Voer de rekenvoorbeelden uit en wijzig een percentage vanaf een nieuwe maand. | Uitkomsten kloppen en historie blijft intact. K1 toont €2.100 structureel, €2.600 alleen bij gekozen extra, +€3.100 kas na €900 en €500 open. Geen automatische sluiting. |
 | U05 | Wijzig op twee apparaten verschillende posten, daarna hetzelfde bedrag. Verbind opnieuw. | Beide onafhankelijke wijzigingen blijven, conflict zichtbaar, drie apparaten gelijk na oplossing. |
 | U06 | Onderbreek proefmigratie, hervat, annuleer en herstel in een afgeschermde testomgeving. | Geen verlies, dubbele import of onbedoelde activering. |
 | U07 | Open oude testversie na overstap en probeer wijzigingen aan te leveren. | Nieuwe administratie blijft beschermd. |
@@ -269,6 +269,77 @@ Bronregels uit Vaste-Lasten-Overdracht-VL1-VL13.md, SHA-256 c94fae751b8e6a2f2528
 | 120 | Controleer #55, N05, D34.4/D35, hosting, persoonlijke bestemming, opslagcontract, Core-release en appmandaat vóór VL2. Controleer schrijfstop en herstel vóór VL3. De eerder genoemde IndexedDB-keuze is een voorkeur. | Gedekt | A95–152 B72–88 | 2/3 | Nieuwe officiële release en normbesluit verplicht, IndexedDB voorkeur | S08–17 M01–30 | Regie 1–8 | D7 |
 | 121 | Bevestig oorspronkelijke rekeningregels, exacte schermdetails, gewijzigde testmomenten, gewichten en hersteltermijn in het wijzigingsvoorstel. Dit dossier bevat geen uitgevoerde testresultaten. | Open | B5–34 | 1 | Bundel resterende keuzen, geen stilzwijgende aannames | D1–7 | Geert | D1–7 |
 
-## Opdracht voor onafhankelijke herbeoordeling
+## Correctieronde op cc2b67d · VL13-AUD-20261230-CC2B67D-645B
 
-Vergelijk de exacte nieuwe head en tree met 3164802 en de vier eerdere rapporten. Controleer de matrix, D1–D7, alle 13 pakketten, oude en nieuwe tests, toegankelijkheid, rekeninginvarianten, noodherstel, offline dekking en fasepoorten. Geef per wijziging bewijsplaats, oordeel en restpunt. Laat de menselijke fiscalist de uitgebreide grenzen afzonderlijk beoordelen. Regie toetst centrale verenigbaarheid en open uitvoeringsvoorwaarden. Alleen lezen, geen zelfacceptatie.
+De 59 bronregels hierboven blijven de vergelijking met de eerdere overdracht. Deze aanvulling bepaalt de actuele uitleg. Geert bevestigde A–E van het correctieplan (los van de gelijknamige conceptbesluiten). Alle gewichten en keuzes D1–7 en G01–08 blijven behouden. REG-13-01 verduidelijkt regels 17, 66–67, 74, 82 en 106 via K1/U04. REG-13-02 vult 63, 68–69, 95, 107 en 112 aan. Regels 16, 30–42, 44, 50–59, 65, 75–80, 86–93, 99 en 114 krijgen aanvullende eisen via de onderstaande poorten en de domeindocumenten. Historische oordelen gelden uitsluitend op hun eigen versies.
+
+### Contractpoort VL2
+
+De exclusief gereserveerde VL-appschrijver is de enige eigenaar van rekeningcontract 1. Leg wijzigingen als nieuwe contractversie met compatibiliteit en regressiediff voor. Ontwerp in VL1, technische realisatie pas aan het einde van afzonderlijk geautoriseerd VL2 na infrastructuurcontrole, zonder import of schermbouw. Laat onafhankelijke domein- en opslagbeoordelaars K1–7 en X01–15 met synthetische fixtures, conflicten en onderbrekingen tegen dezelfde versie toetsen. Geert beslist over vrijgave na positief bewijs. Tot die tijd geen gebruik door VL6, VL10 of VL11. VL3 houdt bronmapping apart. Parallel werk aan VL10 en VL11 alleen voor onafhankelijke delen na hun eigen voorgangers. VL12 vereist beide resultaten. VL13 herhaalt de volledige keten. Geen nieuwe fase of extra gewicht.
+
+### Toepasselijkheid · REG-13-02
+
+Elke nieuwe opslagsoort erft de relevante foutproeven. Selecteer vóór iedere uitvoeringsfase per id, opslagsoort, contractversie en kandidaat de varianten met eigenaar, motivering van uitsluiting en vereist bewijs. Geen ongedocumenteerde vrijstelling. Het register omvat 139 behouden gevallen en 15 aanvullende X-gevallen. K1–7, P1 en de oorspronkelijke V/CR-regressies blijven apart. Alle nieuwe uitvoeringen staan open.
+
+| Gegevens of route | Fase en eigenaar | Minimale herhaling naast oorspronkelijke tests |
+|---|---|---|
+| Toegang, generatie, bestemming, worker en herstel | VL2,3,6–13 app en Core | S01–17, EXTRA-S08–17 op iedere gedeelde kluisroute. S11 inclusief REG-01. Lokale pakketinstallatie VL4–5 apart F7–18 |
+| Tweebronnenimport en historie | VL3,10,13 migratietester | M01–30 en EXTRA-M17–30, V01–06, CR01–09. M17 plus geïsoleerde herstelproef vóór M03 |
+| Loon, bijdragen en rekeninggroepen | VL6,10,13 domeintester | L01–15, EXTRA-L01–15, M08–11/26, S01–17, X01–08/12–15 |
+| Historie, index en simulator | VL4,5,7–9,13 rekenreviewer | F1–18, EXTRA-F7–18, L01–15 en EXTRA-L naar bereik, X09/12/13. Geen kluiswrite voor zuivere berekening |
+| Waarderingen, leningen, eigendom, schuldstanden | VL11 en VL13 opslagtester | Per type S01–17 en EXTRA-S, M04/05/09–11/13/26/30, EXTRA-M21/23–25/28–30, CR01–09, K2–4, X02–04/07/11/15 |
+| Doel, allocatie, prognose en reservering | VL12 en VL13 opslagtester | Per type dezelfde opslagreeks als VL11 plus K5–7, X05–07/10/12/14–15. Twee offline allocaties €600 uit €1.000 geven €200 overschrijding. Bewaar beide versies en blokkeer samenvoegen |
+| Integrale eindkandidaat | VL13 onafhankelijke testers en Geert | Alle toepasselijke oorspronkelijke en aanvullende ketens inclusief V/CR, K/X, P1, daarna één persoonlijke ronde U01–08 |
+
+VL11/12 herhalen per type bewaren, heropenen, tweezijdige mutatie, verwijderen, verkeerd doel, quota, offline herstart, synchronisatie en herstel. Beproef X06 tevens met verschillende id’s en na herstel. Pas brongebonden gevallen alleen toe op bronroutes, analoge conflicten op het nieuwe doel. Behoud strengere eisen en bewijs ook bij technische hertest op de eindversie.
+
+### Historische poorten
+
+Bronnen zijn ROADMAP, AGENTS, DECISIONS, docs/SYNC-CONCURRENCY-ACCEPTANCE.md en de formeel aangewezen governance met EXCEPTIONS. T betekent technisch, F fysiek, G persoonlijk besluit of proef door Geert. Alle onderstaande eisen blokkeren hun toepasselijke overgang zonder kandidaatbewijs of expliciet bevoegd vervangingsbesluit. Leg per proef ref, versie, apparaat, verwacht en werkelijk resultaat, afwijking, tester en bewijs vast. Geen oude PASS overdragen.
+
+| Poort en eerdere stand | Moment en eigenaar | Bewijs op kandidaat |
+|---|---|---|
+| W6 basis iPhone Safari en Windows Edge, PRF-matrix open | VL2/13 F toegangstester | Herinstallatie, herkoppeling, PRF en wachtwoordfallback per apparaat |
+| W43 basis en S06 fysiek deels aangetoond, rest open | VL2/3/10/13 T/F synctester | S01–07, V01–06, CR01–09 inclusief derde kluis gesloten |
+| W44 oude route 13/13, afsluiting open | VL2/13 T/F app | Twee tabs zonder verlies of herleving, ook native Core |
+| W45 oude route 8/8 en 13/13, afsluiting open | VL2/3/13 T app | Bundel, echte synthetische lasten en blokkade oude clients |
+| W46 legacy UI dekt Core onvoldoende | VL2/7/10–13 T UI-tester | Core-mode naast legacy, twee tabs en routes uit README |
+| W47 en IR04 strikte CSP open | VL2/13 T beveiliging | Externe scripts, CSP-controle en expliciete restpunten |
+| W48 tweecodepraktijk open | Vóór bronovergang VL3 en VL13 F app | Twee codes, tekst, verkeerde kluis, verval, replay, tweede fout, rollback, passkey |
+| W49 3.10.3 praktijk open | Vóór bronovergang VL3 en VL13 F app | Upgrade 3.10.2, edit direct gevolgd door wachtwoordwijziging, tweede apparaat, offline herstart |
+| D20, D21 en DATA_NEEDS geldend | Elke PR G Geert, VL2/3/13 T/F app | Afzonderlijk akkoord per exacte kandidaat, twee bronautorisaties en oudere-clientbarrière |
+| WP5-AF01/02 bestaande afwijkingen | VL2/13 T/F Regie en app | #7/11/12 schil en koppeling op officiële pin |
+| IR05 open ketenrisico | Iedere CI en VL13 T beheer | Controleer dependency-integriteit, geen volledige hashlock afleiden uit Playwright-pin |
+| IR08 kopieën afgehandeld, inhoud geldt | VL2/7/13 T/F UX | HTML, toegankelijkheid en schermregressie |
+| IMP-D4 specifiek historisch, T0–T4 en H-poorten behouden | Elke toepasselijke fase T/F app en Regie | Bronupdate zonder wissen, volledige toepasselijke controles vóór overgang |
+| IMP-T5 uitsluitend historisch uitstel | Vóór toepasselijke vrijgave G Geert | Geen overdracht van uitstel, persoonlijk bewijs of expliciet vervangend besluit |
+| WP9.6 en WP9.10 geaccepteerd binnen oorspronkelijke scope | VL13 en vrijgave T/F Regie | Oorspronkelijke bewijsvoorwaarden opnieuw per ref, geen generieke vrijstelling |
+| VL-REL-01 geblokkeerd en T6 toekomstig | Release en na afzonderlijke publicatie T/G beheer en Geert | Geen release.py via geblokkeerde route. Controleer gepubliceerde bytes en opstart pas bij toegestane uitgave |
+
+P1 gebruikt vooraf onafhankelijk vastgelegde synthetische sets met hash, vaste apparaatmodellen, OS, browser en installatiemodus. Meet koude netwerkloze start tot vergrendelscherm, ontgrendeling zonder menselijke invoertijd en dashboard na ontgrendeling apart. Rapporteer per combinatie alle 20 ruwe tijden, fouten, mediaan, p95 en bytes inclusief piek, quota-uitval en teruggelezen herstel. Vergelijk met dezelfde baseline en behoud de bestaande 10%-review. Toets iedere eerder genoemde grens per apparaat afzonderlijk. Mislukte koude start, gegevensverlies, onverklaarde regressie of overschrijding vereist herstel en hertoets. De waarschuwing op 80% bewijst geen veilige capaciteit.
+
+### Traceermatrix van de correctie
+
+Status betreft documentatie. Alle uitvoering en onafhankelijke hertoets staan open. De nieuwe Excel-overdracht staat buiten de repository.
+
+| ID | Ontwerpantwoord en bewijs | Eigenaar en resterende poort |
+|---|---|---|
+| VL13-R01 | LOON K1, U04, X13, REG-13-01 | Financiën, herbereken grondslag |
+| VL13-R02 | README gezamenlijke validatie, X06–07 | Core en app, atomaire groepscontrole |
+| VL13-R03 | LOON perspectieven, X03–04/11/14 | Financiën, bewijs van eigendom |
+| VL13-R04 | LOON ankers, X01–02 | App, overlap en grenscontrole |
+| VL13-R05 | LOON verdeling, X05/12 | Financiën, toewijzing en reversals |
+| VL13-R06 | LOON kalender, X08–09 | Rekenreview, centbehoud |
+| VL13-R07 | LOON prognose, X10–14 | Financiën, minimum en quote |
+| VL13-R08 | MIGRATIE M03, Excel S01–07 | QA, vergelijk bronvelden en historie |
+| VL13-R09 | Contractpoort VL2 | App en onafhankelijke reviewers, vrijgave open |
+| VL13-R10 | Historische poorten en toepasselijkheid, REG-13-02 | Testeigenaars, praktijkbewijs open |
+| VL13-R11 | Overdracht PR #56 en concept Regie | Schrijver voor PR, centrale registratie open bij Regie |
+| VL13-R12 | README bestemming en generatie | Regie en Geert, norm, hosting en nieuwe release open |
+| VL13-R13 | MIGRATIE vrijgave per operatie | App en Core, bronveiligheid open |
+| VL13-R14 | FISCAAL menselijke grensbeoordeling | Fiscalist FG-01 en Geert, open |
+| VL13-R15 | FISCAAL pakketacceptatie, README offline en P1 | Core en app, herkomst en metingen open |
+| VL13-R16 | README functie naar scherm | UX, hardware en detailcontrole open |
+| VL13-R17 | LOON afsluiting, X15 | Financiën, alle scopecombinaties |
+
+Herbeoordeel alleen deze correcties en aantoonbare regressies op exacte head en tree. Behoud de eerdere oordelen binnen hun oorspronkelijke bereik. Formele voortgang blijft nul. Geen start VL2 of VL3. De nieuwe officiële Core-release is noodzakelijk en op zichzelf onvoldoende.
