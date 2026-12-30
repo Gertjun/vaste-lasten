@@ -199,3 +199,9 @@ Bij verloren journaal eerst het unieke vrijgaverecord en de ondertekende of geau
 | EXTRA-S15 | Rechten vervallen tijdens herstel of wachtwoordwijziging | Verzoek stoppen, lokale gegevens behouden, externe toestand controleren |
 | EXTRA-S16 | Nieuwe SHA maar GET wijkt af of ontbreekt | Geen groen synchronisatiebewijs of herkoppeling |
 | EXTRA-S17 | Oude tab, serviceworker of ontbrekende vrijgavemarker | Geen doeltoegang of auto-sync, herstel beschikbaar |
+
+## Uitbreiding voor rekeningen en vermogen
+
+Voeg aan de vergelijking in VL3 vóór activering de controles K1–K4 uit LOON toe voor zover brongegevens aanwezig zijn. Controleer per bronrekening en periode anker, dekking, telling, eigendomsbewijs en elke mutatie. Een oud verdeelpercentage, betaalvinkje, voorschot, verrekeningssaldo of begrote inleg bewijst geen rekeningstand of eigendom. Ontbrekende nieuwe velden blijven expliciet onbekend. Blokkeer bij een onverklaard verschil, een onduidelijke bestaande relatie of onbegrepen verplichte semantiek. Nieuwe typen zonder bron pas na vrijgave afzonderlijk inrichten. Herhaal met het volledige doelmodel in VL13 inclusief waarderingen, leningdelen, toewijzingen en scenario’s. Behoud de ruwe archieven ook bij latere schemawijziging.
+
+Plan de eerste terugvalevaluatie zodra na de laatste gecontroleerde apparaatovergang zowel 90 dagen verstreken zijn als twee gecontroleerde maandafsluitingen voltooid zijn. De termijn is geen verwijdermachtiging. Behoud alle oude bronnen alleen-lezen tot apart akkoord. Houd bij terugval alle nieuwe wijzigingen, ook vermogen en bijdragen, in een onafhankelijk herstelde doelkopie. Geen nieuwe gegevens naar de oude kluizen.

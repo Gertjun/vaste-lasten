@@ -138,3 +138,11 @@ De situaties F7–F18 komen uit R1. De verwachte resultaten in die rijen zijn de
 | EXTRA-F16 | Deelmaand en twee loondelen met één korting | Geen dubbele korting, geen verzonnen proratering |
 | EXTRA-F17 | Pakketupdate onderbroken of afwijkende hash | Geen vermenging, oude uitkomst offline reproduceerbaar |
 | EXTRA-F18 | Voorlopige CPI, definitieve revisie en toekomstig 2027-pakket | Status zichtbaar, oude versie bewaard, geen vrijgave via publicatie alleen |
+
+## Grenzen van de uitbreiding
+
+De jaarmatrix beschrijft de eerdere bronstand. R2 kon de drie Staatscourant-links bereiken. De eerdere proxyfout blijft een gedateerde waarneming. De vijf historische 404’s waren in R2 niet zelfstandig te bevestigen. Geen van deze waarnemingen kwalificeert de inhoud. Geen nieuwe broncontrole of fiscale vrijgave in deze uitbreiding.
+
+FG-01 vereist een onafhankelijke menselijke fiscalist met ervaring in Nederlandse loonheffingen op de uitgebreide kandidaat. FG-02 bevestigt de fasescheiding. FG-03 houdt de afwijkende editie 2024 en andere onbewezen routes geblokkeerd. FG-04 vereist negatieve proeven voor ontbrekende leeftijd, verzekeringsplicht, werkgever en doelgroep, ook bij een aanwezig jaarpakket. FG-05 onderscheidt bankdatum, werkgeversdatum en fiscale verwerking bij elk scherm. FG-06 vereist onafhankelijke referentiewaarden en offline regressies per versie.
+
+Het reguliere nettovoorstel is een begrotingskeuze. Toon berekend, feitelijk toegewezen en handmatig gekozen apart. Zonder bewezen uitsplitsing geen feitelijk regulier netto of afgeleid zeker bijdragebedrag. Hypotheekrenteaftrek, belasting over vermogen en definitieve jaaraanslag vallen buiten de loonberekening. Test K1 en K6 naast F1–F18, inclusief een offline pakketwissel en behoud van historische resultaten. VL4 kwalificeert bronnen en rechten. VL5 valideert de engine. Een geïnstalleerd pakket alleen geeft geen rekenrecht buiten bewezen dekking.

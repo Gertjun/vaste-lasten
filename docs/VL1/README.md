@@ -1,6 +1,6 @@
-# VL1 · Eén persoonlijke kluis en loonontwikkeling
+# VL1 · Persoonlijke administratie, loon, planning en vermogen
 
-Correctiekandidaat VL1-R1a op basis van de audit van 29 december 2026. Uitsluitend synthetische voorbeelden. Alle nieuwe contracten zijn voorstellen. De bestaande regels blijven gelden tot afzonderlijke aanvaarding. Geen uitvoeringsopdracht voor VL2–10.
+Uitgebreide ontwerpkandidaat VL1–VL13 op basis van VL1-R1a. Geert bevestigde de planningsbasis, het hybride rekeningmodel en de lokale ontwerpkeuzes. Geen formele acceptatie of mandaat voor VL2–13. Zie [programma, beoordeling en wijzigingsmatrix](BESLUIT.md), [rekeningcontract en rekenvoorbeelden](LOON.md), [migratie](MIGRATIE.md) en [fiscale grenzen](FISCAAL.md).
 
 ## Controlebasis
 
@@ -102,7 +102,7 @@ Bind een controle aan sessie, configuratierevisie en operatie. Bij wijziging lop
 
 Controle van uitsluitend het instellingenformulier laat andere routes open. In indexeddb-vault-session.js:129–165 kan extern herstel zelf een client maken en autoSync instellen. Regels 214–235 verwerken de bestemming uit een koppelcode en halen zelf het bestand op. De controle moet ook vóór deze aanroepen zitten. De appcontext alleen is hiervoor niet aantoonbaar voldoende.
 
-**Koppeling.** Een v3-code bevat toegang tot de volledige kluis. Lokale replayregistratie beschermt niet tegen gebruik op een ander apparaat of na verlies van lokale historie. Toon vóór uitgifte die waarschuwing, controleer de ontvanger, maak per apparaat een nieuwe code, ruim fragment en weergave op en registreer lokaal pas na volledig geslaagde koppeling. Verloop beëindigt de acceptatieperiode, niet reeds verkregen toegang. Bij twijfel geen nieuwe uitgifte en de verliesprocedure volgen.
+**Koppeling.** Een v3-code bevat toegang tot de volledige kluis. Lokale replayregistratie beschermt niet tegen gebruik op een ander apparaat of na verlies van lokale historie. Toon vóór uitgifte die waarschuwing, controleer de ontvanger, maak per apparaat een nieuwe code, ruim fragment en weergave op en onderscheid lokale reservering van succesvolle activering volgens REG-01 hieronder. Verloop beëindigt de acceptatieperiode, niet reeds verkregen toegang. Bij twijfel geen nieuwe uitgifte en de verliesprocedure volgen.
 
 ### Generatie, verlies en intrekking
 
@@ -150,3 +150,36 @@ Vraag Regie per punt om de exacte ondersteunde API, tag, grenzen, negatieve proe
 
 7. Kan de officiële host een vooraf gecontroleerde generatie afdwingen bij herstel op een leeg apparaat, oude sessies uitsluiten en een herstelpreview zonder overschrijven of registratie openen? Hoe blijft bij S14 het geplande werk zichtbaar en bij S17 de lokale sleutel intact?
 8. Welke combinatie van page-sjabloon, validatePayload, GET_VERSION, minimale appversie en volledige precache is ondersteund? Eis bij controllerwissel tijdens opslag een voltooide of aantoonbaar teruggedraaide transactie, daarna hercontrole van app-, schema- en opslagversie vóór hervatting. Geen automatische nieuwe initialisatie bij incompatibiliteit.
+
+## Schermen en offlinecontract
+
+Gekozen navigatie voor de nieuwe doelmodus. Compact vier domeinen. Overzicht opent dashboard 1, privé 2 en samen 4, met Maand en Lasten direct bereikbaar als deelweergaven. Inkomen opent loonregistratie 3, ontwikkeling 5 en koopkracht 6. Planning opent simulator 7 en prognose 8. Vermogen opent dezelfde gegevens van 8 met bezit, schulden en doelen. Instellingen blijft in de standaardschil. Behoud Inzicht als herkenbare snelkoppeling naar analyses en oude routes via veilige doorverwijzing met periode en filter. Op brede schermen directe links naar alle acht. Toets detailontwerpen vóór UX-bouw aan D23–25 en de oorspronkelijke UX- en HTML-normen. Zwart is in de referentie een nieuw te kwalificeren thema. Test ook automatisch, licht, donker, NL-notatie, doorgetrokken lijnen met gaten, identieke tabellen, toetsenbord, VoiceOver, focus, contrast, 44 px, 320 px en 200% zoom.
+
+**Harde vrijgave-eis vanaf volledige installatie en inrichting.** Bewijs op ieder platform met geblokkeerd netwerk én koude herstart lokale ontgrendeling met wachtwoord en ondersteunde passkey, alle acht schermen, invoer, bewaren, sluiten, opnieuw lezen, berekeningen, grafieken, scenario, doelen, versleutelde export en geïsoleerde herstelpreview. Lokale SheetJS en offline XLSX behouden zonder gevoelige standaardexport. Geen externe fonts, scripts, iconen, analytics of netwerkafhankelijkheid. Cache alleen statische middelen. Persoonlijke gegevens inclusief scenario’s uitsluitend versleuteld. Bundel vrijgegeven pakketten vanaf 2019 voor zover gekwalificeerd. Ontbrekende dekking blokkeert alleen afhankelijke berekeningen. Test ook ontbrekende cache, sessieverloop, quotafout, onderbroken update en workerwissel. Geen lege herinitialisatie.
+
+Netwerkfuncties zoals externe synchronisatie, eerste koppeling en bronupdates wachten zichtbaar. Toon lokaal opgeslagen, synchronisatie wacht, gesynchroniseerd, conflict of opslagfout en laatste inhoudelijk bevestigde tijd. Behoud versleutelde wachtrij over herstart. Bij terugkeer eerst bestemming, generatie en revisiebasis verifiëren. Alleen onafhankelijke wijzigingen combineren, anders basis en beide varianten tonen. Een PUT-SHA alleen geeft geen succes. Bij onbereikbare autoriteit geen nieuwe toegang of activatie. Lokale bestaande toegang kan offline niet op afstand worden ingetrokken.
+
+Apart updatekanaal voor openbare gegevens alleen na ondersteund integriteits- en herkomstcontract. Geen persoonlijke invoer verzenden. Controleer uitgever, hash, rechten, schema, engine, geldigheid en volledige inhoud in tijdelijke opslag. Activeer als één versie na teruglezen. Bewaar vorige werkende set en historische afhankelijkheden. Bij mislukking vorige set actief houden. Zonder ondersteund los kanaal uitsluitend via gekwalificeerde app-release. Geen uitvoerbare code via pakketupdates.
+
+### Schermcontracten
+
+| Scherm | Bediening en controle |
+|---|---|
+| 1 Dashboard | Periode en perspectief kiezen. Inkomsten, verplichtingen, ruimte, ratio’s en trends herleiden tot bronregels. Benoem ontbrekende gegevens. |
+| 2 Privé financiën | Rekeningen, vaste lasten, prijswijzigingen en variabele uitgaven beheren. Toon betaaldatum en maandequivalent apart. |
+| 3 Maandelijkse loonregistratie | Meerdere betalingen per maand. Bruto, pensioen, reisvergoeding, overige inhoudingen, vakantiegeld, bonus en werkelijk netto. Toon verschil met berekening. |
+| 4 Gezamenlijke financiën | Gezamenlijke rekeningen en lasten. Per persoon regulier netto, percentage, verwacht, betaald en verschil. Partner uitsluitend netto en bijdragegegevens. |
+| 5 Loonontwikkeling | Vanaf 2019 bruto en netto vergelijken, met of zonder incidentele posten. Maak gaten zichtbaar in tabel en grafiek. |
+| 6 Koopkracht | Nominaal en reëel per maand en jaar, CPI-bron, basisjaar en ontbrekende perioden tonen. |
+| 7 Salarissimulator | Bevroren uitgangssituatie, procent of bedrag, uren, pensioen, reisdagen en incidentele posten. Toon effect op netto, bijdrage en privé. Controleer inverse uitkomst voorwaarts. |
+| 8 Prognose en vermogen | Geplande betalingen, saldoverloop, vermogen, eigendom, woning, schulden en spaardoelen. Toon peildatum, aannames en herkomst per waarde. |
+
+Elke route behoudt periode en perspectief bij terugkeer, met focus op de oorspronkelijke regel. Zorg voor een bruikbare lege toestand, fout met herstelactie en zichtbare onvolledigheid per bron. Brede snelkoppelingen openen dezelfde functies en gebruiken dezelfde revisie als compact. Bij conflict terug naar de vergelijking, nooit stil een waarde kiezen. Het oude menu blijft voor bronmodus intact.
+
+### Conceptterugkoppeling voor PWA Regie · niet verzonden
+
+Graag de centrale peiling voor Vaste Lasten in overeenstemming brengen met #54–56. De bestaande schrijver en pin blijven gelijk. Beoordeel de normaanvulling, nieuwe navigatie, gegevensvolumes, onafhankelijke pakketupdates, offline koude start en de verschuiving van persoonlijke acceptatie naar VL13. Geef per vraag hierboven het besluit, de verantwoordelijke, officiële release en vereiste bewijsstukken. Bevestig welke proeven eerder persoonlijk verplicht blijven en wie een wijziging mag goedkeuren.
+
+Regierapport §5 blijft integraal van kracht. (1) Centrale toestemming vóór VL2, #7/#11/#12 open. (2) Controleer identiteit, exclusieve rechten, privéstatus en vaste bestemming op alle routes inclusief herstel, codes en retries. Geen publieke of vroegere gedeelde bestemming. Bij onzekerheid geen externe toegang. (3) Vóór gewoon openen alle beschikbare oorspronkelijke apparaatstanden versleuteld archiveren, verschillen vergelijken, alleen gecontroleerd convergeren, alle schrijvers aantoonbaar stoppen, definitieve bronnen apart herstellen. (4) Eén coördinator, identiteit en omkeerbare mapping, quarantaine, doelherstel, nul onverklaarde verschillen, keuze en conditionele lokale vrijgave. Daarna pas gecontroleerde externe publicatie en overige apparaten. (5) Bewijs gemeenschappelijke voorouder en revisieouders, inhoudelijke GET na PUT, behoud latere mutaties en verwijderhistorie. (6) REG-01 corrigeert A105 voor kwalificatie. Lokale code kan al vóór activateFresh of stageAfterReset gereserveerd zijn. Test S11 met uitval aan beide zijden, herstart, dezelfde staging en nieuw geautoriseerd herstelmiddel. Reservering nooit wissen. V3 geeft volledige toegang, replay alleen lokaal. Behoud roadmap #39–46 en issue #96. (7) Onafhankelijke generatie, verlies, intrekking en herstel zonder overschrijven. (8) Officieel page-sjabloon, validatePayload, GET_VERSION, precache, minimumversie en onderbrekingsveilige workerwissel. Pas concept C en E later aan. Behoud broncontracten D14–15, beide D16 en D21, D22 en eerdere veiligheidsvoorwaarden.
+
+REG-01 geldt ook bij uitval vóór en na activateFresh en bij reset vóór stageAfterReset. Registreer een geslaagde installatie pas na aantoonbare vrijgave. Verbruik van een gereserveerde code kan eerder plaatsvinden. Vereis een centraal ondersteunde definitie en hervatting van exact dezelfde staging of een nieuw geautoriseerd middel. De huidige onderzoekskandidaat levert nog geen bewijs voor deze eindtoestand.
