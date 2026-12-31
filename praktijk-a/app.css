@@ -34,13 +34,11 @@ caption{text-align:left;font-weight:bold}
 td,th{border-bottom:1px solid var(--border);padding:6px 0;text-align:left}
 td,th:last-child{text-align:right}
 #notice:not(:empty){position:sticky;bottom:85px;background:var(--text);color:var(--bg);padding:10px;border-radius:12px;pointer-events:none}
-@media(max-width:999px){#routes span:not(.near){display:none}}
 @media(max-width:400px){.app-nav-btn{font-size:10px}.app-nav{gap:0;padding-inline:0}.app-nav-label{letter-spacing:-.35px}}
 main p{margin:12px 0}
 .tick{display:flex;align-items:center;margin:10px 0}
 .tick input{width:24px}
 @media(min-width:360px) and (max-width:699px){.grid:not(form .grid){grid-template-columns:repeat(2,minmax(0,1fr))}.tile strong{font-size:1.04rem}}
-@media(min-width:1000px){#routes{display:grid;grid-template-columns:repeat(4,1fr)}#routes button{width:100%;height:100%}}
 #answer:not(:empty){border-left:4px solid var(--accent);padding:12px;background:var(--surface);margin-bottom:20px}
 #answer table{table-layout:fixed}
 #answer td{text-align:right}
@@ -50,8 +48,7 @@ main input,main select{scroll-margin-block:100px}
 main caption{padding-block:12px}
 main tbody tr:nth-child(even){background:var(--bg)}
 main .actions{margin-block:16px}
-@media(min-width:1000px){.app-main{max-width:calc(1580px + var(--rail))}#routes{display:flex}}
-#routes span:not(.near){display:none}
+@media(min-width:1000px){.app-main{max-width:calc(1580px + var(--rail))}}
 main select{appearance:auto;padding-right:8px}
 main summary{cursor:pointer;padding-block:12px;color:var(--accent);font-weight:600}
 .scroll{overflow:auto;max-width:100%}
@@ -70,3 +67,31 @@ main progress{width:100%;accent-color:var(--accent)}
 main td,main th{padding:6px;max-width:16rem}
 main input[type=date]{max-width:100%;width:100%}
 .history .scroll table{table-layout:fixed}
+/* A3 */
+.app-header-inner{flex-wrap:wrap}
+#routes:empty,#notice:empty{display:none}
+main form,main section,.grid .tile{padding:clamp(10px,1.5vw,16px);margin-block:8px}
+.grid .tile{margin:0}
+main form .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:10px}
+main form p{margin-block:8px}
+main form h2{margin-block:8px;font-size:1.25rem}
+main [data-edit]{border:2px solid var(--accent);font-weight:bold}
+.history:has(>[hidden]){grid-template-columns:minmax(0,1fr)}
+.plot polyline{fill:none;stroke:currentColor;stroke-width:3}
+.plot polyline.series1{stroke-dasharray:10 5}
+.plot .series2{stroke-dasharray:3 5;color:var(--text)}
+#answer:has(.deficit){border-color:light-dark(#943810,#ffca90)}
+.deficit{padding:12px;border:2px solid;border-radius:12px;font-size:1.15rem}
+#content{min-width:0}
+.app-header .badge{display:inline-block;background:#ffe5a0;color:#382600;border-radius:6px;padding:3px 6px;margin-right:4px}
+#routes:not(:empty){margin-top:0}
+#routes:not(:empty)+#content .between{margin-top:0}
+@media(max-width:540px){
+  .payments thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .payments tbody,.payments,.payments caption{display:block}
+  .payments tbody tr{display:grid;grid-template-columns:1fr auto;align-items:center;border-bottom:1px solid var(--border);padding-block:6px}
+  .payments :is(td,th){border:0;text-align:left;padding:3px}
+  .payments td:first-child{grid-row:1/3;grid-column:2}
+  .payments td:last-child{font-size:1.2rem;font-weight:bold;grid-column:1/-1}
+  .tile{hyphens:auto}
+}

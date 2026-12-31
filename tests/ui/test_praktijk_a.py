@@ -27,7 +27,7 @@ with server.ThreadingHTTPServer(('127.0.0.1',49173),server.Handler) as http, syn
         p=open_page()
         p.get_by_text("Offline gereed",exact=True).wait_for()
         assert p.evaluate('(async()=> (await navigator.serviceWorker.ready).scope)()') == url
-        assert p.evaluate('caches.keys()') == ['vl-test-a-98d7a2-02']
+        assert p.evaluate('caches.keys()') == ['vl-test-a-98d7a2-03']
         assert '2.100' in p.inner_text('.hero')
         p.check('#extra')
         assert '2.600' in p.inner_text('.hero')
@@ -55,7 +55,11 @@ with server.ThreadingHTTPServer(('127.0.0.1',49173),server.Handler) as http, syn
         assert p.is_checked('#extra')
         for i in [1,3,2,4,5,6,7,0]:
             p.click(f'.app-nav-btn[data-screen="{["home","home","pay","home","pay","pay","plan","wealth"][i]}"]')
-            p.click(f'#routes [data-go="{i}"]')
+            if i in (6,7):
+                assert not p.locator('#routes button').count()
+                assert p.inner_text('h1')==('Salarissimulator' if i==6 else 'Prognose en vermogen')
+            else:
+                p.click(f'#routes [data-go="{i}"]')
             assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),(width,i)
         before=p.evaluate('k=>localStorage.getItem(k)',key)
         p.click('.app-nav-btn[data-screen=plan]')
@@ -79,6 +83,9 @@ with server.ThreadingHTTPServer(('127.0.0.1',49173),server.Handler) as http, syn
         assert 'lager' in p.inner_text('#balance .warn')
         p.click('.app-nav-btn[data-screen=pay]')
         assert p.input_value('#day')=='2026-01-24'
+        p.fill('#day','2026-02-24')
+        assert p.locator('#day').evaluate('el=>el.checkValidity()')
+        p.fill('#day','2026-01-24')
         assert '24-01-2026' in p.inner_text('table')
         p.click('[data-edit="0"]')
         p.fill('#pension','215')
@@ -101,11 +108,66 @@ with server.ThreadingHTTPServer(('127.0.0.1',49173),server.Handler) as http, syn
         p.fill('#rate','20')
         p.click('#copyRates')
         assert p.input_value('#rate')=='40'
-        assert p.locator('progress').get_attribute('value')=='190000'
+        assert p.locator('progress').first.get_attribute('value')=='190000'
         p.fill('#rate','50')
         p.click('.primary')
         assert '1.750' in p.locator('section').filter(has_text='Eigen bijdrage').inner_text()
         assert '2.750' in p.locator('section').filter(has_text='Samen deze maand').inner_text()
+        p.click('.app-nav-btn[data-screen=pay]')
+        p.fill('#day','2026-02-24')
+        p.fill('#net','3650')
+        p.fill('#regular','3650')
+        assert p.input_value('#period')=='2026-02'
+        p.fill('#period','2026-01')
+        p.click('#salary .primary')
+        assert p.input_value('#month')=='2026-02'
+        assert '3.650' in p.inner_text('table') and 'jan' in p.inner_text('table')
+        if width==1366:
+            p.wait_for_selector('#notice',state='hidden')
+        p.fill('#month','2026-01')
+        p.fill('#day','2026-02-24')
+        p.fill('#net','3650')
+        p.click('#salary .primary')
+        assert 'dubbel' in p.inner_text('#notice')
+        if width==1366:
+            p.wait_for_timeout(4700)
+            assert 'dubbel' in p.inner_text('#notice')
+        p.fill('#month','2026-02')
+        p.click('.app-nav-btn[data-screen=home]')
+        p.select_option('#historyView','Tabel')
+        assert not p.is_visible('.plot') and p.is_visible('table')
+        p.select_option('#historyView','Grafiek')
+        assert p.is_visible('.plot') and not p.is_visible('table')
+        p.click('#routes [data-go="3"]')
+        p.fill('#rate','40')
+        p.click('#joint .primary')
+        p.click('.app-nav-btn[data-screen=plan]')
+        p.fill('#bNet','3000')
+        p.click('#trial button')
+        assert all(x in p.inner_text('#answer') for x in ['1.460','2.190','1.200','1.800','-260','-390'])
+        p.click('[data-go="7"]')
+        for field,value in [('cash','4940'),('assets','10000'),('debt','2000'),('goal','10000')]:
+            p.fill('#'+field,value)
+        for cost,end,net in [('1500','13.220','21.220'),('2500','1.220','9.220'),('3000','-4.780','3.220')]:
+            p.fill('#cost',cost)
+            p.click('#forecast button')
+            last=p.locator('#answer tbody tr').last.inner_text()
+            assert end in last and net in last and '2027' in last
+            if cost=='1500':
+                assert 'okt' in p.inner_text('#answer h2') and not p.locator('.deficit').count()
+            elif cost=='2500':
+                assert '310' in p.inner_text('.deficit') and 'niet binnen' in p.inner_text('#answer h2')
+            else:
+                assert all(x in p.inner_text('.deficit') for x in ['810','sep','2026','-730','4.780'])
+        p.select_option('#forecastView','Grafiek')
+        assert p.locator('polyline').count()==3 and not p.is_visible('#answer table')
+        assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        p.select_option('#forecastView','Tabel')
+        assert not p.is_visible('.plot') and p.is_visible('#answer table')
+        p.click('.app-nav-btn[data-screen=plan]')
+        assert not p.input_value('#bNet') and p.input_value('#aNet')=='3650' and not p.inner_text('#answer')
+        p.fill('#month','2026-01')
+        print('OK A3 storting, meldingen, weergave en scenario’s',width)
         p.click('[data-screen=settings].app-nav-btn')
         for theme in ['licht','donker','zwart']:
             p.select_option('#theme',theme)

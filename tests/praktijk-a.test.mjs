@@ -108,3 +108,17 @@ test('Spaardoel, schuld en kas bij daling, nulgroei en jaargrens',()=>{
   assert.equal(outlook(5,0,0,0,6,5).hit,0)
   assert.throws(()=>outlook(null,0,0,0,0,1))
 })
+test('A3 februari 2026 · nettoverschil en twaalf prognosemaanden (#59)',()=>{
+  const a=scenario(365000,40),b=scenario(300000,40)
+  assert.deepEqual([a.expected,a.room,b.expected,b.room,b.expected-a.expected,b.room-a.room],
+    [146000,219000,120000,180000,-26000,-39000])
+  for(const [cost,delta,hit,negative] of [[1500,690,8,-1],[2500,-310,-1,-1],[3000,-810,-1,7]]){
+    const forecast=outlook(494000,1000000,200000,a.room,cost*100,1000000)
+    assert.equal(forecast.hit,hit)
+    assert.equal(forecast.path.findIndex(n=>n<0),negative)
+    for(let i=0;i<=12;i++){
+      assert.equal(forecast.path[i],(4940+i*delta)*100)
+      assert.equal(forecast.wealth+i*forecast.flow,(12940+i*delta)*100)
+    }
+  }
+})
