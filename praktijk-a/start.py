@@ -1,7 +1,6 @@
 """Loopback-only oefenserver. Geen directory- of bestandsdoorvoer."""
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-import webbrowser
 
 ROOT = Path(__file__).resolve().parent
 HOST = '127.0.0.1:49173'
@@ -43,5 +42,4 @@ class Handler(BaseHTTPRequestHandler):
 if __name__ == '__main__':
     with ThreadingHTTPServer(('127.0.0.1', 49173), Handler) as server:
         print('TEST', URL, 'Stop met Ctrl+C')
-        webbrowser.open(URL)
         server.serve_forever()

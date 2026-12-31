@@ -79,3 +79,32 @@ test('Loonperiode en stortingsdag',()=>{
  row.day=32
  assert.throws(()=>validate(d))
 })
+
+import {compare,together,scenario,outlook} from '../praktijk-a/model.mjs'
+test('Maandgroei slaat gaten niet over en deelt niet door nul',()=>{
+  assert.deepEqual(compare(400000,340000),{delta:60000,growth:6/34})
+  assert.deepEqual(compare(50,0),{delta:50,growth:null})
+  assert.equal(compare(50,null).delta,null)
+  assert.equal(compare(null,50).delta,null)
+})
+test('Tekort en tegoed van twee personen blijven apart',()=>{
+  const v=fixture().months['2026-01']
+  v.partnerPaid=120000
+  assert.deepEqual(together(v),{expected:240000,paid:210000,open:50000,excess:20000})
+  v.partnerPaid=null
+  assert.equal(together(v).open,null)
+})
+test('Netto scenario vereist een bekend percentage en hele centen',()=>{
+  assert.equal(scenario(360000,40).room,216000)
+  assert.throws(()=>scenario(123,40))
+  assert.throws(()=>scenario(0,null))
+})
+test('Spaardoel, schuld en kas bij daling, nulgroei en jaargrens',()=>{
+  const a=outlook(410000,0,50000,210000,200000,530000)
+  assert.equal(a.hit,12)
+  assert.equal(a.wealth,360000)
+  assert.equal(a.path[12],530000)
+  assert.equal(outlook(0,0,0,0,0,1).hit,-1)
+  assert.equal(outlook(5,0,0,0,6,5).hit,0)
+  assert.throws(()=>outlook(null,0,0,0,0,1))
+})

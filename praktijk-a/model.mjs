@@ -81,3 +81,28 @@ export function balance(v){
   const calculated=v.complete && v.opening!==null && cash!==null?v.opening+cash:null
   return {calculated,difference:calculated===null||v.observed===null?null:v.observed-calculated}
 }
+
+// Tijdelijke scenario's. Bedragen in centen, nooit onderdeel van de proefopslag.
+export function compare(current,previous){
+  if(current===null||previous===null)return {delta:null,growth:null}
+  const delta=current-previous
+  return {delta,growth:previous===0?null:delta/previous}
+}
+export function together(v){
+  const a=result(v), b=result(v,true)
+  const total=k=>a[k]===null||b[k]===null?null:a[k]+b[k]
+  return {expected:total('expected'),paid:total('paid'),open:total('open'),excess:total('excess')}
+}
+export function scenario(regular,rate){
+  check(Number.isSafeInteger(regular)&&regular>=0,'Vul het reguliere nettobedrag in.')
+  check(Number.isInteger(rate)&&rate>=0&&rate<=100,'Vul eerst het eigen percentage in bij Gezamenlijke financiën.')
+  check(regular*rate%100===0,'De bijdrage bevat een deelcent. Kies een ander bedrag.')
+  return preview({received:regular,regular,percent:rate,paid:0})
+}
+export function outlook(cash,assets,debt,income,cost,goal){
+  check([cash,assets,debt,income,cost,goal].every(n=>Number.isSafeInteger(n)&&n>=0&&n<=999999999),
+    'Vul alle bedragen in. Gebruik 0 als er geen bedrag is.')
+  const flow=income-cost
+  const path=Array.from({length:13},(_,i)=>cash+i*flow)
+  return {path,flow,wealth:cash+assets-debt,hit:path.findIndex(n=>n>=goal)}
+}

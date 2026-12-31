@@ -1,11 +1,22 @@
-# Vaste Lasten TEST A1
+# Vaste Lasten TEST A2
 
 ## Start op Windows
 
 1. Pak de hele ZIP uit. Houd de mappen naast elkaar. Gebruik een apart, leeg Edge- of Chrome-profiel op een eigen computer. Gebruik alleen verzonnen bedragen.
 2. Open **praktijk-a** en dubbelklik op **Start.cmd**. Vereist Python 3 met de Windows-launcher. Alternatief in deze map is `python start.py`. Bij een bezette poort stoppen en de andere toepassing identificeren.
-3. De browser opent **http://127.0.0.1:49173/vl-a/**. Gebruik uitsluitend dit adres in het testprofiel. Wacht op **Offline gereed**. Voeg het adres aan Favorieten toe. Na de eerste inrichting kun je het servervenster met Ctrl+C sluiten en de favoriet in hetzelfde profiel openen.
+3. Open zelf in het nieuwe profiel **http://127.0.0.1:49173/vl-a/**. Controleer de kop TEST A2. Gebruik uitsluitend dit adres in het testprofiel. Wacht op **Offline gereed**. Voeg het adres aan Favorieten toe. Na de eerste inrichting kun je het servervenster met Ctrl+C sluiten en de favoriet in hetzelfde profiel openen.
 4. Via **Instellingen** kies je licht, donker, zwart of automatisch. Daar staan ook de voorbeelden en **Leeg starten**. Vervangen wist je proefinvoer. Voor volledige verwijdering wis je de sitegegevens van deze test-origin in het aparte testprofiel. Sluit vooraf de tabbladen. Gebruik voor een volgende build een schoon testprofiel.
+
+## Nieuwe controles voor A2
+
+Start met het ongewijzigde K1-voorbeeld. Alleen verzonnen invoer. Controleer daarna ook de eerdere testkaart.
+
+1. Bekijk januari 2026 op breed scherm en smal venster. Vergelijk Netto met Regulier. Tik januari aan en verwacht € 4.000 en € 3.500. Groei netto tegenover december is 17,65%. November blijft een gat. Kies Kalenderjaar en controleer de deelsom. Kies januari 2019 en verwacht € 2.050 netto. Ga terug naar januari 2026.
+2. Bekijk bij Inkomen de storting op 24-01-2026. Controleer € 500 extra netto, € 210 pensioenpremie en € 75 reiskostenvergoeding. Test wijzigen met het toetsenbord.
+3. Controleer bij Privé het waarschuwingsteken en € 20 lager. Samen is € 2.400 verwacht en € 1.900 voldaan. Neem de percentages van december over en controleer beide vóór bevestigen.
+4. Vergelijk bij Planning € 3.500 en € 3.600. Bij 40% stijgt de inleg met € 40 en privé met € 60. Probeer € 3.600,01. Er mag geen verouderde uitkomst blijven staan. Controleer dat Koopkracht geen inflatiecijfer verzint.
+5. Vul bij Vermogen zelf € 4.100 vrij spaarsaldo in als losse aanname, € 0 overig bezit, € 500 schuld, € 2.100 inkomen na inleg, € 2.000 lasten en € 5.300 doel. Januari 2027 toont € 5.300 saldo en € 4.800 vermogen. Wissel van scherm en controleer dat deze proef vervalt.
+6. Stop de server na Offline gereed. Sluit Chrome volledig, open de favoriet in hetzelfde profiel. Controleer dat grafiek, invoer en berekeningen werken. Controleer ook thema’s, tabvolgorde en 200% zoom.
 
 ## Korte testkaart
 
@@ -25,7 +36,7 @@ Dit is een wegwerpbare lokale proef op de fictieve peildatum 31 december 2026. E
 
 De maandkeuze bepaalt de stortingsmaand, de loonperiode kan afwijken. Netto is handmatig. Pensioen, bruto en reiskosten zijn aparte velden. Bij ontbrekende uitsplitsing blijft regulier onbekend. Een losse bonus vereist nul regulier. ‘Wijzig’ vervangt een foutieve invoer en bewaart de oude rij buiten de telling. Een nieuwe correctierij telt als positieve ontvangst. Twee gelijke nettobedragen op dezelfde dag worden uit voorzorg geblokkeerd. Geen negatieve looncorrecties, volledige versiehistorie, splitsing van één bankfeit, wisselende maandafspraken of afsluiting. De vergelijking met en zonder extra netto is een begrotingsvariant.
 
-Alleen hele percentages met uitkomst in hele centen. De interface veronderstelt betalingen voor dezelfde maand. FIN-X18 met andere doelmaanden bestaat alleen als moduleproef. K2 is een beperkte privérekening met loon en inleg. Geen volledige lastenadministratie. Geen automatische overname in de live app. Koopkracht, simulator en prognose/vermogen zijn bereikbaar als uitleg. Geen fiscale engine, certificering of geschatte uitkomsten. De blokkade voor 2024 en de bronhiaten 2019/2020/2027 en UR blijven gelden.
+Alleen hele percentages met uitkomst in hele centen. De interface veronderstelt betalingen voor dezelfde maand. FIN-X18 met andere doelmaanden bestaat alleen als moduleproef. K2 is een beperkte privérekening met loon en inleg. Geen volledige lastenadministratie. Geen automatische overname in de live app. Koopkracht blijft geblokkeerd. Nettovarianten en prognoses zijn tijdelijke rekenproeven. Geen fiscale engine, certificering of geschatte uitkomsten. De blokkade voor 2024 en de bronhiaten 2019/2020/2027 en UR blijven gelden.
 
 ## Technische afbakening
 
@@ -35,4 +46,4 @@ De server gebruikt de ongewijzigde bestanden css/base.css, js/core/nav.js en js/
 
 Na officiële Core-kwalificatie alleen de pure functies, fictieve voorbeelden en toetsverwachtingen opnieuw beoordelen en via goedgekeurde interfaces aansluiten. Gooi proefopslag, server en worker weg. Draag geen testbestanden of testdata over als productiecontract. Bij een terugval het testprofiel buiten gebruik stellen. Een Git-rollback herstelt geen gegevens.
 
-Open voor gerichte onafhankelijke review zijn isolatie, offline herstart, bedragen, resterende dubbelrisico’s en toegankelijkheid. Geen VL2/3-start of fasecredit. Voor iPhone/iPad is eerst een afzonderlijk besluit nodig over een exclusieve HTTPS-testorigin, toegangsbeperking, aparte testidentiteit en uitzetten van de preview. Pas daarna de exacte host toestaan en installeren via Safari → Deel → Zet op beginscherm. Geen gedeelde Pages-origin of root-worker.
+Afzonderlijke codebeoordeling uitgevoerd. Blijf offline herstart, bedragen, resterende dubbelrisico’s en toegankelijkheid in de praktijk controleren. Geen VL2/3-start of fasecredit. Voor iPhone/iPad is eerst een afzonderlijk besluit nodig over een exclusieve HTTPS-testorigin, toegangsbeperking, aparte testidentiteit en uitzetten van de preview. Pas daarna de exacte host toestaan en installeren via Safari → Deel → Zet op beginscherm. Geen gedeelde Pages-origin of root-worker.
