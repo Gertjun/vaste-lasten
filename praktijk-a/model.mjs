@@ -3,8 +3,9 @@ export const key='vl-test-a-98d7a2:proef1'
 export const kinds=['Loon','Bonus','Nabetaling','Correctie']
 export const themes=['automatisch','licht','donker','zwart']
 export function check(ok,msg='Ongeldig proefformaat'){if(!ok) throw Error(msg)}
+export const lastYear=()=>Math.max(2026,new Date().getFullYear())
 export function month(m){
-  check(typeof m==='string' && /^(2019|202[0-6])-(0[1-9]|1[012])$/.test(m),'Kies een maand vanaf 2019 t/m 2026.')
+  check(typeof m==='string' && /^[0-9]{4}-(0[1-9]|1[012])$/.test(m) && m>='2019-01' && m<=lastYear()+'-12','Kies een maand vanaf 2019 t/m '+lastYear()+'.')
   return m
 }
 export function money(value){

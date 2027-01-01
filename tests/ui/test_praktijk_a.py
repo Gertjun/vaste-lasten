@@ -27,7 +27,7 @@ with server.ThreadingHTTPServer(('127.0.0.1',49173),server.Handler) as http, syn
         p=open_page()
         p.get_by_text("Offline gereed",exact=True).wait_for()
         assert p.evaluate('(async()=> (await navigator.serviceWorker.ready).scope)()') == url
-        assert p.evaluate('caches.keys()') == ['vl-test-a-98d7a2-03']
+        assert p.evaluate('caches.keys()') == ['vl-test-a-98d7a2-04']
         assert '2.100' in p.inner_text('.hero')
         p.check('#extra')
         assert '2.600' in p.inner_text('.hero')
@@ -167,7 +167,14 @@ with server.ThreadingHTTPServer(('127.0.0.1',49173),server.Handler) as http, syn
         p.click('.app-nav-btn[data-screen=plan]')
         assert not p.input_value('#bNet') and p.input_value('#aNet')=='3650' and not p.inner_text('#answer')
         p.fill('#month','2026-01')
-        print('OK A3 storting, meldingen, weergave en scenario’s',width)
+        p.clock.set_fixed_time('2027-01-31T12:00:00Z')
+        p.click('.app-nav-btn[data-screen=pay]')
+        assert p.get_attribute('#day','max')=='2027-12-31'
+        p.fill('#day','2027-01-24')
+        assert p.input_value('#period')=='2027-01'
+        assert p.get_attribute('#period','max')=='2027-12'
+        assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        print('OK A4 storting, meldingen, weergave en scenario’s',width)
         p.click('[data-screen=settings].app-nav-btn')
         for theme in ['licht','donker','zwart']:
             p.select_option('#theme',theme)
@@ -179,6 +186,15 @@ with server.ThreadingHTTPServer(('127.0.0.1',49173),server.Handler) as http, syn
         assert p.get_attribute('html','data-modus')=='zwart'
         assert p.evaluate("localStorage.getItem('unrelated')")=='untouched'
         assert not p.locator('input[type=file],input[type=password]').count()
+        p.clock.set_fixed_time('2027-01-31T12:00:00Z')
+        p.click('.app-nav-btn[data-screen=pay]')
+        p.fill('#day','2027-01-24')
+        p.fill('#net','3650')
+        p.fill('#regular','3650')
+        p.click('#salary .primary')
+        p.reload()
+        p.click('.app-nav-btn[data-screen=pay]')
+        assert p.input_value('#month')=='2027-01' and '3.650' in p.inner_text('table')
         p.evaluate("k=>localStorage.setItem(k,'{bad')",key)
         p.reload()
         p.wait_for_selector('h1')

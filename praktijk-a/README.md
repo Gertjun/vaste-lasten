@@ -1,13 +1,13 @@
-# Vaste Lasten TEST A3
+# Vaste Lasten TEST A4
 
 ## Start op Windows
 
 1. Pak de hele ZIP uit. Houd de mappen naast elkaar. Gebruik een apart, leeg Edge- of Chrome-profiel op een eigen computer. Gebruik alleen verzonnen bedragen.
 2. Open **praktijk-a** en dubbelklik op **Start.cmd**. Vereist Python 3 met de Windows-launcher. Alternatief in deze map is `python start.py`. Bij een bezette poort stoppen en de andere toepassing identificeren.
-3. Open zelf in het nieuwe profiel **http://127.0.0.1:49173/vl-a/**. Controleer de kop TEST A3. Gebruik uitsluitend dit adres in het testprofiel. Wacht op **Offline gereed**. Voeg het adres aan Favorieten toe. Na de eerste inrichting kun je het servervenster met Ctrl+C sluiten en de favoriet in hetzelfde profiel openen.
+3. Open zelf in het nieuwe profiel **http://127.0.0.1:49173/vl-a/**. Controleer de kop TEST A4. Gebruik uitsluitend dit adres in het testprofiel. Wacht op **Offline gereed**. Voeg het adres aan Favorieten toe. Na de eerste inrichting kun je het servervenster met Ctrl+C sluiten en de favoriet in hetzelfde profiel openen.
 4. Via **Instellingen** kies je licht, donker, zwart of automatisch. Daar staan ook de voorbeelden en **Leeg starten**. Vervangen wist je proefinvoer. Voor volledige verwijdering wis je de sitegegevens van deze test-origin in het aparte testprofiel. Sluit vooraf de tabbladen. Gebruik voor een volgende build een schoon testprofiel.
 
-## Gebundelde praktijktest A3
+## Gebundelde praktijktest A4
 
 Gebruik een nieuw leeg profiel, ook als je A2 eerder hebt getest. De lokale opslag is leesbaar. Gebruik uitsluitend verzonnen gegevens. Begin met K1.
 
@@ -49,7 +49,7 @@ Start met het ongewijzigde K1-voorbeeld. Alleen verzonnen invoer. Controleer daa
 
 ## Stand en grenzen
 
-Dit is een wegwerpbare lokale proef op de fictieve peildatum 31 december 2026. Eén tabblad, één testprofiel, geen beveiligde kluis. Opslag is leesbaar voor gebruikers van dat profiel. Nooit persoonsgegevens of echte financiële informatie invoeren. Geen import, export, synchronisatie, koppeling, migratie of live verbinding. De testserver luistert uitsluitend op loopback en levert alleen een vaste lijst bestanden. De app werkt niet op de productiehost.
+Dit is een wegwerpbare lokale proef met fictieve voorbeelden uit 2026. Eén tabblad, één testprofiel, geen beveiligde kluis. Opslag is leesbaar voor gebruikers van dat profiel. Nooit persoonsgegevens of echte financiële informatie invoeren. Geen import, export, synchronisatie, koppeling, migratie of live verbinding. De testserver luistert uitsluitend op loopback en levert alleen een vaste lijst bestanden. De app werkt niet op de productiehost.
 
 Bekijk maand kiest de getoonde gegevens. Bij toevoegen bepaalt de stortingsdatum de boekingsmaand. De loonperiode kan afwijken. Wijzig blijft beperkt tot de oorspronkelijke stortingsmaand. Netto is handmatig. Pensioen, bruto en reiskosten zijn aparte velden. Bij ontbrekende uitsplitsing blijft regulier onbekend. Een losse bonus vereist nul regulier. ‘Wijzig’ vervangt een foutieve invoer en bewaart de oude rij buiten de telling. Een nieuwe correctierij telt als positieve ontvangst. Twee gelijke nettobedragen op dezelfde dag worden uit voorzorg geblokkeerd. Geen negatieve looncorrecties, volledige versiehistorie, splitsing van één bankfeit, wisselende maandafspraken of afsluiting. De vergelijking met en zonder extra netto is een begrotingsvariant.
 
@@ -64,3 +64,12 @@ De server gebruikt de ongewijzigde bestanden css/base.css, js/core/nav.js en js/
 Na officiële Core-kwalificatie alleen de pure functies, fictieve voorbeelden en toetsverwachtingen opnieuw beoordelen en via goedgekeurde interfaces aansluiten. Gooi proefopslag, server en worker weg. Draag geen testbestanden of testdata over als productiecontract. Bij een terugval het testprofiel buiten gebruik stellen. Een Git-rollback herstelt geen gegevens.
 
 Onafhankelijke beoordeling van de A3-wijzigingen en beveiliging staat open. Blijf offline herstart, bedragen, resterende dubbelrisico’s en toegankelijkheid in de praktijk controleren. Geen VL2/3-start of fasecredit. Voor iPhone/iPad is eerst een afzonderlijk besluit nodig over een exclusieve HTTPS-testorigin, toegangsbeperking, aparte testidentiteit en uitzetten van de preview. Pas daarna de exacte host toestaan en installeren via Safari → Deel → Zet op beginscherm. Geen gedeelde Pages-origin of root-worker.
+
+## A4 · #61 · VL-A4-0101
+
+Basis is TEST A3 af9662df6fde311424921d51cd775ec8e03982bf. De invoer ondersteunt januari 2019 tot en met december van het lokale kalenderjaar (minimaal 2026 voor de voorbeelden). Controleer de apparaatdatum. De jaargrens verruimt geen fiscale tabellen of CPI-reeksen.
+
+Proef met fictieve bedragen in 2027: open Inkomen, kies 24 januari 2027 en controleer de voorgestelde loonperiode. Vul netto en regulier in, sla op en heropen offline. Controleer de maand en het bedrag. Controleer ook een afwijkende loonperiode, waarschuwing bij dubbele invoer, Wijzig, Planning naar Vermogen en tekstvergroting.
+
+### Voorbereiding productie
+Neem de leesbare proefopslag, testserver en testcache nooit over. De huidige gescheiden kluizen en het ontwerp met één kluis vereisen een afzonderlijk goedgekeurde overgang. Toets vooraf de Core-contracten, oudere clients, herstel en behoud van historie met synthetische gegevens. Houd feitelijke invoer beschikbaar los van de dekking van fiscale bronnen. Onafhankelijke beoordeling blijft open. De opdrachtgever slaat fysieke gebruikersacceptatie voor deze levering over (NOT RUN, #61, besluit 8289981352) en meldt bevindingen na livegang. Geen schema-activering, migratie of publicatie in A4.

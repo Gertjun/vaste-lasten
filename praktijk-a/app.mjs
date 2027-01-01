@@ -1,4 +1,4 @@
-import {compare,together,scenario,outlook,balance,key,validate,fixture,month,kinds,themes,empty,result,percent,money,sum,check} from './model.mjs'
+import {lastYear,compare,together,scenario,outlook,balance,key,validate,fixture,month,kinds,themes,empty,result,percent,money,sum,check} from './model.mjs'
 if(location.origin+location.pathname!=='http://127.0.0.1:49173/vl-a/'||top!==self)throw Error('Alleen lokale TEST')
 const $=s=>document.querySelector(s)
 const host=$('#content')
@@ -11,7 +11,7 @@ function say(text,temporary=false){
 const fmt=new Intl.NumberFormat('nl-NL',{style:'currency',currency:'EUR'})
 const eur=n=>n===null?'Onbekend':fmt.format(n/100)
 const label=m=>new Date(m+'-01T12:00').toLocaleDateString('nl-NL',{month:'short',year:'numeric'})
-const input=(id,title,n,type='text')=>`<label>${title}<input id="${id}" type="${type}" ${type==='month'?'min="2019-01" max="2026-12"':'inputmode="decimal"'} value="${n===null?'':type==='month'?n:String(n/100).replace('.',',')}"></label>`
+const input=(id,title,n,type='text')=>`<label>${title}<input id="${id}" type="${type}" ${type==='month'?'min="2019-01" max="'+lastYear()+'-12"':'inputmode="decimal"'} value="${n===null?'':type==='month'?n:String(n/100).replace('.',',')}"></label>`
 const select=(id,title,values,current)=>`<label>${title}<select id="${id}">${values.map(x=>`<option ${current===x?'selected':''}>${x}</option>`).join('')}</select></label>`
 const names=['Dashboard','Privé financiën','Loonregistratie','Gezamenlijke financiën','Loonontwikkeling','Koopkracht','Salarissimulator','Prognose en vermogen','Instellingen']
 const groups=['home','home','pay','home','pay','pay','plan','wealth','settings']
@@ -106,7 +106,7 @@ function income(v){
   <p>Netto ontvangen <b>${eur(result(v).net)}</b>. Geen fiscale berekening.</p></section>
   <form id="salary"><h2>${edit<0?'Betaling toevoegen':'Betaling corrigeren'}</h2>
   <p>${edit<0?'De stortingsdatum bepaalt de maand. Pas de loonperiode aan als die afwijkt.':'Corrigeer binnen deze stortingsmaand. De vorige invoer blijft zichtbaar.'} Vul een inbegrepen bonus nooit opnieuw in. Pensioen en reisvergoeding zijn ter informatie.</p>
-  <div class="grid"><label>Stortingsdatum<input id="day" type="date" required min="${edit<0?'2019-01-01':data.selected+'-01'}" max="${edit<0?'2026-12-31':data.selected+'-'+new Date(Date.UTC(+data.selected.slice(0,4),+data.selected.slice(5),0)).getUTCDate()}" value="${data.selected}-${String(r.day).padStart(2,'0')}"></label>${select('kind','Soort',kinds,r.kind)}${input('period','Loonperiode',r.period,'month')}
+  <div class="grid"><label>Stortingsdatum<input id="day" type="date" required min="${edit<0?'2019-01-01':data.selected+'-01'}" max="${edit<0?lastYear()+'-12-31':data.selected+'-'+new Date(Date.UTC(+data.selected.slice(0,4),+data.selected.slice(5),0)).getUTCDate()}" value="${data.selected}-${String(r.day).padStart(2,'0')}"></label>${select('kind','Soort',kinds,r.kind)}${input('period','Loonperiode',r.period,'month')}
   </div><h2>Bedragen op je loonstrook</h2><div class="grid">${input('net','Netto gestort in € *',r.net)}${input('regular','Waarvan regulier in €',r.regular)}
   ${input('gross','Bruto in €',r.gross)}${input('pension','Pensioenpremie in €',r.pension)}${input('travel','Reiskostenvergoeding in €',r.travel)}</div>
   <p>Leeg betekent onbekend. Een losse bonus heeft € 0 regulier. Een correctie als nieuwe rij is een extra positieve storting.</p>

@@ -122,3 +122,12 @@ test('A3 februari 2026 · nettoverschil en twaalf prognosemaanden (#59)',()=>{
     }
   }
 })
+
+import {month} from '../praktijk-a/model.mjs'
+test('A4 stortingsmaand volgt de jaarwisseling',t=>{
+  t.mock.timers.enable({apis:['Date'],now:Date.UTC(2026,11,30)})
+  assert.throws(()=>month('2027-01'))
+  t.mock.timers.tick(3*86400000)
+  for(const m of ['2019-01','2026-12','2027-01','2027-12']) assert.equal(month(m),m)
+  for(const m of ['2018-12','2027-00','2027-13','2028-01']) assert.throws(()=>month(m))
+})

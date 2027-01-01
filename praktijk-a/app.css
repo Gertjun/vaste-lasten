@@ -34,7 +34,7 @@ caption{text-align:left;font-weight:bold}
 td,th{border-bottom:1px solid var(--border);padding:6px 0;text-align:left}
 td,th:last-child{text-align:right}
 #notice:not(:empty){position:sticky;bottom:85px;background:var(--text);color:var(--bg);padding:10px;border-radius:12px;pointer-events:none}
-@media(max-width:400px){.app-nav-btn{font-size:10px}.app-nav{gap:0;padding-inline:0}.app-nav-label{letter-spacing:-.35px}}
+@media(max-width:400px){.app-nav-btn{font-size:12px}.app-nav{gap:0;padding-inline:0}.app-nav-label{letter-spacing:-.35px}}
 main p{margin:12px 0}
 .tick{display:flex;align-items:center;margin:10px 0}
 .tick input{width:24px}
@@ -49,7 +49,7 @@ main caption{padding-block:12px}
 main tbody tr:nth-child(even){background:var(--bg)}
 main .actions{margin-block:16px}
 @media(min-width:1000px){.app-main{max-width:calc(1580px + var(--rail))}}
-main select{appearance:auto;padding-right:8px}
+main select{appearance:auto;padding-right:8px;border:2px solid var(--accent)}
 main summary{cursor:pointer;padding-block:12px;color:var(--accent);font-weight:600}
 .scroll{overflow:auto;max-width:100%}
 .history,.history>div{min-width:0}
@@ -72,10 +72,10 @@ main input[type=date]{max-width:100%;width:100%}
 #routes:empty,#notice:empty{display:none}
 main form,main section,.grid .tile{padding:clamp(10px,1.5vw,16px);margin-block:8px}
 .grid .tile{margin:0}
-main form .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:10px}
+main form .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:8px}
 main form p{margin-block:8px}
 main form h2{margin-block:8px;font-size:1.25rem}
-main [data-edit]{border:2px solid var(--accent);font-weight:bold}
+main [data-edit]{text-decoration:underline;text-underline-offset:3px;border:2px solid var(--accent);font-weight:bold}
 .history:has(>[hidden]){grid-template-columns:minmax(0,1fr)}
 .plot polyline{fill:none;stroke:currentColor;stroke-width:3}
 .plot polyline.series1{stroke-dasharray:10 5}
