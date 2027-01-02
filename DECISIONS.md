@@ -152,3 +152,13 @@ Dit is lokaal D24 van Vaste Lasten, niet D24 van PWA-Core. Het legt keuzes voor 
 - **Nog geen besluit:** online opslag, webadres van de nieuwe app, centrale toestemming voor andere opslag (PWA-Core D34 en D35) en de menselijke fiscalist voor het loondeel. Het eigen wachtwoord voor de archieven is een ontwerpvoorstel, zie [MIGRATIE](docs/VL1/MIGRATIE.md#archiefwachtwoord).
 - **Nog van kracht:** D1, D2, D11, D12, D14, D15 en D21 voor de huidige app.
 - **Niet mergen:** PR #58, #60 en #62. De beoordeling en het ontwikkelregister van PWA-Core wijzen erop dat die proeven gegevens leesbaar bewaren, terwijl `main` wordt gepubliceerd.
+
+### D25 – Ontwerp voor één kluis geaccepteerd als basis voor het vervolg (2 jan 2027)
+Dit is lokaal D25 van Vaste Lasten, niet D25 van PWA-Core.
+
+- **Besluit:** Geert accepteerde op 2 januari 2027 het ontwerp in [PR #63](https://github.com/Gertjun/vaste-lasten/pull/63) op commit `d2be5d71356403c81cdff327a481a91e066dcc20`, tree `27c4f9453337b8c49740a71fd83170d3823b835b`. De onafhankelijke hertoets van die commit gaf GO. Dit is het ontwerp uit D24, met de tien stappen voor de overstap.
+- **Gevolg:** het ontwerp ligt vast als basis voor het vervolg. Een inhoudelijke wijziging vraagt een nieuwe beoordeling.
+- **Niet afgerond:** voor het loondeel is het oordeel van een onafhankelijke menselijke fiscalist (FG-01) nog nodig. Pakket VL1 telt daarom nog niet als voltooid.
+- **Geen akkoord voor:** bouwen, gegevens overzetten, mergen of uitgeven. Elk daarvan vraagt apart akkoord.
+- **Nog te beslissen vóór het bouwen:** het webadres van de nieuwe app en de centrale toestemming voor andere opslag (PWA-Core D34 en D35).
+- **Niet getest:** er is niets gebouwd en niets op apparaten beproefd.

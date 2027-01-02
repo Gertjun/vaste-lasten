@@ -1,6 +1,6 @@
 # VL1 · Persoonlijke administratie, loon, planning en vermogen
 
-Uitgebreide ontwerpkandidaat VL1–VL13 op basis van VL1-R1a. Geert bevestigde de planningsbasis, het hybride rekeningmodel en de lokale ontwerpkeuzes. Op 2 januari 2027 kwamen daar vier besluiten over de overstap bij: [eerst één apparaat](#twee-fasen--eerst-één-apparaat), online blokkeren met vergelijking achteraf, een korte proef vooraf en geen gevolgen voor de partner. Geen formele acceptatie of mandaat voor VL2–13. Zie [programma, beoordeling en wijzigingsmatrix](BESLUIT.md), [rekeningcontract en rekenvoorbeelden](LOON.md), [migratie](MIGRATIE.md) en [fiscale grenzen](FISCAAL.md).
+Uitgebreide ontwerpkandidaat VL1–VL13 op basis van VL1-R1a. Geert bevestigde de planningsbasis, het hybride rekeningmodel en de lokale ontwerpkeuzes. Op 2 januari 2027 kwamen daar vier besluiten over de overstap bij: [eerst één apparaat](#twee-fasen--eerst-één-apparaat), online blokkeren met vergelijking achteraf, een korte proef vooraf en geen gevolgen voor de partner. **Status:** ontwerp geaccepteerd door Geert op 2 januari 2027, op commit `d2be5d7` ([D25](../../DECISIONS.md)). FG-01, het oordeel van een menselijke fiscalist over het loondeel, staat open. Daarom is pakket VL1 nog niet voltooid. Geen mandaat voor VL2–13. Zie [programma, beoordeling en wijzigingsmatrix](BESLUIT.md), [rekeningcontract en rekenvoorbeelden](LOON.md), [migratie](MIGRATIE.md) en [fiscale grenzen](FISCAAL.md).
 
 ## Controlebasis
 

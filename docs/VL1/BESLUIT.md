@@ -378,7 +378,7 @@ Geert bevestigde de vijf aanvullende productkeuzes A–E van het correctieplan b
 
 ## Verwerking herbeoordeling van 2 januari 2027
 
-Onafhankelijke herbeoordeling van `01a65e96ca8a5d4a03c17929d6cd24b7b1bcc74a`: richting GO, acceptatie en bouwen NO-GO. Geert nam daarna de besluiten in lokaal [D24](../../DECISIONS.md). Claude nam de taak over van [PR #56](https://github.com/Gertjun/vaste-lasten/pull/56#issuecomment-8303737662). De antwoorden hieronder zijn door de schrijver ingevuld en wachten op onafhankelijke toetsing. Oudere tabellen in dit bestand houden hun historische tekst. Waar zij een volledige schrijfstop of convergentie via de oude synchronisatie noemen, geldt deze tabel. Dat geldt ook voor oudere passages in README, LOON en MIGRATIE.
+Onafhankelijke herbeoordeling van `01a65e96ca8a5d4a03c17929d6cd24b7b1bcc74a`: richting GO, acceptatie en bouwen NO-GO. Geert nam daarna de besluiten in lokaal [D24](../../DECISIONS.md). Claude nam de taak over van [PR #56](https://github.com/Gertjun/vaste-lasten/pull/56#issuecomment-8303737662). De antwoorden hieronder zijn door de schrijver ingevuld en zijn op `d2be5d7` onafhankelijk getoetst met GO. Geert accepteerde het ontwerp daarna in lokaal [D25](../../DECISIONS.md). FG-01 blijft open. Oudere tabellen in dit bestand houden hun historische tekst. Waar zij een volledige schrijfstop of convergentie via de oude synchronisatie noemen, geldt deze tabel. Dat geldt ook voor oudere passages in README, LOON en MIGRATIE.
 
 | Bevinding | Antwoord | Plaats | Wat open blijft |
 |---|---|---|---|
@@ -397,7 +397,7 @@ Onafhankelijke herbeoordeling van `01a65e96ca8a5d4a03c17929d6cd24b7b1bcc74a`: ri
 
 ### Herstelpunten uit de toets van c549d79
 
-De onafhankelijke toets van PR #63 op `c549d7933c1b6067b6c756a73a2aa5e25b483147` gaf GO op de richting en NO-GO op acceptatie tot vier punten zijn hersteld. De antwoorden wachten op een korte hertoets.
+De onafhankelijke toets van PR #63 op `c549d7933c1b6067b6c756a73a2aa5e25b483147` gaf GO op de richting en NO-GO op acceptatie tot vier punten zijn hersteld. De hertoets op `d2be5d71356403c81cdff327a481a91e066dcc20` sloot alle vier en gaf GO op ontwerpacceptatie.
 
 | Punt | Antwoord | Plaats |
 |---|---|---|
