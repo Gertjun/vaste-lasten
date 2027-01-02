@@ -3,7 +3,7 @@
 > **Dit bestand (heden):** opbouw van de code, datamodel, rekenregels, conventies en stijl.
 > **Niet hier:** wat de app doet en de stand van nu → [`README.md`](README.md); wat er nog moet → [`ROADMAP.md`](ROADMAP.md); wat er per versie veranderde → [`CHANGELOG.md`](CHANGELOG.md); waarom → [`DECISIONS.md`](DECISIONS.md); werkafspraken → [`CLAUDE.md`](CLAUDE.md).
 
-Bijgewerkt: 28 december 2026 · kandidaat 3.10.3 met PWA-Core v1.6.1, Core-domeinschema 4 (nog niet gepubliceerd). Pas dit bestand alleen aan als de opbouw, het datamodel, de conventies of de stijl veranderen.
+Bijgewerkt: 28 december 2026 · 3.10.3 met PWA-Core v1.6.1, Core-domeinschema 4 (gepubliceerd). Pas dit bestand alleen aan als de opbouw, het datamodel, de conventies of de stijl veranderen.
 
 ## 1. Wat is het
 

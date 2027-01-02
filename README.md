@@ -18,7 +18,7 @@ Werkafspraken voor Claude: [`CLAUDE.md`](CLAUDE.md). Testen: [`tests/README.md`]
 
 ## Stand
 
-Bijgewerkt: 28 december 2026 · gepubliceerd 3.10.2/Core v1.6.0; kandidaat 3.10.3/Core v1.6.1, niet gemerged of gepubliceerd.
+Bijgewerkt: 2 januari 2027 · main 3.10.3/Core v1.6.1, gepubliceerd op 28 december 2026. [VL1](docs/VL1/README.md) is alleen een ontwerp. Geert accepteerde het op 2 januari 2027 als basis voor het vervolg ([D25](DECISIONS.md)). Het oordeel van een fiscalist over het loondeel staat nog open en er is geen akkoord om te bouwen. Geen nieuwe apparaatproeven of runtimewijzigingen.
 
 - **Wat verandert in 3.10.3:** herstel van gegevensverlies bij een wachtwoordwijziging tijdens een lopende of mislukte opslag, en een update haalt alle bestanden vers op. Geen wijziging van kluisformaat, schema 2–4 of `DATA_NEEDS`.
 - **Getest (lokaal, synthetisch):** 174/174 Node, 1134 UI OK, 0 mislukt, echte browserupdate van 3.10.2 naar 3.10.3 met twee lokale kluizen en offline herstart. De vier nieuwe tests in `tests/password-change.test.mjs` mislukken op Core v1.6.0 en slagen op v1.6.1.
