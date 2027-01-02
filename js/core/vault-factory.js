@@ -510,11 +510,13 @@ async function adoptRemote(env, nextData, sha, { keepLocal }) {
   const candidate = meta.keyDirty
     ? { ...env, kdf: envelope.kdf, wrappedKey: envelope.wrappedKey } // lokale wachtwoordwijziging wint
     : { ...env };
-  updateSyncMeta({ sha, dirty: keepLocal });
   setEnvelope(candidate);
   data = nextData;
-  revision++;
+  const installed = ++revision;
   await persist({ reencrypt: keepLocal });
+  // Only now does this device hold the remote version. An earlier sha would
+  // make an interrupted download look like a local change to newer data.
+  if (getSyncMeta().sha === meta.sha) updateSyncMeta({ sha, dirty: keepLocal || revision !== installed });
 }
 
 function markSynced(sha, uploadedRevision) {

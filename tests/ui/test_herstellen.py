@@ -36,9 +36,13 @@ with sync_playwright() as p:
     br=p.chromium.launch()
     for w in [393,1440]:
         FILES.clear(); HIST.clear()
-        ctx=br.new_context(viewport={'width':w,'height':900},is_mobile=w<500,has_touch=w<500,service_workers='block')
+        clock[0]=datetime.datetime(2026,10,28,9,0)
+        year=2027 if w==393 else 2026
+        ctx=br.new_context(timezone_id='UTC',viewport={'width':w,'height':900},is_mobile=w<500,has_touch=w<500,service_workers='block')
         ctx.route('https://api.github.com/**',handler); ctx.route('https://fonts.googleapis.com/**',lambda r:r.fulfill(status=200,body=''))
-        pg=ctx.new_page(); errs=[]; pg.on('pageerror',lambda e:errs.append(str(e))); pg.goto('http://localhost:8784/')
+        pg=ctx.new_page()
+        pg.clock.install(time=f'{year}-12-01T12:00:00Z')
+        errs=[]; pg.on('pageerror',lambda e:errs.append(str(e))); pg.goto('http://localhost:8784/')
         pg.click('#t-instellingen'); pg.fill('#s-owner','geert'); pg.fill('#s-token','tok'); pg.click('#s-next1'); pg.wait_for_selector('#n-me',timeout=10000)
         pg.fill('#n-me','Geert'); pg.fill('#n-partner','Anne')
         for i,v in [('#n-s1','fiets regen koffie lantaarn'),('#n-s2','fiets regen koffie lantaarn'),('#n-e1',EIGEN),('#n-e2',EIGEN)]: pg.fill(i,v)
@@ -53,7 +57,14 @@ with sync_playwright() as p:
         pg.click('#t-instellingen'); pg.click('#h-open'); pg.wait_for_selector('.hist-list',timeout=10000)
         pg.click('label[for="h-st-eigen"]'); pg.wait_for_timeout(1200)
         lis=pg.locator('.hist-list li'); ok(lis.count()==3 and 'Huidige versie' in lis.nth(0).inner_text(),f'{w}: drie versies van je eigen lasten, de bovenste is de huidige ({lis.count()})')
-        ok(' oktober om ' in lis.nth(1).inner_text() and 'dag ' in lis.nth(1).inner_text(),f'{w}: dag, datum en tijd bij elke versie')
+        def expected_date(iso):
+            d=datetime.datetime.fromisoformat(iso.replace('Z','+00:00'))
+            day=('maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag','zondag')[d.weekday()]
+            suffix=f' {d.year}' if d.year!=year else ''
+            return f'{day} {d.day} oktober{suffix} om {d:%H:%M}'
+        expected=[expected_date(row[2]) for row in reversed(HIST['eigen-p1.json'])]
+        actual=pg.locator('.hist-list li > span:first-child').all_text_contents()
+        ok(actual==expected and len(actual)==3,f'{w}: dag, datum en tijd bij elke versie ({year})')
         pg.locator('#syncPanel').screenshot(path=HERE+f'screens/herstellen-{w}.png')
         bb=lis.nth(1).locator('[data-restore]').bounding_box(); ok(bb['height']>=40,f'{w}: knop Herstel groot genoeg')
         n0=len(HIST['eigen-p1.json'])

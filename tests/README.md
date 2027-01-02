@@ -67,6 +67,9 @@ Stand op 20 november 2026 (3.8.5): 27 tests geslaagd, 1051 keer OK, 3 bekende pr
 ### Wachtwoord wijzigen tijdens opslaan (3.10.3)
 `tests/password-change.test.mjs` gebruikt echte Core-kluizen in de app-runtime en controleert voor de gezamenlijke en de persoonlijke kluis dat een lopende of mislukte opslag een wachtwoordwijziging overleeft. GitHub, synchronisatie en de tabbladvergrendeling zijn nagebootst.
 
+### Volle opslag (3.10.4)
+`tests/full-storage-sync.test.mjs` en `tests/ui/test_volle_opslag.py` controleren dat een apparaat met volle opslag na heropenen geen nieuwere lasten op GitHub overschrijft. De eerste gebruikt echte Core-kluizen en synchronisatie in Node, voor de gezamenlijke en de persoonlijke kluis. De tweede doorloopt de app met twee apparaten in Chromium en vult de browseropslag echt. GitHub is nagebootst.
+
 ### Verse bestanden bij een update (3.10.3)
 `tests/ui/test_verse_precache.py` bootst in Chromium de bewaartijd van GitHub Pages na en controleert dat een update geen oud kluisbestand uit de browsercache overneemt.
 

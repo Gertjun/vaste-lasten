@@ -139,3 +139,12 @@ Besluiten die een volgende sessie moet kennen. Oude besluiten pas je niet aan; e
 - **Update haalt bestanden vers op:** `sw.js` slaat bij de installatie de browsercache over (`cache: 'reload'`), zoals de andere apps. GitHub Pages laat bestanden 10 minuten bewaren; daardoor kon een apparaat 3.10.3 tonen met nog het oude kluisbestand. Gevonden in de onafhankelijke beoordeling van PR #53.
 - **Versie met de hand verhoogd:** `tools/release.py` is geblokkeerd (AGENTS, WP5A-R02) en is niet gebruikt. `js/app.js`, `sw.js`, `version.json` en `CHANGELOG.md` zijn rechtstreeks aangepast en onderling gecontroleerd. Dit geldt alleen voor 3.10.3 en heft de blokkade niet op.
 - **Upgradeproef:** `tests/ui/upgrade_pilot.py` leest de versies nu uit de baseline en de kandidaat, zodat de proef bij elke volgende versie bruikbaar is. De controles zelf zijn gelijk gebleven.
+
+### D26 – Spoedreparatie volle opslag via Core v1.6.2 (2 jan 2027)
+- D24 en D25 zijn gebruikt in het ontwerp voor één kluis (PR #63); daarom is dit D26.
+- **Besluit:** Vaste Lasten 3.10.4 neemt PWA-Core v1.6.2 over. Van de Core-bestanden wijzigt alleen `js/core/vault-factory.js`. Geert koos op 2 januari 2027 voor het voorbereiden; merge en publicatie vragen apart akkoord.
+- **Waarom:** mislukte het bewaren van opgehaalde gegevens door volle opslag, dan gold de oude lokale stand na heropenen als nieuwe wijziging en verving die de nieuwere gegevens op GitHub.
+- **`DATA_NEEDS` blijft 3.1.0:** kluisformaat en schema veranderen niet.
+- **Al getroffen apparaten:** die zijn niet te onderscheiden van een apparaat met een gewone lokale wijziging. De app kan ze dus niet zelf herstellen; daarom staat de waarschuwing in de changelog en in de app.
+- **Versie met de hand verhoogd,** zoals bij D23, omdat `tools/release.py` geblokkeerd is (AGENTS, WP5A-R02). Dit geldt alleen voor 3.10.4 en heft de blokkade niet op.
+- **`test_herstellen.py`** komt uit commit `449a2e2` (PR #62, die zelf niet gemerged wordt). De test verwachtte een datum zonder jaartal en mislukte daardoor sinds 1 januari 2027, ook op `main`.

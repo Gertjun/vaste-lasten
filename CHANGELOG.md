@@ -3,7 +3,18 @@
 > **Dit bestand (verleden):** per versie wat er voor de gebruiker veranderde, nieuwste bovenaan, met achter de versie de roadmappunten die erin zijn gebouwd.
 > **Niet hier:** waarom → [`DECISIONS.md`](DECISIONS.md); wat er nog moet → [`ROADMAP.md`](ROADMAP.md).
 
-## 3.10.3 — kandidaat (niet gepubliceerd)
+## 3.10.4 — kandidaat (niet gepubliceerd)
+
+- Hersteld: een apparaat met volle opslag kon na heropenen nieuwere gegevens op GitHub overschrijven met zijn oude stand. Dat gebeurt niet meer, in de gezamenlijke en in de persoonlijke kluis. Blijft de opslag vol, dan lukt online ontgrendelen niet en verandert er niets op GitHub; offline openen blijft werken.
+- **Let op:** meldde een apparaat eerder een volle opslag of "Ontgrendelen mislukte en de sessie kon niet veilig worden vrijgegeven." en is de app daarna gesloten, dan herstelt deze update dat apparaat niet. Doe daar dan dit:
+  1. Zet internet uit vóór je ontgrendelt. Online ontgrendelen zet de oude stand meteen op GitHub.
+  2. Open de app, ontgrendel en maak een back-up als er op dit apparaat wijzigingen staan die nergens anders staan.
+  3. Sluit de app en open hem opnieuw, nog steeds zonder internet en zonder te ontgrendelen. Kies *Kies kluis* en daarna *Lokale kluizen van deze administratie vervangen*. Dit wist alleen de kluizen op dit apparaat.
+  4. Zet internet aan, kies dezelfde administratie en ontgrendel. De app haalt de gegevens van GitHub op.
+  5. Zet de back-up alleen terug als je hem nodig hebt. Terugzetten voegt samen, maar staat een last op beide plekken, dan wint de versie uit de back-up.
+- PWA-Core v1.6.2 (was v1.6.1), de spoeduitgave met alleen deze reparatie. Kluisformaat, gegevensschema en `DATA_NEEDS` blijven gelijk. Een apparaat met 3.10.3 kan blijven synchroniseren, maar houdt de fout tot het is bijgewerkt.
+
+## 3.10.3 — 28 december 2026
 
 - Hersteld: je wachtwoord wijzigen terwijl er nog een wijziging werd opgeslagen, kon die wijziging verloren laten gaan. De app bewaart nu altijd de nieuwste gegevens, in de gezamenlijke en in de persoonlijke kluis.
 - Hersteld: bij het bijwerken haalt de app alle bestanden vers op. Voorheen kon een apparaat het nieuwe versienummer tonen en toch een oud bestand bewaren, als het dat minder dan 10 minuten eerder had opgehaald.
