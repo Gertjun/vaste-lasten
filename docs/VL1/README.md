@@ -1,6 +1,6 @@
 # VL1 · Persoonlijke administratie, loon, planning en vermogen
 
-Uitgebreide ontwerpkandidaat VL1–VL13 op basis van VL1-R1a. Geert bevestigde de planningsbasis, het hybride rekeningmodel en de lokale ontwerpkeuzes. Geen formele acceptatie of mandaat voor VL2–13. Zie [programma, beoordeling en wijzigingsmatrix](BESLUIT.md), [rekeningcontract en rekenvoorbeelden](LOON.md), [migratie](MIGRATIE.md) en [fiscale grenzen](FISCAAL.md).
+Uitgebreide ontwerpkandidaat VL1–VL13 op basis van VL1-R1a. Geert bevestigde de planningsbasis, het hybride rekeningmodel en de lokale ontwerpkeuzes. Op 2 januari 2027 kwamen daar vier besluiten over de overstap bij: [eerst één apparaat](#twee-fasen--eerst-één-apparaat), online blokkeren met vergelijking achteraf, een korte proef vooraf en geen gevolgen voor de partner. Geen formele acceptatie of mandaat voor VL2–13. Zie [programma, beoordeling en wijzigingsmatrix](BESLUIT.md), [rekeningcontract en rekenvoorbeelden](LOON.md), [migratie](MIGRATIE.md) en [fiscale grenzen](FISCAAL.md).
 
 ## Controlebasis
 
@@ -27,20 +27,67 @@ Eén actieve administratie per installatie. Bij meerdere administraties eerst ex
 
     Eigen apparaat → nieuwe Core-sessie → domeinvalidatie → versleutelde lokale kluis
                                              ↓                       ↕
-                                   weergave en berekening     één privébestand
+                                   weergave en berekening     versleutelde back-up (fase 1)
+                                                              één privébestand (fase 2)
     Bronpaar → alleen-lezen momentopnamen → gecontroleerde import → nieuwe kluis
 
 Voorstel na afzonderlijke afwijking van het huidige hostingbesluit D18. Kies voor gevoelige nieuwe gegevens een afzonderlijke vertrouwde HTTPS-origin en PWA-identiteit, met eigen scope, manifest-id, opslagprefix, serviceworker en passkey-context. Een pad op dezelfde origin beschermt niet tegen oude scripts. Dit vraagt een nieuwe installatie en overdracht via versleutelde bestanden. Hosting vereist apart besluit. Geen oude origin toegang via berichten, URL-parameters of gedeelde scripts. Geen gevoelige gegevens in logs, cache, titel, meldingen, telemetrie of standaard XLSX/CSV. Verberg scherm bij vergrendeling en maak afgeleide gegevens in geheugen vrij.
 
-Nieuwe willekeurige vaultId en sleutel via officiële Core, nieuw uniek wachtwoord, apparaat-id per installatie, generatie per herstart van de administratie na herstel. Bind app, vaultId, generatie, domein en ondersteund schema aan gevalideerde inhoud. Eén nieuw privédoel met eigen minimale rechten en één bestand per actieve kluis, bijvoorbeeld `personal/<vaultId>/vault.json`. Weiger bestaande onbekende inhoud, oude accounts met gedeelde toegang en oude tokens. Geen dubbele synchronisatie. Nieuwe koppeling uitsluitend vanaf ontgrendeld eigen apparaat met verse Core v3-code, zichtbare bestemmingscontrole, lokale controle op eerder gebruik per ontvangend apparaat, verloop en bevestiging op leeg doel. Code geeft volledige toegang. Weiger afwijkende identiteit, lokaal herkende herhaling en bezette bestemming. Handmatig koppelen met nieuw wachtwoord blijft mogelijk. Passkey na succesvolle opening per apparaat inschrijven, wachtwoord en herstelkopie blijven nodig.
+Nieuwe willekeurige vaultId en sleutel via officiële Core, nieuw uniek wachtwoord, apparaat-id per installatie, generatie per herstart van de administratie na herstel. Bind app, vaultId, generatie, domein en ondersteund schema aan gevalideerde inhoud. In fase 2 één nieuw privédoel met eigen minimale rechten en één bestand per actieve kluis, bijvoorbeeld `personal/<vaultId>/vault.json`. Weiger bestaande onbekende inhoud, oude accounts met gedeelde toegang en oude tokens. Geen dubbele synchronisatie. Nieuwe koppeling uitsluitend vanaf ontgrendeld eigen apparaat met verse Core v3-code, zichtbare bestemmingscontrole, lokale controle op eerder gebruik per ontvangend apparaat, verloop en bevestiging op leeg doel. Code geeft volledige toegang. Weiger afwijkende identiteit, lokaal herkende herhaling en bezette bestemming. Handmatig koppelen met nieuw wachtwoord blijft mogelijk. Passkey na succesvolle opening per apparaat inschrijven, wachtwoord en herstelkopie blijven nodig.
 
 Oude apparaten kunnen oude gedeelde gegevens blijven lezen of wijzigen, ook na ontkoppeling. Een verlopen code of nieuw wachtwoord wist geen kopieën. Controleer toegangsrechten van de nieuwe opslag vóór upload. Bij twijfel uitsluitend lokaal blijven. Bij verlies toegang tot nieuw doel intrekken, synchronisatie pauzeren en na herstelcontrole naar verse sleutels en bestemming overgaan. Geen loon naar oude kluizen, ook niet bij terugval.
+
+### Twee fasen · eerst één apparaat
+
+Besluit van Geert op 2 januari 2027, zie lokaal [D24](../../DECISIONS.md). Dit gaat vóór teksten verderop die al van synchronisatie uitgaan.
+
+| | Fase 1 · VL2a | Fase 2 · VL2b |
+|---|---|---|
+| Wat | Eén kluis op één apparaat, met een versleutelde back-up als bestand | Synchronisatie tussen eigen apparaten |
+| Online opslag | Geen. Geen token, koppeling of verzoek met gegevens. Alleen de eigen appbestanden en goedgekeurde openbare updates | Nog te kiezen en apart te ontwerpen |
+| Start | Na de centrale besluiten over opslag, schil en webadres en apart akkoord | Na een eigen ontwerp, beoordeling en akkoord |
+| Gevolg | Andere apparaten hebben geen actuele gegevens. De oude app laat daar alleen de oude stand zien | Andere apparaten sluiten aan op de nieuwe kluis |
+
+**Uitgesteld naar fase 2.** ‘Persoonlijke bestemming’, koppeling en intrekking, ‘Gemeenschappelijke basis en externe zekerheid’, T01 voor uitwisseling tussen apparaten en alle teksten over repository, branch, SHA, GET en PUT. Die teksten zijn eerder voor GitHub uitgewerkt en zijn geen keuze voor GitHub. Geert gaf op 1 januari 2027 de voorkeur aan iCloud en daarna Google Drive ([issue #55](https://github.com/Gertjun/vaste-lasten/issues/55#issuecomment-8290836016)). iCloud vraagt volgens het vervolgonderzoek een aparte CloudKit-app. Er is nog geen aanbieder gekozen. Fase 2 moet ook oplossen wie buiten de kluis bijhoudt welke apparaten nog mogen meedoen, en mag geen beheerrechten van de app eisen om dat te controleren.
+
+**Al nodig in fase 1.** Kluis-id, generatie, operatie-id’s, revisies met ouders en verwijdermarkeringen zonder automatische opschoning. Zo kan synchronisatie later worden toegevoegd zonder de gegevens opnieuw om te zetten. Ook twee tabbladen op hetzelfde apparaat moeten in fase 1 veilig werken.
+
+**Back-up in fase 1.** Zonder synchronisatie is de back-up de enige kopie buiten het apparaat.
+
+- De back-up is één versleuteld bestand met de volledige kluis, inclusief historie, afsluitingen, verwijdermarkeringen en onbekende velden. Hij opent met het kluiswachtwoord van het moment waarop hij is gemaakt.
+- De app telt een back-up pas als gecontroleerd nadat het bewaarde bestand opnieuw is gekozen en geopend. Het delen of opslaan van een bestand alleen is geen bewijs.
+- Toon op het overzicht ‘Alleen op dit apparaat’, de datum van de laatste gecontroleerde back-up en het aantal wijzigingen daarna. Voorstel: herinneren na 7 dagen met wijzigingen, een blijvende melding na 14 dagen. Invoer wordt niet geblokkeerd.
+- Vraag altijd een gecontroleerde back-up direct na activatie, vóór een app-update met een nieuw gegevensformaat, vóór een wachtwoordwijziging en vóór herstel. Maak na een wachtwoordwijziging meteen een nieuwe.
+- Bewaar hem buiten het apparaat. De oude gegevensopslag op GitHub is daarvoor niet toegestaan.
+
+**Ander apparaat of verlies.** Zet de laatste back-up terug op een leeg apparaat. De app toont de datum, waarschuwt dat latere wijzigingen ontbreken en laat bevestigen dat het vorige apparaat niet meer wordt gebruikt. Het herstel krijgt een nieuwe generatie. Zonder online controle kan de app niet verhinderen dat het oude apparaat toch verder wordt gebruikt. Komen er zo twee versies, dan voegt de app ze nooit vanzelf samen en toont zij de verschillen.
+
+**Eén wachtwoord voor alles.** Loon, vermogen en lasten hangen aan één wachtwoord. Is dat kwijt en werkt ook de passkey niet, dan zijn de kluis en alle back-ups onleesbaar. Niemand kan dat herstellen. De app zegt dat bij het aanmaken, vraagt te bevestigen dat het wachtwoord buiten de app is bewaard en laat het daarna nog één keer invoeren vanaf een vergrendeld scherm. Een passkey is gemak en vervangt het wachtwoord niet. Het [archiefwachtwoord](MIGRATIE.md#archiefwachtwoord) is een ander wachtwoord.
+
+| ID | Proef in fase 1 | Verwacht |
+|---|---|---|
+| LOK-01 | Alle schermen, opslaan, herstel en update met netwerkopname | Geen enkel verzoek met gegevens, token of kluis-id |
+| LOK-02 | Synchronisatie of koppeling openen via menu, oude code, link of back-up | Niet beschikbaar, geen configuratie opgeslagen |
+| LOK-03 | Back-up op leeg apparaat herstellen | Volledig gelijk, nieuwe generatie, waarschuwing over het oude apparaat |
+| LOK-04 | Back-up van vóór een wachtwoordwijziging openen | Alleen het oude wachtwoord werkt, de app legt dat uit |
+| LOK-05 | Bestand delen maar niet terugkiezen | Niet gemeld als gecontroleerde back-up |
+| LOK-06 | Twee uiteengelopen kopieën van dezelfde kluis | Geen automatische samenvoeging, verschillen zichtbaar |
+| LOK-07 | Twee tabbladen wijzigen tegelijk | Niets stil overschreven |
+| LOK-08 | Kluis aanmaken zonder bevestigd wachtwoord | Geen invoer van echte gegevens mogelijk |
+
+Welke bestaande proeven bij welke fase horen staat in [BESLUIT](BESLUIT.md#verdeling-van-vl2-in-twee-fasen).
+
+### Partner
+
+De partner gebruikte de oude app nog niet. Er gaat dus geen toegang of invoer verloren en er is geen tweede persoon die aan de overstap moet meewerken. Gevolg van het ontwerp: alleen Geert houdt gezamenlijke lasten en verrekeningen bij. De partner heeft geen toegang tot de nieuwe kluis en ziet geen actuele stand, tenzij Geert die zelf laat zien. Partnernetto en bijdrage voert Geert in. Later toch eigen toegang voor de partner is een nieuw ontwerp, want wie deze kluis opent ziet ook loon en vermogen. De regel in [AGENTS](../../AGENTS.md) dat de app wordt gedeeld blijft gelden voor de huidige app en wordt pas bij de uitvoering aangepast. Vóór de overstap volgt de controle uit [MIGRATIE](MIGRATIE.md#overstap-op-één-leidend-apparaat), stap 1.
 
 ### Opslagkeuze en blokkades
 
 [Pin v1.6.1](https://github.com/Gertjun/PWA-Core/tree/2ad6c6db9eb578568f93f2795d79b3550a94b18a) met manifest SHA-256 efc99990a697783019d5c60b3f95ccdb4c6195bd44aa7a7b0b4c663336aa5d22 blijft basis voor bronlezing en regressie volgens CONTRACTS, DECISIONS, PLATFORM-ACCEPTANCE en RELEASING. De huidige localStorage-route beperkt grotere historie en atomair omschakelen. D23 betrof de wachtwoordreparatie.
 
 D34 punt 4 en D35 blokkeren ingebruikname en wijziging van de VL-schil, login, synchronisatie en opslag. Onderzoeksvoorkeur voor afzonderlijk te kwalificeren [v1.13.0](https://github.com/Gertjun/PWA-Core/tree/f43e8dd2a3f9df7f39903bddf8de02995612f4ff) met officiële IndexedDB-shell. v1.12.0 introduceert de opt-in, v1.12.2 corrigeert planning, v1.12.3 is vergelijkingsbasis voor v1.13.0 met minder herhaalde validatie. Validator moet zuiver en deterministisch zijn, zonder klok, netwerk of UI. Syncplan één keer gebruiken. Geen automatische terugval naar localStorage. Meet opslagpiek met twee kopieën, herstel en groei. Zonder ruimte of aantoonbaar correcte transacties geen overstap.
+
+[PWA-Core PR #124](https://github.com/Gertjun/PWA-Core/pull/124) is op 2 januari 2027 gemerged als `8ae2f7e` (kandidaat 1.14.0, PWA-Core D50). Die herstelt #39, #40, #41, #43 en #47, en #42 deels. Er is nog geen uitgave met deze herstelpunten. Voor fase 1 zijn #39 en #40 vereist, voor fase 2 ook de andere. De keuze van de officiële uitgave volgt later.
 
 [Regievraag #55](https://github.com/Gertjun/vaste-lasten/issues/55) vóór VL2. D48 heeft geen fysiek bewijs voor deze app. Herhaal Core ROADMAP #39–42 rond mislukte wachtwoordwijziging, reset tijdens opslaan, afmelden vóór eerste sync en afwijkende externe wachtwoordgegevens. Eis ongewijzigde oude toegang bij mislukking, geen herleving, geen verloren laatste apparaat en geen stil vervangen van toegang. Bij afwijking officiële oplossing afwachten. Geen lokale Core-fork of afgeleide toestemming voor pinwijziging.
 
@@ -94,6 +141,8 @@ De twee kolommen beschrijven wat op de exacte ref aanwezig is. **C** betekent ge
 
 ### Persoonlijke bestemming als harde voorwaarde
 
+*Fase 2. Uitgewerkt voor GitHub, nog geen keuze van de aanbieder.*
+
 Een privérepository kan medegebruikers hebben. Bind na gecontroleerde inrichting de geverifieerde persoonlijke account-id, unieke repository-id, canonieke eigenaar, vaste branch en exact genormaliseerd pad aan app-id, vaultId en generatie. Controleer onafhankelijk beheerrechten, privéstatus en uitsluitend goedgekeurde toegang, inclusief medewerkers, teams, gekoppelde apps en gedeelde machtigingen. Alleen de eigenaar mag lezen en schrijven. Gebruik minimaal noodzakelijke, nieuw verleende rechten. Een onbekende rechtenlijst, organisatie met niet te beoordelen toegang of ontoereikende inzage geeft geen positief bewijs.
 
 Eén verplichte controle in de verbindingslaag vóór iedere gegevensaanvraag en opnieuw vóór elke write. Alleen strikt noodzakelijke bestemmingsmetadata mag vooraf worden opgevraagd. Pas toe op instellen, wijzigen, handmatig ophalen, eerste upload, v2/v3-import en uitgifte, wachtwoordwijziging, achtergrondwerk, retries, hervatting, herstel uit bestand of historie, reset en herverbinding. Controleer ook reeds bewaarde instellingen. Code of back-up mag geen bestemming autoriseren. Weiger publieke keuze ook met aanvinkvak, omleiding, andere id, afwijkende branch, padalias, oude gedeelde bestemming en onvolledig bewijs. Geen door de gebruiker te omzeilen waarschuwing.
@@ -106,12 +155,16 @@ Controle van uitsluitend het instellingenformulier laat andere routes open. In i
 
 ### Generatie, verlies en intrekking
 
+*Fase 2. Voor verlies en herstel op één apparaat geldt [fase 1](#twee-fasen--eerst-één-apparaat).*
+
 1. Bind de eerste vrijgave aan één actieve generatie en een register van toegelaten apparaten. Gebruik de v3-code gedurende de drie minuten als volledige toegang. S11 moet het lokale karakter van replaycontrole aantonen. Eén ontvanger per uitgifte is een gebruiksregel. Bij een eis van wereldwijde eenmaligheid koppeling blokkeren tot er een ondersteund contract is.
 2. Bij vervanging eerst wijzigingen inclusief verwijderhistorie veiligstellen en teruglezen. Schrijf het vervangende apparaat opnieuw in. Sluit de oude toegang af. Bij verlies of vermoedelijke kopie alle externe routes pauzeren, machtigingen intrekken en een gecontroleerde kopie herstellen met nieuwe sleutels, generatie, bestemming en apparaatinschrijvingen.
 3. Een herstelpreview blijft geïsoleerd. Promoveer alleen na controle van herkomst, verschillen en herstelkopie. Verifieer de actuele generatie onafhankelijk van het te openen bestand. Weiger oude configuraties, codes, wachtrijen, teruggezette snapshots en offline terugkerende apparaten op de nieuwe route. Zonder actuele bevestiging geen heraansluiting. Een oude offline kopie blijft mogelijk leesbaar. Intrekking wist haar niet.
 4. Ontbreekt een ondersteunde betrouwbare generatiecontrole bij introductie van een nieuw apparaat, dan blijven koppeling en herstel naar de actieve route geblokkeerd. S12 test ook terugzetten van het lokale register. S13 vereist duurzaam behoud van onbevestigde verwijderingen vóór afmelding.
 
 ### Gemeenschappelijke basis en externe zekerheid
+
+*Fase 2. De lokale revisies en ouders zijn al in fase 1 nodig.*
 
 Bewaar versleuteld de laatst inhoudelijk geverifieerde gedeelde toestand met domeinrevisie, ouder-id’s, inhoudshash, vaultId, generatie, schema en externe bestands-SHA. Elke lokale wijziging verwijst naar haar basis. Onderhoud een versiegeschiedenis met voldoende inhoud of herleidbare verschillen om de laatste unieke gemeenschappelijke voorouder van beide takken te reconstrueren. Controleer herkomst en integriteit. De laatste download of SHA alleen volstaat niet. Bij ontbrekende, meervoudige of onverenigbare basis geen automatische merge of upload. Toon beide takken en herstel de basis uit gecontroleerde historie of vraag een expliciete keuze met archief van beide versies.
 
@@ -190,7 +243,7 @@ Valideer per revisie de volledige samenhang van de gegevens vóór normale lezin
 
 Publiceer een samengestelde groep uitsluitend als geheel bij ongewijzigde basisrevisie. Bij een gewijzigde basis opnieuw valideren. Bij strijd beide takken en basis versleuteld isoleren, laatste geldige stand herkenbaar houden, definitieve betrokken totalen en gewone verzending van de ongeldige groep blokkeren. Toon de afzonderlijke varianten en gevolgen. Herhaal alle controles na expliciete keuze, herstart en herstel. Geen laatste-schrijver-wint. X06 en X07 gelden ook na onderbreking en tussen twee tabbladen.
 
-Geert en Regie moeten vóór VL2 de hosting, de providerwaarborg tegen rechtenwijziging tijdens een aanvraag en de onafhankelijk vertrouwde beheerder van actuele generatie en intrekking aanwijzen. Leg vast wie intrekt, wie actualiteit bevestigt en hoe verlies van die bron wordt afgehandeld. Zonder bewijs geen externe payload, nieuwe installatie via koppeling of heractivatie. Bestaande lokale toegang blijft offline mogelijk. Een lokale preview verleent geen nieuwe rechten.
+Geert en Regie moeten vóór VL2a de hosting aanwijzen, en vóór VL2b de providerwaarborg tegen rechtenwijziging tijdens een aanvraag en de onafhankelijk vertrouwde beheerder van actuele generatie en intrekking. Leg vast wie intrekt, wie actualiteit bevestigt en hoe verlies van die bron wordt afgehandeld. Zonder bewijs geen externe payload, nieuwe installatie via koppeling of heractivatie. Bestaande lokale toegang blijft offline mogelijk. Een lokale preview verleent geen nieuwe rechten.
 
 Toets per release een complete inventaris met versie en integriteit van HTML, CSS, scripts, worker, manifest, iconen, lettertypen, grafieken, exportbibliotheek en lokale regels, indexen en engines. Test geforceerde offline herstart, verlopen sessie, verwijderde cache, onvolledige installatie, quota en controllerwissel vóór, tijdens en na opslag. Houd de vorige complete set beschikbaar tot heropeningsbewijs. Bij onverenigbare of ontbrekende essentiële componenten geen lege administratie of stille netwerkafhankelijkheid. Toon herstelroute, bewaar versleutelde gegevens en blokkeer vrijgave bij falende offlineproef.
 
@@ -217,6 +270,8 @@ Toets per release een complete inventaris met versie en integriteit van HTML, CS
 Herhaal per rij leeg, gevuld, gesloten, conflict en offline waar toepasselijk. Leg uitzonderingen vast. Geen bewerking achter een blokkade. Controleer ook terugknop, selectie, schermlezer, toetsenbord, foutfocus en gelijke toegankelijke tabellen volgens het schermcontract.
 
 ## T01 · bewijs bij conflicten
+
+*Fase 1 geldt voor tabbladen op één apparaat. Uitwisseling tussen apparaten hoort bij fase 2.*
 
 Houd drie versies gescheiden. Bewaar de laatste geldige financiële stand met revisie. Sla de ongeldige kandidaat duurzaam in lokale versleutelde quarantaine op. Maak voor beoordeling een apart beveiligd object met conflict-ID, gemeenschappelijke basis, beide takken, ouderrevisies, bronbewijzen en later de keuze met revisie. Alleen een aantoonbaar ondersteund Core-contract mag dit object na actuele bestemmings-, generatie- en bevoegdheidscontrole via de privéroute uitwisselen. Geen gewone PUT van een ongeldige groep. Ontbreekt het contract of de bevestiging, toon blijvend ‘conflict lokaal bewaard, synchronisatie geblokkeerd’ en bied geïsoleerd herstel uit de beveiligde kopie en opnieuw controleren aan. Houd de laatste geldige stand herkenbaar. Geen succesmelding of opruiming vóór onafhankelijke herlezing en overeenstemming op beide apparaten.
 

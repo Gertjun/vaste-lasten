@@ -139,3 +139,16 @@ Besluiten die een volgende sessie moet kennen. Oude besluiten pas je niet aan; e
 - **Update haalt bestanden vers op:** `sw.js` slaat bij de installatie de browsercache over (`cache: 'reload'`), zoals de andere apps. GitHub Pages laat bestanden 10 minuten bewaren; daardoor kon een apparaat 3.10.3 tonen met nog het oude kluisbestand. Gevonden in de onafhankelijke beoordeling van PR #53.
 - **Versie met de hand verhoogd:** `tools/release.py` is geblokkeerd (AGENTS, WP5A-R02) en is niet gebruikt. `js/app.js`, `sw.js`, `version.json` en `CHANGELOG.md` zijn rechtstreeks aangepast en onderling gecontroleerd. Dit geldt alleen voor 3.10.3 en heft de blokkade niet op.
 - **Upgradeproef:** `tests/ui/upgrade_pilot.py` leest de versies nu uit de baseline en de kandidaat, zodat de proef bij elke volgende versie bruikbaar is. De controles zelf zijn gelijk gebleven.
+
+### D24 – Overstap naar één kluis: eerst één apparaat, online blokkeren en een korte proef (2 jan 2027)
+Dit is lokaal D24 van Vaste Lasten, niet D24 van PWA-Core. Het legt keuzes voor het ontwerp vast. Bouwen, echte gegevens overzetten, mergen en uitbrengen vragen elk apart akkoord van Geert.
+
+- **Partner:** de partner gebruikte de app nog niet. Er gaat door de overstap niets verloren en er is geen tweede gebruiker die moet meewerken.
+- **Oude apparaten:** de oude app wordt online geblokkeerd, van elk apparaat komt een kopie en achteraf volgt een vergelijking. Er hoeft niet te worden bewezen dat de oude app nergens meer start. **Waarom:** dat is op een gewone iPhone niet te bewijzen. Het gevolg is dat een oud apparaat lokaal nog kan wijzigen. Dat komt pas bij de vergelijking aan het licht.
+- **Synchronisatie:** eerst één kluis op één apparaat, synchronisatie later als eigen onderdeel. **Gevolg:** tot die tijd is de versleutelde back-up de enige kopie buiten dat apparaat.
+- **Proef:** vóór het overzetten van echte gegevens één korte proef met verzonnen gegevens, inclusief terugzetten. Status: niet uitgevoerd.
+- **Uitvoerder:** Claude past het ontwerp aan in plaats van ChatGPT.
+- **Eerder besluit, hier alsnog vastgelegd:** op 1 januari 2027 sloeg Geert de fysieke gebruikersacceptatie vóór de komende livegang over ([issue #61](https://github.com/Gertjun/vaste-lasten/issues/61#issuecomment-8289981352)). Status: niet uitgevoerd. Automatische controles en onafhankelijke beoordeling blijven verplicht. Het geeft geen toestemming voor echte gegevens, migratie, merge of publicatie.
+- **Nog geen besluit:** online opslag, webadres van de nieuwe app, centrale toestemming voor andere opslag (PWA-Core D34 en D35) en de menselijke fiscalist voor het loondeel. Het eigen wachtwoord voor de archieven is een ontwerpvoorstel, zie [MIGRATIE](docs/VL1/MIGRATIE.md#archiefwachtwoord).
+- **Nog van kracht:** D1, D2, D11, D12, D14, D15 en D21 voor de huidige app.
+- **Niet mergen:** PR #58, #60 en #62. De beoordeling en het ontwikkelregister van PWA-Core wijzen erop dat die proeven gegevens leesbaar bewaren, terwijl `main` wordt gepubliceerd.
