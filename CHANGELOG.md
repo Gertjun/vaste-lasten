@@ -3,7 +3,13 @@
 > **Dit bestand (verleden):** per versie wat er voor de gebruiker veranderde, nieuwste bovenaan, met achter de versie de roadmappunten die erin zijn gebouwd.
 > **Niet hier:** waarom → [`DECISIONS.md`](DECISIONS.md); wat er nog moet → [`ROADMAP.md`](ROADMAP.md).
 
-## 3.10.3 — kandidaat (niet gepubliceerd)
+## 3.10.4 — kandidaat (niet gepubliceerd)
+
+- Hersteld: een apparaat met volle opslag kon na heropenen nieuwere gegevens op GitHub overschrijven met zijn oude stand. Dat gebeurt niet meer, in de gezamenlijke en in de persoonlijke kluis. Blijft de opslag vol, dan lukt online ontgrendelen niet en verandert er niets op GitHub; offline openen blijft werken.
+- **Let op:** meldde een apparaat al een volle opslag en is de app daarna gesloten, dan helpt deze update daar niet. Synchroniseer dat apparaat niet. Open de app daar offline, maak zo nodig een back-up, wis de app op dat apparaat en koppel opnieuw.
+- PWA-Core v1.6.2 (was v1.6.1), de spoeduitgave met alleen deze reparatie. Kluisformaat, gegevensschema en `DATA_NEEDS` blijven gelijk. Een apparaat met 3.10.3 kan blijven synchroniseren, maar houdt de fout tot het is bijgewerkt.
+
+## 3.10.3 — 28 december 2026
 
 - Hersteld: je wachtwoord wijzigen terwijl er nog een wijziging werd opgeslagen, kon die wijziging verloren laten gaan. De app bewaart nu altijd de nieuwste gegevens, in de gezamenlijke en in de persoonlijke kluis.
 - Hersteld: bij het bijwerken haalt de app alle bestanden vers op. Voorheen kon een apparaat het nieuwe versienummer tonen en toch een oud bestand bewaren, als het dat minder dan 10 minuten eerder had opgehaald.

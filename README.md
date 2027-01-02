@@ -18,12 +18,12 @@ Werkafspraken voor Claude: [`CLAUDE.md`](CLAUDE.md). Testen: [`tests/README.md`]
 
 ## Stand
 
-Bijgewerkt: 28 december 2026 · gepubliceerd 3.10.2/Core v1.6.0; kandidaat 3.10.3/Core v1.6.1, niet gemerged of gepubliceerd.
+Bijgewerkt: 2 januari 2027 · gepubliceerd 3.10.3/Core v1.6.1; kandidaat 3.10.4/Core v1.6.2, niet gemerged of gepubliceerd.
 
-- **Wat verandert in 3.10.3:** herstel van gegevensverlies bij een wachtwoordwijziging tijdens een lopende of mislukte opslag, en een update haalt alle bestanden vers op. Geen wijziging van kluisformaat, schema 2–4 of `DATA_NEEDS`.
-- **Getest (lokaal, synthetisch):** 174/174 Node, 1134 UI OK, 0 mislukt, echte browserupdate van 3.10.2 naar 3.10.3 met twee lokale kluizen en offline herstart. De vier nieuwe tests in `tests/password-change.test.mjs` mislukken op Core v1.6.0 en slagen op v1.6.1.
-- **Niet getest:** iPhone, iPad en Windows in de praktijk (ROADMAP W49).
-- **Tot 3.10.3 op al je apparaten staat:** wijzig een wachtwoord alleen online en houd de app open tot de synchronisatie is geslaagd.
+- **Wat verandert in 3.10.4:** een apparaat met volle opslag overschrijft na heropenen geen nieuwere gegevens op GitHub meer. Geen wijziging van kluisformaat, schema 2–4 of `DATA_NEEDS`.
+- **Let op:** meldde een apparaat al een volle opslag en is de app daarna gesloten, dan helpt deze update daar niet. Synchroniseer dat apparaat niet. Open de app daar offline, maak zo nodig een back-up, wis de app op dat apparaat en koppel opnieuw.
+- **Getest (lokaal, synthetisch):** 178/178 Node, 1143 UI OK, 0 mislukt, en een echte browserupdate van 3.10.3 naar 3.10.4 met twee lokale kluizen en offline herstart. Op 3.10.3 mislukken de vier nieuwe Node-tests en gaan in de browserproef 200 van 205 lasten verloren; op 3.10.4 blijven ze alle 205 behouden.
+- **Niet getest:** iPhone, iPad en Windows in de praktijk (ROADMAP W49 voor het wachtwoord); volle opslag is alleen in Chromium nagebootst.
 - **Bijwerken (D4):** blijft *Update beschikbaar* na de eerste klik staan, ontgrendel dan normaal, controleer je gegevens en klik nog één keer. Wis geen cache of kluis.
 - Bewijs voor 3.10.2: [fasebewijs](docs/PWA-PILOT-FASE-4.md) en [PR #50](https://github.com/Gertjun/vaste-lasten/pull/50).
 
