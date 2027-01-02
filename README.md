@@ -21,7 +21,7 @@ Werkafspraken voor Claude: [`CLAUDE.md`](CLAUDE.md). Testen: [`tests/README.md`]
 Bijgewerkt: 2 januari 2027 · gepubliceerd 3.10.3/Core v1.6.1; kandidaat 3.10.4/Core v1.6.2, niet gemerged of gepubliceerd.
 
 - **Wat verandert in 3.10.4:** een apparaat met volle opslag overschrijft na heropenen geen nieuwere gegevens op GitHub meer. Geen wijziging van kluisformaat, schema 2–4 of `DATA_NEEDS`.
-- **Let op:** meldde een apparaat al een volle opslag en is de app daarna gesloten, dan helpt deze update daar niet. Synchroniseer dat apparaat niet. Open de app daar offline, maak zo nodig een back-up, wis de app op dat apparaat en koppel opnieuw.
+- **Let op:** meldde een apparaat eerder een volle opslag of "Ontgrendelen mislukte en de sessie kon niet veilig worden vrijgegeven." en is de app daarna gesloten, zet daar dan internet uit vóór je ontgrendelt en volg de stappen bij 3.10.4 in [`CHANGELOG.md`](CHANGELOG.md). Online ontgrendelen zet de oude stand meteen op GitHub, ook met deze update.
 - **Getest (lokaal, synthetisch):** 178/178 Node, 1143 UI OK, 0 mislukt, en een echte browserupdate van 3.10.3 naar 3.10.4 met twee lokale kluizen en offline herstart. Op 3.10.3 mislukken de vier nieuwe Node-tests en gaan in de browserproef 200 van 205 lasten verloren; op 3.10.4 blijven ze alle 205 behouden.
 - **Niet getest:** iPhone, iPad en Windows in de praktijk (ROADMAP W49 voor het wachtwoord); volle opslag is alleen in Chromium nagebootst.
 - **Bijwerken (D4):** blijft *Update beschikbaar* na de eerste klik staan, ontgrendel dan normaal, controleer je gegevens en klik nog één keer. Wis geen cache of kluis.
