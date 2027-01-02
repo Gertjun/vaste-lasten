@@ -28,7 +28,7 @@ Besluit van 2 januari 2027 over de volgorde. De verdeling 7% en 5% is een voorst
 |---|---|---|
 | Inhoud | Schil, lokale kluis, wachtwoord, passkey, back-up en herstel, offline, rekeningcontract 1 | Aanbieder, bestemming, koppeling, intrekking, samenvoegen tussen apparaten |
 | Centraal nodig | Opvolging van D34 punt 4 en D35 voor opslag, schil en login, een eigen webadres, officiële Core-uitgave met #39 en #40 | Daarnaast opvolging voor synchronisatie, aanbieder en herstel van #41, #42, #43 en #47 |
-| Proeven | LOK-01–08, S15, EXTRA-S17, K1–7, X01–15 en FIN-X16–20 voor één apparaat met twee tabbladen | S08–S14, S16, S17, EXTRA-S08–S16, M13, M26, de tweede helft van M15, EXTRA-M30 voor de externe kant, U05 en X06/X07 tussen apparaten |
+| Proeven | LOK-01–10, S15, EXTRA-S17, K1–7, X01–15 en FIN-X16–20 voor één apparaat met twee tabbladen | S08–S14, S16, S17, EXTRA-S08–S16, M13, M26, de tweede helft van M15, EXTRA-M30 voor de externe kant, U05 en X06/X07 tussen apparaten |
 | Nog niet van toepassing | Proeven uit de rechterkolom staan op ‘uitgesteld naar VL2b’, niet op geslaagd. LOK-01 en LOK-02 tonen aan dat die routes echt dicht zijn | |
 
 VL3, VL10 en VL13 herhalen alleen de proeven van de fase die dan bestaat. De grens voor bestandsomvang wordt in VL2a gemeten op back-up en herstel, en in VL2b opnieuw op de gekozen online opslag.
@@ -320,8 +320,8 @@ Bronnen zijn ROADMAP, AGENTS, DECISIONS, docs/SYNC-CONCURRENCY-ACCEPTANCE.md en 
 | W45 ROADMAP 23–24 oude route 8/8 en 13/13, afsluiting open | VL2/3/13 T app | Bundel, echte synthetische lasten en blokkade oude clients |
 | W46 ROADMAP 25 en tests/README 44 legacy UI dekt Core onvoldoende | VL2/7/10–13 T UI-tester | Core-mode naast legacy, vergrendelen en ontgrendelen, twee tabs en routes uit README |
 | W47 en IR04 ROADMAP 12–17 strikte CSP en fysieke verificatie open | VL2/13 T/F beveiliging en apparaattester | Controleer lokale fonts, SheetJS en externe scripts, CSP bij QR, export, sync, schermen en offline herstart |
-| W48 ROADMAP 22 tweecodepraktijk open | Vóór bronovergang VL3 en VL13 F app | Bronbaseline, twee apart geautoriseerde codes zonder PIN of wachtwoord, v2-compatibiliteit, tekst, verkeerde kluis, verval, replay, tweede fout, rollback, passkey |
-| W49 ROADMAP 21 3.10.3 praktijk open | Vóór bronovergang VL3 en VL13 F app | iPhone, iPad en Windows, upgrade vanaf 3.10.2, last wijzigen en direct wachtwoord wijzigen, herstart, met nieuw wachtwoord last controleren, tweede apparaat, offline herstart |
+| W48 ROADMAP 22 tweecodepraktijk open | Technische apparaatproef vóór echte gegevens (VL3). Persoonlijk deel mag na livegang, in VL13 · F app | Bronbaseline, twee apart geautoriseerde codes zonder PIN of wachtwoord, v2-compatibiliteit, tekst, verkeerde kluis, verval, replay, tweede fout, rollback, passkey |
+| W49 ROADMAP 21 3.10.3 praktijk open | Technische apparaatproef vóór echte gegevens (VL3). Persoonlijk deel mag na livegang, in VL13 · F app | iPhone, iPad en Windows, upgrade vanaf 3.10.2, last wijzigen en direct wachtwoord wijzigen, herstart, met nieuw wachtwoord last controleren, tweede apparaat, offline herstart |
 | D20, D21 en DATA_NEEDS geldend | Elke PR G Geert, VL2/3/13 T/F app | Afzonderlijk akkoord per exacte kandidaat, twee bronautorisaties en oudere-clientbarrière |
 | WP5-AF01/02 bestaande afwijkingen | VL2/13 T/F Regie en app | #7/11/12 schil en koppeling op officiële pin |
 | IR05 open ketenrisico | Iedere CI en VL13 T beheer | Controleer dependency-integriteit, geen volledige hashlock afleiden uit Playwright-pin |
@@ -331,7 +331,7 @@ Bronnen zijn ROADMAP, AGENTS, DECISIONS, docs/SYNC-CONCURRENCY-ACCEPTANCE.md en 
 | WP9.6 en WP9.10 open volgens EXCEPTIONS 6deafef6, T5 uitgesteld en niet uitgevoerd | VL13 en vrijgave T/F Regie | WP9.10 wacht op werkelijk bewijs. Oorspronkelijke voorwaarden per ref, geen vrijstelling |
 | VL-REL-01 geblokkeerd en T6 toekomstig | Release en na afzonderlijke publicatie T/G beheer en Geert | Geen release.py via geblokkeerde route. Controleer gepubliceerde bytes en opstart pas bij toegestane uitgave |
 
-W44/45 vereisen aparte historische releaseafsluiting na toestemming. W48 en W49 eerst afzonderlijk op de eigen historische basis, daarna toepasselijke doelregressie. Alle doelpoorten blijven open. D20 vereist bij vrijgave één versiecommit, lokale en verplichte controles op de exacte kandidaat en afzonderlijke besluiten voor acceptatie, merge en publicatie. Persoonsgebonden eisen blijven op hun oorspronkelijke moment tenzij bevoegd opgevolgd.
+W44/45 vereisen aparte historische releaseafsluiting na toestemming. W48 en W49 eerst afzonderlijk op de eigen historische basis, daarna toepasselijke doelregressie. Alle doelpoorten blijven open. D20 vereist bij vrijgave één versiecommit, lokale en verplichte controles op de exacte kandidaat en afzonderlijke besluiten voor acceptatie, merge en publicatie. Persoonsgebonden eisen blijven op hun oorspronkelijke moment tenzij bevoegd opgevolgd. Voor de persoonlijke delen van W48 en W49 is dat gebeurd met het besluit van 1 januari 2027. Vóór echte gegevens blijven verplicht: de technische apparaatproeven, de onafhankelijke beoordeling, een geslaagde PROEF-1 en apart akkoord van Geert.
 
 P1 gebruikt vooraf onafhankelijk vastgelegde synthetische sets met hash, vaste apparaatmodellen, OS, browser en installatiemodus. Meet koude netwerkloze start tot vergrendelscherm, ontgrendeling zonder menselijke invoertijd en dashboard na ontgrendeling apart. Rapporteer per combinatie alle 20 ruwe tijden, fouten, mediaan, p95 en bytes inclusief piek, quota-uitval en teruggelezen herstel. Vergelijk met dezelfde baseline en behoud de bestaande 10%-review. Toets iedere eerder genoemde grens per apparaat afzonderlijk. Mislukte koude start, gegevensverlies, onverklaarde regressie of overschrijding vereist herstel en hertoets. De waarschuwing op 80% bewijst geen veilige capaciteit.
 
@@ -378,12 +378,12 @@ Geert bevestigde de vijf aanvullende productkeuzes A–E van het correctieplan b
 
 ## Verwerking herbeoordeling van 2 januari 2027
 
-Onafhankelijke herbeoordeling van `01a65e96ca8a5d4a03c17929d6cd24b7b1bcc74a`: richting GO, acceptatie en bouwen NO-GO. Geert nam daarna de besluiten in lokaal [D24](../../DECISIONS.md). Claude nam de taak over van [PR #56](https://github.com/Gertjun/vaste-lasten/pull/56#issuecomment-8303737662). De antwoorden hieronder zijn door de schrijver ingevuld en wachten op onafhankelijke toetsing. Oudere tabellen in dit bestand houden hun historische tekst. Waar zij een volledige schrijfstop of convergentie via de oude synchronisatie noemen, geldt deze tabel.
+Onafhankelijke herbeoordeling van `01a65e96ca8a5d4a03c17929d6cd24b7b1bcc74a`: richting GO, acceptatie en bouwen NO-GO. Geert nam daarna de besluiten in lokaal [D24](../../DECISIONS.md). Claude nam de taak over van [PR #56](https://github.com/Gertjun/vaste-lasten/pull/56#issuecomment-8303737662). De antwoorden hieronder zijn door de schrijver ingevuld en wachten op onafhankelijke toetsing. Oudere tabellen in dit bestand houden hun historische tekst. Waar zij een volledige schrijfstop of convergentie via de oude synchronisatie noemen, geldt deze tabel. Dat geldt ook voor oudere passages in README, LOON en MIGRATIE.
 
 | Bevinding | Antwoord | Plaats | Wat open blijft |
 |---|---|---|---|
 | N1 partner | Gebruikte de app nog niet, geen verlies en geen medewerking nodig. Gevolg benoemd | README, Partner. MIGRATIE stap 1 | Controle op andere toegang vlak vóór de overstap, AGENTS bij uitvoering |
-| N2 schrijfstop (ook R05) | Online blokkeren, per apparaat een kopie, achteraf vergelijken. Lokale wijziging op een oud apparaat is aanvaard risico | MIGRATIE, stappen 2, 3, 8 en 9 en Online blokkade | Bevroren versie en gedrag op iPhone zijn niet beproefd. Gedeeld token moet Geert nagaan |
+| N2 schrijfstop (ook R05) | Online blokkeren, per apparaat een kopie, achteraf vergelijken. Lokale wijziging op een oud apparaat is aanvaard risico | MIGRATIE, stappen 2, 3, 4, 9 en 10 en Online blokkade | Bevroren versie en gedrag op iPhone zijn niet beproefd. Gedeeld token moet Geert nagaan |
 | N3 online opslag (ook R01, R16) | Gesplitst in VL2a en VL2b. GitHub-teksten zijn geen keuze. Geen beheerrecht voor de app in de overstap | README, Twee fasen. Hierboven bij VL2 | Hele ontwerp van VL2b, inclusief aanbieder en onafhankelijk apparaatregister |
 | N4 archieven | Eén eigen archiefwachtwoord voor alle archieven, oude kluizen houden daarbinnen hun eigen slot | MIGRATIE, Archiefwachtwoord, ARCH-01–08 | Bouw en proeven |
 | N5 weg terug | Aparte publicatieplek, oud adres blijft, voorbereide terugvalversie, nieuw token nodig | MIGRATIE, Weg terug en P8 | Keuze van het webadres en proef op het oude adres |
@@ -393,4 +393,15 @@ Onafhankelijke herbeoordeling van `01a65e96ca8a5d4a03c17929d6cd24b7b1bcc74a`: ri
 
 **Overgeslagen gebruikersproef.** Geert sloeg op 1 januari 2027 de fysieke gebruikersacceptatie vóór de komende livegang over ([issue #61](https://github.com/Gertjun/vaste-lasten/issues/61#issuecomment-8289981352)). De status is **niet uitgevoerd**, niet geslaagd. Lezing in dit ontwerp: U01–U08 en de persoonlijke delen van W48 en W49 hoeven niet vooraf te gaan aan die livegang en kunnen daarna in VL13 worden vastgelegd. Het besluit gaat niet over het overzetten van gegevens. Daarvoor geldt PROEF-1 wel als voorwaarde. Technische apparaatproeven, automatische controles en onafhankelijke beoordeling blijven verplicht. Het moment van de echte overstap verandert hierdoor niet vanzelf. Het programma houdt die beslissing bij VL13, eerder kan alleen met een eigen besluit van Geert.
 
-**Bewijsstukken (N7).** De eerdere rapporten R1, R2, Regie, fiscaal, VL13-AUD, de technische en financiële hertoets en het Excel-register met 159 proeven staan in [VL13-01a65e9.zip](https://github.com/Gertjun/vaste-lasten/blob/70815537a746a8ac4f38958b6b2689df48ab4525/VL13-01a65e9.zip) op branch `overdracht/vl13-01a65e9`, commit `70815537a746a8ac4f38958b6b2689df48ab4525`. SHA-256 van de zip is `2b5a87d0f9d53dea35253fb665a20bf41329b4ae96fd5b9395d79721b39fa6c2`. De rapporten staan in `Bronnen/`, het register is `VL13-Testregister.xlsx`. ARCH-01–08, LOK-01–08 en PROEF-1 staan nog niet in dat register en worden bij de start van VL2a toegevoegd. Het getal 159 geldt dus voor de stand van 30 december 2026.
+**Bewijsstukken (N7).** De eerdere rapporten R1, R2, Regie, fiscaal, VL13-AUD, de technische en financiële hertoets en het Excel-register met 159 proeven staan in [VL13-01a65e9.zip](https://github.com/Gertjun/vaste-lasten/blob/70815537a746a8ac4f38958b6b2689df48ab4525/VL13-01a65e9.zip) op branch `overdracht/vl13-01a65e9`, commit `70815537a746a8ac4f38958b6b2689df48ab4525`. SHA-256 van de zip is `2b5a87d0f9d53dea35253fb665a20bf41329b4ae96fd5b9395d79721b39fa6c2`. De rapporten staan in `Bronnen/`, het register is `VL13-Testregister.xlsx`. ARCH-01–08, LOK-01–10 en PROEF-1 staan nog niet in dat register en worden bij de start van VL2a toegevoegd. Het getal 159 geldt dus voor de stand van 30 december 2026.
+
+### Herstelpunten uit de toets van c549d79
+
+De onafhankelijke toets van PR #63 op `c549d7933c1b6067b6c756a73a2aa5e25b483147` gaf GO op de richting en NO-GO op acceptatie tot vier punten zijn hersteld. De antwoorden wachten op een korte hertoets.
+
+| Punt | Antwoord | Plaats |
+|---|---|---|
+| B1 bewijs van de blokkade | Vóór de kopie alleen via de tokenlijst op GitHub, geen oud apparaat openen. PROEF-1 aangepast | MIGRATIE, Online blokkade, P2, P3 en P7 |
+| B2 bevroren versie | Eigen stap 3 met apart akkoord, gevolgen en controle per apparaat. Handelwijze bij een oude cache | MIGRATIE, stappen 3 en 4, Keuzescherm verschijnt niet |
+| B3 browseropslag | Beginscherm verplicht op iPhone en iPad, status van blijvende opslag zichtbaar, nooit stil een lege kluis. WebKit-regel aan de bron getoetst | README, Opslag in de browser, LOK-09 en LOK-10 |
+| B4 oude regels | Online autoriteit beperkt tot VL2b, convergentie en schrijfstop aangepast, W48 en W49 gelijkgetrokken | MIGRATIE, Vrijgave per operatie. README, offlinecontract en Conceptterugkoppeling. Hierboven bij Historische poorten |
